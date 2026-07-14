@@ -224,12 +224,27 @@ function ProgramSection() {
           <p className="mt-3 text-muted-foreground">ভর্তি হতে তোমার পর্বটি সিলেক্ট করো</p>
         </div>
         <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
-          {semesters.map((s) => (
-            <a key={s.n} href="#" className="group bg-white rounded-2xl p-5 border border-border shadow-soft hover:shadow-elegant hover:-translate-y-1 transition text-center">
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-brand text-brand-foreground grid place-items-center font-display font-extrabold text-2xl shadow-soft">
-                {s.n}
+          {semesters.map((s, i) => (
+            <a
+              key={s.n}
+              href="#"
+              className="group relative bg-white rounded-2xl p-5 border border-border shadow-soft hover:shadow-elegant hover:-translate-y-2 transition-all duration-300 text-center overflow-hidden"
+              style={{ animationDelay: `${i * 60}ms` }}
+            >
+              <div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                style={{ backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})` }}
+              />
+              <div className="relative">
+                <div
+                  className="w-16 h-16 mx-auto rounded-2xl grid place-items-center font-display font-extrabold text-2xl text-white shadow-elegant group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500"
+                  style={{ backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})` }}
+                >
+                  {s.n}
+                </div>
+                <div className="mt-3 font-semibold text-brand text-sm group-hover:text-white transition-colors duration-300">{s.label}</div>
+                <div className="mt-1 text-[10px] font-semibold tracking-widest uppercase text-muted-foreground group-hover:text-white/85 transition-colors">Semester</div>
               </div>
-              <div className="mt-3 font-semibold text-brand text-sm">{s.label}</div>
             </a>
           ))}
         </div>

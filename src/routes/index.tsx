@@ -8,6 +8,10 @@ import logo from "@/assets/miu-logo.jpg";
 import banner1 from "@/assets/hero-banner-1.jpg";
 import banner2 from "@/assets/hero-banner-2.jpg";
 import banner3 from "@/assets/hero-banner-3.jpg";
+import book1 from "@/assets/book-1.jpg";
+import book2 from "@/assets/book-2.jpg";
+import book3 from "@/assets/book-3.jpg";
+import book4 from "@/assets/book-4.jpg";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -25,10 +29,10 @@ const semesters = [
 ];
 
 const books = [
-  { title: "ডিপ্লোমা ১ম-২য় পর্ব বান্ডেল", tag: "Foundation", subs: "Physics • Math • Chemistry", from: "oklch(0.55 0.22 258)", to: "oklch(0.35 0.18 265)" },
-  { title: "ডিপ্লোমা ৩য়-৪র্থ পর্ব বান্ডেল", tag: "Core", subs: "Core Engineering Subjects", from: "oklch(0.62 0.2 200)", to: "oklch(0.38 0.16 235)" },
-  { title: "ডিপ্লোমা ৫ম-৬ষ্ঠ পর্ব বান্ডেল", tag: "Advanced", subs: "Specialization Modules", from: "oklch(0.6 0.22 300)", to: "oklch(0.36 0.18 285)" },
-  { title: "ডিপ্লোমা ৭ম-৮ম পর্ব বান্ডেল", tag: "Final", subs: "Final Year & Project", from: "oklch(0.62 0.2 25)", to: "oklch(0.38 0.2 15)" },
+  { title: "ডিপ্লোমা ১ম-২য় পর্ব", subs: "Foundation Bundle", cover: book1 },
+  { title: "ডিপ্লোমা ৩য়-৪র্থ পর্ব", subs: "Core Engineering", cover: book2 },
+  { title: "ডিপ্লোমা ৫ম-৬ষ্ঠ পর্ব", subs: "Specialization", cover: book3 },
+  { title: "ডিপ্লোমা ৭ম-৮ম পর্ব", subs: "Final Year & Project", cover: book4 },
 ];
 
 
@@ -177,29 +181,27 @@ function BooksSection() {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-brand">আমাদের একাডেমিক সিরিজ এর <span className="text-brand-accent">বই সমূহ</span></h2>
           <p className="mt-3 text-muted-foreground">টপিকভিত্তিক কনসেপ্ট, বোর্ড কমন প্রশ্ন-উত্তর, সব সমাধান এখন এক ছাদের নিচে</p>
         </div>
-        <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {books.map((b, i) => (
-            <a key={i} href="#" className="group flex flex-col items-center text-center">
-              <div
-                className="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full grid place-items-center shadow-elegant group-hover:-translate-y-2 group-hover:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] transition-all duration-500"
-                style={{ background: `linear-gradient(135deg, ${b.from}, ${b.to})` }}
-              >
-                <div className="absolute inset-2 rounded-full border border-white/25" />
-                <div className="absolute inset-5 rounded-full border border-white/15" />
-                <div className="text-brand-foreground px-5">
-                  <BookOpen className="w-9 h-9 mx-auto opacity-90" strokeWidth={1.6} />
-                  <div className="mt-2 text-[10px] font-bold tracking-[0.2em] uppercase opacity-85">{b.tag}</div>
-                </div>
-                <div className="absolute -top-2 -right-1 bg-white text-brand text-[10px] font-bold px-2.5 py-1 rounded-full shadow-soft">MIU</div>
+            <div key={i} className="group bg-white rounded-3xl border border-border shadow-soft hover:shadow-elegant hover:-translate-y-2 transition-all duration-500 overflow-hidden">
+              <div className="relative aspect-[4/3] bg-brand-soft/40 overflow-hidden">
+                <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "repeating-linear-gradient(115deg, transparent 0 22px, rgba(255,255,255,0.6) 22px 24px)" }} />
+                <img
+                  src={b.cover}
+                  alt={b.title}
+                  loading="lazy"
+                  width={800}
+                  height={640}
+                  className="relative w-full h-full object-contain p-4 group-hover:scale-105 group-hover:-rotate-1 transition-transform duration-500"
+                />
               </div>
-              <div className="mt-6 font-display font-bold text-base sm:text-lg text-brand leading-snug group-hover:text-brand-accent transition-colors">
-                {b.title}
+              <div className="p-5 flex items-center justify-between gap-3">
+                <div className="font-display font-bold text-brand text-base sm:text-lg leading-tight">{b.title}</div>
+                <a href="#" className="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-brand-accent hover:gap-2 transition-all">
+                  বিস্তারিত দেখো <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
-              <div className="mt-1 text-xs text-muted-foreground">{b.subs}</div>
-              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-accent opacity-0 group-hover:opacity-100 transition">
-                বিস্তারিত দেখো <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </a>
+            </div>
           ))}
         </div>
         <div className="mt-14 text-center">

@@ -101,30 +101,29 @@ function HeroSlider() {
     return () => clearInterval(t);
   }, []);
   return (
-    <section className="relative bg-gradient-hero">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-4">
-        <div className="relative overflow-hidden rounded-2xl shadow-elegant">
-          <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
-            {banners.map((b, idx) => (
-              <img key={idx} src={b} alt={`banner ${idx + 1}`} className="w-full flex-shrink-0 object-cover aspect-[16/7]" />
-            ))}
-          </div>
-          <button onClick={() => setI((i - 1 + banners.length) % banners.length)} className="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 grid place-items-center shadow-soft">
-            <ChevronLeft className="w-5 h-5 text-brand" />
-          </button>
-          <button onClick={() => setI((i + 1) % banners.length)} className="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 grid place-items-center shadow-soft">
-            <ChevronRight className="w-5 h-5 text-brand" />
-          </button>
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
-            {banners.map((_, idx) => (
-              <button key={idx} onClick={() => setI(idx)} className={`h-1.5 rounded-full transition-all ${idx === i ? "w-6 bg-white" : "w-2 bg-white/60"}`} />
-            ))}
-          </div>
+    <section className="relative bg-brand">
+      <div className="relative overflow-hidden">
+        <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
+          {banners.map((b, idx) => (
+            <img key={idx} src={b} alt={`banner ${idx + 1}`} className="w-full flex-shrink-0 object-cover aspect-[16/6] sm:aspect-[16/5]" />
+          ))}
+        </div>
+        <button onClick={() => setI((i - 1 + banners.length) % banners.length)} className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 sm:w-12 sm:h-12 grid place-items-center shadow-soft">
+          <ChevronLeft className="w-5 h-5 text-brand" />
+        </button>
+        <button onClick={() => setI((i + 1) % banners.length)} className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 sm:w-12 sm:h-12 grid place-items-center shadow-soft">
+          <ChevronRight className="w-5 h-5 text-brand" />
+        </button>
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5">
+          {banners.map((_, idx) => (
+            <button key={idx} onClick={() => setI(idx)} className={`h-1.5 rounded-full transition-all ${idx === i ? "w-6 bg-white" : "w-2 bg-white/60"}`} />
+          ))}
         </div>
       </div>
     </section>
   );
 }
+
 
 function IntroSection() {
   const feats = [

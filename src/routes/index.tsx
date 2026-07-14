@@ -107,10 +107,10 @@ function HeroSlider() {
   }, []);
   return (
     <section className="relative w-full bg-brand block leading-none">
-      <div className="relative w-full overflow-hidden h-[220px] sm:h-[360px] md:h-[460px] lg:h-[560px]">
+      <div className="relative w-full overflow-hidden aspect-[16/9] sm:aspect-[21/9] md:h-[460px] lg:h-[560px] md:aspect-auto">
         <div className="flex h-full transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
           {banners.map((b, idx) => (
-            <img key={idx} src={b} alt={`banner ${idx + 1}`} className="w-full h-full flex-shrink-0 object-cover block" />
+            <img key={idx} src={b} alt={`banner ${idx + 1}`} className="w-full h-full flex-shrink-0 object-contain sm:object-cover block" />
           ))}
         </div>
         <button onClick={() => setI((i - 1 + banners.length) % banners.length)} className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 sm:w-12 sm:h-12 grid place-items-center shadow-soft">

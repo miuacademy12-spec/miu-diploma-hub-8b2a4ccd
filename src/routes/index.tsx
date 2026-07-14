@@ -8,6 +8,10 @@ import logo from "@/assets/miu-logo.jpg";
 import banner1 from "@/assets/hero-banner-1.jpg";
 import banner2 from "@/assets/hero-banner-2.jpg";
 import banner3 from "@/assets/hero-banner-3.jpg";
+import book1 from "@/assets/book-1.jpg";
+import book2 from "@/assets/book-2.jpg";
+import book3 from "@/assets/book-3.jpg";
+import book4 from "@/assets/book-4.jpg";
 
 export const Route = createFileRoute("/")({ component: Home });
 

@@ -25,11 +25,12 @@ const semesters = [
 ];
 
 const books = [
-  { title: "ডিপ্লোমা ১ম-২য় পর্ব বান্ডেল", tag: "Foundation" },
-  { title: "ডিপ্লোমা ৩য়-৪র্থ পর্ব বান্ডেল", tag: "Core" },
-  { title: "ডিপ্লোমা ৫ম-৬ষ্ঠ পর্ব বান্ডেল", tag: "Advanced" },
-  { title: "ডিপ্লোমা ৭ম-৮ম পর্ব বান্ডেল", tag: "Final" },
+  { title: "ডিপ্লোমা ১ম-২য় পর্ব বান্ডেল", tag: "Foundation", subs: "Physics • Math • Chemistry", from: "oklch(0.55 0.22 258)", to: "oklch(0.35 0.18 265)" },
+  { title: "ডিপ্লোমা ৩য়-৪র্থ পর্ব বান্ডেল", tag: "Core", subs: "Core Engineering Subjects", from: "oklch(0.62 0.2 200)", to: "oklch(0.38 0.16 235)" },
+  { title: "ডিপ্লোমা ৫ম-৬ষ্ঠ পর্ব বান্ডেল", tag: "Advanced", subs: "Specialization Modules", from: "oklch(0.6 0.22 300)", to: "oklch(0.36 0.18 285)" },
+  { title: "ডিপ্লোমা ৭ম-৮ম পর্ব বান্ডেল", tag: "Final", subs: "Final Year & Project", from: "oklch(0.62 0.2 25)", to: "oklch(0.38 0.2 15)" },
 ];
+
 
 const teachers = [
   { name: "ইঞ্জিঃ রাকিবুল হাসান", inst: "BUET", exp: "১০+ বছরের অভিজ্ঞতা", sub: "Mechanical" },
@@ -101,30 +102,29 @@ function HeroSlider() {
     return () => clearInterval(t);
   }, []);
   return (
-    <section className="relative bg-gradient-hero">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-4">
-        <div className="relative overflow-hidden rounded-2xl shadow-elegant">
-          <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
-            {banners.map((b, idx) => (
-              <img key={idx} src={b} alt={`banner ${idx + 1}`} className="w-full flex-shrink-0 object-cover aspect-[16/7]" />
-            ))}
-          </div>
-          <button onClick={() => setI((i - 1 + banners.length) % banners.length)} className="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 grid place-items-center shadow-soft">
-            <ChevronLeft className="w-5 h-5 text-brand" />
-          </button>
-          <button onClick={() => setI((i + 1) % banners.length)} className="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 grid place-items-center shadow-soft">
-            <ChevronRight className="w-5 h-5 text-brand" />
-          </button>
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
-            {banners.map((_, idx) => (
-              <button key={idx} onClick={() => setI(idx)} className={`h-1.5 rounded-full transition-all ${idx === i ? "w-6 bg-white" : "w-2 bg-white/60"}`} />
-            ))}
-          </div>
+    <section className="relative bg-brand">
+      <div className="relative overflow-hidden">
+        <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
+          {banners.map((b, idx) => (
+            <img key={idx} src={b} alt={`banner ${idx + 1}`} className="w-full flex-shrink-0 object-cover aspect-[16/6] sm:aspect-[16/5]" />
+          ))}
+        </div>
+        <button onClick={() => setI((i - 1 + banners.length) % banners.length)} className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 sm:w-12 sm:h-12 grid place-items-center shadow-soft">
+          <ChevronLeft className="w-5 h-5 text-brand" />
+        </button>
+        <button onClick={() => setI((i + 1) % banners.length)} className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 sm:w-12 sm:h-12 grid place-items-center shadow-soft">
+          <ChevronRight className="w-5 h-5 text-brand" />
+        </button>
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5">
+          {banners.map((_, idx) => (
+            <button key={idx} onClick={() => setI(idx)} className={`h-1.5 rounded-full transition-all ${idx === i ? "w-6 bg-white" : "w-2 bg-white/60"}`} />
+          ))}
         </div>
       </div>
     </section>
   );
 }
+
 
 function IntroSection() {
   const feats = [

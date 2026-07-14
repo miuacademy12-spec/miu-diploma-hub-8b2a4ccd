@@ -102,11 +102,11 @@ function HeroSlider() {
     return () => clearInterval(t);
   }, []);
   return (
-    <section className="relative bg-brand">
-      <div className="relative overflow-hidden">
-        <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
+    <section className="relative w-full bg-brand block leading-none">
+      <div className="relative w-full overflow-hidden h-[220px] sm:h-[360px] md:h-[460px] lg:h-[560px]">
+        <div className="flex h-full transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
           {banners.map((b, idx) => (
-            <img key={idx} src={b} alt={`banner ${idx + 1}`} className="w-full flex-shrink-0 object-cover aspect-[16/6] sm:aspect-[16/5]" />
+            <img key={idx} src={b} alt={`banner ${idx + 1}`} className="w-full h-full flex-shrink-0 object-cover block" />
           ))}
         </div>
         <button onClick={() => setI((i - 1 + banners.length) % banners.length)} className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 sm:w-12 sm:h-12 grid place-items-center shadow-soft">
@@ -174,31 +174,35 @@ function BooksSection() {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-brand">আমাদের একাডেমিক সিরিজ এর <span className="text-brand-accent">বই সমূহ</span></h2>
           <p className="mt-3 text-muted-foreground">টপিকভিত্তিক কনসেপ্ট, বোর্ড কমন প্রশ্ন-উত্তর, সব সমাধান এখন এক ছাদের নিচে</p>
         </div>
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
           {books.map((b, i) => (
-            <a key={i} href="#" className="group bg-white rounded-2xl border border-border overflow-hidden shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
-              <div className="aspect-[3/4] bg-gradient-brand relative overflow-hidden">
-                <div className="absolute inset-0 grid place-items-center text-brand-foreground p-6 text-center">
-                  <div>
-                    <BookOpen className="w-12 h-12 mx-auto opacity-80" />
-                    <div className="mt-3 text-xs font-semibold tracking-widest uppercase opacity-80">{b.tag}</div>
-                    <div className="mt-2 font-display font-bold text-lg leading-tight">{b.title}</div>
-                  </div>
+            <a key={i} href="#" className="group flex flex-col items-center text-center">
+              <div
+                className="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full grid place-items-center shadow-elegant group-hover:-translate-y-2 group-hover:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] transition-all duration-500"
+                style={{ background: `linear-gradient(135deg, ${b.from}, ${b.to})` }}
+              >
+                <div className="absolute inset-2 rounded-full border border-white/25" />
+                <div className="absolute inset-5 rounded-full border border-white/15" />
+                <div className="text-brand-foreground px-5">
+                  <BookOpen className="w-9 h-9 mx-auto opacity-90" strokeWidth={1.6} />
+                  <div className="mt-2 text-[10px] font-bold tracking-[0.2em] uppercase opacity-85">{b.tag}</div>
                 </div>
-                <div className="absolute top-3 right-3 bg-white/20 backdrop-blur text-brand-foreground text-xs font-semibold px-3 py-1 rounded-full">MIU সিরিজ</div>
+                <div className="absolute -top-2 -right-1 bg-white text-brand text-[10px] font-bold px-2.5 py-1 rounded-full shadow-soft">MIU</div>
               </div>
-              <div className="p-4 flex items-center justify-between">
-                <div>
-                  <div className="font-semibold text-brand text-sm">{b.title}</div>
-                  <div className="text-xs text-muted-foreground">বিস্তারিত দেখো</div>
-                </div>
-                <ArrowRight className="w-5 h-5 text-brand-accent group-hover:translate-x-1 transition" />
+              <div className="mt-6 font-display font-bold text-base sm:text-lg text-brand leading-snug group-hover:text-brand-accent transition-colors">
+                {b.title}
               </div>
+              <div className="mt-1 text-xs text-muted-foreground">{b.subs}</div>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-accent opacity-0 group-hover:opacity-100 transition">
+                বিস্তারিত দেখো <ArrowRight className="w-3.5 h-3.5" />
+              </span>
             </a>
           ))}
         </div>
-        <div className="mt-10 text-center">
-          <a href="#" className="inline-flex items-center gap-2 text-brand-accent font-semibold hover:underline">বুক স্টোর <ArrowRight className="w-4 h-4" /></a>
+        <div className="mt-14 text-center">
+          <a href="#" className="inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-7 py-3 font-semibold shadow-elegant hover:opacity-95 transition">
+            বুক স্টোর <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       </div>
     </section>

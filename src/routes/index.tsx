@@ -1,24 +1,466 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import {
+  Phone, ChevronLeft, ChevronRight, Video, FileText, BookOpen, GraduationCap,
+  Facebook, Youtube, Instagram, Send, Sparkles, Play, Star, ArrowRight, Menu, X
+} from "lucide-react";
+import logo from "@/assets/miu-logo.jpg";
+import banner1 from "@/assets/hero-banner-1.jpg";
+import banner2 from "@/assets/hero-banner-2.jpg";
+import banner3 from "@/assets/hero-banner-3.jpg";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
+export const Route = createFileRoute("/")({ component: Home });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const banners = [banner1, banner2, banner3, banner1, banner2];
+
+const semesters = [
+  { n: "১ম", label: "১ম পর্ব" },
+  { n: "২য়", label: "২য় পর্ব" },
+  { n: "৩য়", label: "৩য় পর্ব" },
+  { n: "৪র্থ", label: "৪র্থ পর্ব" },
+  { n: "৫ম", label: "৫ম পর্ব" },
+  { n: "৬ষ্ঠ", label: "৬ষ্ঠ পর্ব" },
+  { n: "৭ম", label: "৭ম পর্ব" },
+  { n: "৮ম", label: "৮ম পর্ব" },
+];
+
+const books = [
+  { title: "ডিপ্লোমা ১ম-২য় পর্ব বান্ডেল", tag: "Foundation" },
+  { title: "ডিপ্লোমা ৩য়-৪র্থ পর্ব বান্ডেল", tag: "Core" },
+  { title: "ডিপ্লোমা ৫ম-৬ষ্ঠ পর্ব বান্ডেল", tag: "Advanced" },
+  { title: "ডিপ্লোমা ৭ম-৮ম পর্ব বান্ডেল", tag: "Final" },
+];
+
+const teachers = [
+  { name: "ইঞ্জিঃ রাকিবুল হাসান", inst: "BUET", exp: "১০+ বছরের অভিজ্ঞতা", sub: "Mechanical" },
+  { name: "মোঃ শাদমান আবরার", inst: "RUET", exp: "৭ বছরের অভিজ্ঞতা", sub: "Electrical" },
+  { name: "ফারিহা নাজনিন", inst: "CUET", exp: "৫ বছরের অভিজ্ঞতা", sub: "Civil" },
+  { name: "অভিক চক্রবর্তী", inst: "BUET", exp: "৬ বছরের অভিজ্ঞতা", sub: "Computer" },
+  { name: "তানভীর আহমেদ", inst: "KUET", exp: "৪ বছরের অভিজ্ঞতা", sub: "Electronics" },
+  { name: "সাবিহা নাহার", inst: "DUET", exp: "৮ বছরের অভিজ্ঞতা", sub: "Physics" },
+  { name: "আজিজ ইবনে ফাহাদ", inst: "BUET", exp: "৯ বছরের অভিজ্ঞতা", sub: "Mathematics" },
+  { name: "তাসমিয়া হাসান", inst: "DU", exp: "৫ বছরের অভিজ্ঞতা", sub: "English" },
+];
+
+const freeClasses = [
+  { title: "Engineering Drawing - ১ম পর্ব ওয়ানশট", sub: "Civil", teacher: "ফারিহা নাজনিন" },
+  { title: "Basic Electricity - পূর্ণাঙ্গ ক্লাস", sub: "Electrical", teacher: "মোঃ শাদমান" },
+  { title: "Programming Fundamentals in C", sub: "Computer", teacher: "অভিক চক্রবর্তী" },
+  { title: "Physics ১ - সহজ ভাষায় সব সূত্র", sub: "Physics", teacher: "সাবিহা নাহার" },
+  { title: "Mathematics ১ - Vector একদম সহজে", sub: "Math", teacher: "আজিজ ইবনে ফাহাদ" },
+  { title: "Communicative English পূর্ণাঙ্গ", sub: "English", teacher: "তাসমিয়া হাসান" },
+];
+
+const testimonials = [
+  { name: "ফারহান ইসলাম", role: "Diploma in Computer, ৫ম পর্ব", quote: "MIU-এর ক্লাস আর শিটে সেমিস্টার প্রিপারেশন সম্পূর্ণ বদলে গেছে।" },
+  { name: "আরাফাত আল লিওন", role: "Diploma in Electrical, ৪র্থ পর্ব", quote: "স্যারদের পড়ানোর ধরন এতো সুন্দর যে কঠিন টপিকও সহজ লাগে।" },
+  { name: "মোঃ তায়েম ইসলাম", role: "Diploma in Civil, ৩য় পর্ব", quote: "মডেল টেস্ট আর প্র্যাকটিস শিট আমার CGPA বাড়াতে সাহায্য করেছে।" },
+];
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const nav = [
+    { label: "একাডেমিক প্রোগ্রাম", href: "#program" },
+    { label: "ফ্রি ক্লাস", href: "#free" },
+    { label: "বুক স্টোর", href: "#books" },
+    { label: "শিক্ষক", href: "#teachers" },
+  ];
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="#" className="flex items-center gap-2">
+          <img src={logo} alt="MIU logo" className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />
+          <span className="font-display font-extrabold text-brand text-xl tracking-tight">MIU</span>
+        </a>
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-foreground/80">
+          {nav.map(n => <a key={n.href} href={n.href} className="hover:text-brand-accent transition-colors">{n.label}</a>)}
+        </nav>
+        <div className="flex items-center gap-3">
+          <a href="tel:+8801700000000" className="hidden sm:inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-brand-accent">
+            <Phone className="w-4 h-4" /> কল করো
+          </a>
+          <a href="#" className="inline-flex items-center rounded-full bg-gradient-brand text-brand-foreground px-4 sm:px-5 py-2 text-sm font-semibold shadow-soft hover:opacity-95 transition">লগ ইন</a>
+          <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="menu">
+            {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <div className="md:hidden border-t border-border bg-white px-4 py-3 space-y-2">
+          {nav.map(n => <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block py-2 text-sm font-medium">{n.label}</a>)}
+        </div>
+      )}
+    </header>
+  );
+}
+
+function HeroSlider() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI(v => (v + 1) % banners.length), 4500);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <section className="relative bg-gradient-hero">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+        <div className="relative overflow-hidden rounded-2xl shadow-elegant">
+          <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
+            {banners.map((b, idx) => (
+              <img key={idx} src={b} alt={`banner ${idx + 1}`} className="w-full flex-shrink-0 object-cover aspect-[16/7]" />
+            ))}
+          </div>
+          <button onClick={() => setI((i - 1 + banners.length) % banners.length)} className="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 grid place-items-center shadow-soft">
+            <ChevronLeft className="w-5 h-5 text-brand" />
+          </button>
+          <button onClick={() => setI((i + 1) % banners.length)} className="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 grid place-items-center shadow-soft">
+            <ChevronRight className="w-5 h-5 text-brand" />
+          </button>
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+            {banners.map((_, idx) => (
+              <button key={idx} onClick={() => setI(idx)} className={`h-1.5 rounded-full transition-all ${idx === i ? "w-6 bg-white" : "w-2 bg-white/60"}`} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function IntroSection() {
+  const feats = [
+    { icon: Video, label: "লাইভ ক্লাস" },
+    { icon: FileText, label: "পরীক্ষা" },
+    { icon: BookOpen, label: "ম্যাটেরিয়ালস" },
+    { icon: GraduationCap, label: "বই" },
+  ];
+  return (
+    <section className="relative bg-gradient-to-b from-brand-soft/40 to-background py-20">
+      <div className="max-w-4xl mx-auto text-center px-4">
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-brand leading-tight">
+          MIU, বাংলাদেশের ডিপ্লোমা শিক্ষার্থীদের <br className="hidden sm:block" />
+          পড়াশোনার সবচেয়ে <span className="text-brand-accent">জনপ্রিয় প্ল্যাটফর্ম</span>
+        </h1>
+        <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
+          শুরু করো তোমার ডিপ্লোমা ইঞ্জিনিয়ারিং একাডেমিক পড়াশোনা এবং প্র্যাকটিক্যাল স্কিল ডেভেলপমেন্ট — MIU-এর সাথে!
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a href="#program" className="inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-7 py-3 font-semibold shadow-elegant hover:opacity-95 transition">
+            শুরু করো <ArrowRight className="w-4 h-4" />
+          </a>
+          <a href="#free" className="inline-flex items-center gap-2 rounded-full border-2 border-brand/20 bg-white text-brand px-7 py-3 font-semibold hover:border-brand-accent transition">
+            ফ্রি ক্লাস দেখো
+          </a>
+        </div>
+        <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+          {feats.map(f => (
+            <div key={f.label} className="bg-white rounded-2xl p-5 shadow-soft border border-border hover:-translate-y-1 hover:shadow-elegant transition">
+              <div className="w-11 h-11 rounded-xl bg-gradient-brand grid place-items-center mx-auto">
+                <f.icon className="w-5 h-5 text-brand-foreground" />
+              </div>
+              <div className="mt-3 font-semibold text-brand">{f.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BooksSection() {
+  return (
+    <section id="books" className="py-20 bg-background">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-brand">আমাদের একাডেমিক সিরিজ এর <span className="text-brand-accent">বই সমূহ</span></h2>
+          <p className="mt-3 text-muted-foreground">টপিকভিত্তিক কনসেপ্ট, বোর্ড কমন প্রশ্ন-উত্তর, সব সমাধান এখন এক ছাদের নিচে</p>
+        </div>
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {books.map((b, i) => (
+            <a key={i} href="#" className="group bg-white rounded-2xl border border-border overflow-hidden shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
+              <div className="aspect-[3/4] bg-gradient-brand relative overflow-hidden">
+                <div className="absolute inset-0 grid place-items-center text-brand-foreground p-6 text-center">
+                  <div>
+                    <BookOpen className="w-12 h-12 mx-auto opacity-80" />
+                    <div className="mt-3 text-xs font-semibold tracking-widest uppercase opacity-80">{b.tag}</div>
+                    <div className="mt-2 font-display font-bold text-lg leading-tight">{b.title}</div>
+                  </div>
+                </div>
+                <div className="absolute top-3 right-3 bg-white/20 backdrop-blur text-brand-foreground text-xs font-semibold px-3 py-1 rounded-full">MIU সিরিজ</div>
+              </div>
+              <div className="p-4 flex items-center justify-between">
+                <div>
+                  <div className="font-semibold text-brand text-sm">{b.title}</div>
+                  <div className="text-xs text-muted-foreground">বিস্তারিত দেখো</div>
+                </div>
+                <ArrowRight className="w-5 h-5 text-brand-accent group-hover:translate-x-1 transition" />
+              </div>
+            </a>
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <a href="#" className="inline-flex items-center gap-2 text-brand-accent font-semibold hover:underline">বুক স্টোর <ArrowRight className="w-4 h-4" /></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ProgramSection() {
+  return (
+    <section id="program" className="py-20 bg-gradient-to-br from-brand-soft/50 via-background to-brand-soft/30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-3xl mx-auto">
+          <div className="inline-block bg-white border border-brand-accent/30 text-brand-accent text-xs font-bold px-3 py-1 rounded-full">ACADEMIC PROGRAM 2026</div>
+          <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold text-brand">
+            ডিপ্লোমা ১ম-৮ম পর্বের <span className="text-brand-accent">পূর্ণাঙ্গ একাডেমিক প্রোগ্রাম</span>
+          </h2>
+          <p className="mt-3 text-muted-foreground">ভর্তি হতে তোমার পর্বটি সিলেক্ট করো</p>
+        </div>
+        <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+          {semesters.map((s) => (
+            <a key={s.n} href="#" className="group bg-white rounded-2xl p-5 border border-border shadow-soft hover:shadow-elegant hover:-translate-y-1 transition text-center">
+              <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-brand text-brand-foreground grid place-items-center font-display font-extrabold text-2xl shadow-soft">
+                {s.n}
+              </div>
+              <div className="mt-3 font-semibold text-brand text-sm">{s.label}</div>
+            </a>
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <a href="#" className="inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-7 py-3 font-semibold shadow-elegant hover:opacity-95 transition">
+            এখনই ভর্তি হও <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TeachersSection() {
+  return (
+    <section id="teachers" className="py-20 bg-background">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex items-end justify-between flex-wrap gap-4">
+          <div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand">প্রতিটি বিষয়ের <span className="text-brand-accent">একাধিক অভিজ্ঞ শিক্ষক</span></h2>
+            <p className="mt-2 text-muted-foreground">BUET, RUET, CUET, KUET, DUET থেকে গ্রাজুয়েট অভিজ্ঞ ইঞ্জিনিয়াররা</p>
+          </div>
+          <a href="#" className="text-brand-accent font-semibold hover:underline">সবাইকে দেখো →</a>
+        </div>
+        <div className="mt-10 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+          {teachers.map((t, i) => (
+            <div key={i} className="group bg-white rounded-2xl border border-border p-5 text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
+              <div className="w-24 h-24 mx-auto rounded-full bg-gradient-brand grid place-items-center text-brand-foreground font-display font-extrabold text-3xl ring-4 ring-brand-soft">
+                {t.name.split(" ").pop()?.[0]}
+              </div>
+              <div className="mt-4 font-bold text-brand">{t.name}</div>
+              <div className="text-xs mt-1 inline-block bg-brand-soft text-brand-accent font-semibold px-2 py-0.5 rounded-full">{t.inst}</div>
+              <div className="mt-2 text-sm text-muted-foreground">{t.exp}</div>
+              <div className="text-xs mt-1 text-brand/70">{t.sub}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AISection() {
+  return (
+    <section className="py-20 bg-gradient-hero text-brand-foreground overflow-hidden relative">
+      <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, white 1px, transparent 1px), radial-gradient(circle at 80% 60%, white 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 items-center relative">
+        <div>
+          <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur text-xs font-semibold px-3 py-1 rounded-full">
+            <Sparkles className="w-3.5 h-3.5" /> ডিপ্লোমা শিক্ষার্থীদের জন্য প্রথম AI Study Buddy
+          </div>
+          <h2 className="mt-4 text-3xl sm:text-5xl font-extrabold leading-tight">
+            AI ভিত্তিক লার্নিং <br /><span className="text-yellow-300">MIU Buddy</span>
+          </h2>
+          <p className="mt-4 text-brand-foreground/85 max-w-lg">
+            ইলেকট্রিক্যাল, সিভিল, কম্পিউটার — যেকোনো ডিপ্লোমা সাবজেক্টের যেকোনো প্রশ্ন করো MIU AI-কে এবং পেয়ে যাও নিজের কাঙ্ক্ষিত উত্তর সেকেন্ডেই।
+          </p>
+          <a href="#" className="mt-6 inline-flex items-center gap-2 rounded-full bg-white text-brand px-7 py-3 font-semibold shadow-elegant hover:opacity-95 transition">
+            এখনই জিজ্ঞেস করো <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+        <div className="relative">
+          <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 shadow-elegant">
+            <div className="flex gap-2 mb-4">
+              {["Physics", "Math", "Programming"].map(x => <span key={x} className="text-xs bg-white/20 px-3 py-1 rounded-full font-medium">{x}</span>)}
+            </div>
+            <div className="bg-white/95 text-foreground rounded-2xl p-4 text-sm shadow-soft">
+              <div className="font-semibold text-brand">তুমি:</div>
+              <div className="mt-1">Ohm's Law এর সংজ্ঞা আর একটা উদাহরণ দাও তো?</div>
+            </div>
+            <div className="mt-3 bg-gradient-brand text-brand-foreground rounded-2xl p-4 text-sm shadow-soft">
+              <div className="font-semibold flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5" /> MIU Buddy:</div>
+              <div className="mt-1 leading-relaxed">নির্দিষ্ট তাপমাত্রায় কোনো পরিবাহীর দুই প্রান্তের বিভব পার্থক্য (V) এর মধ্য দিয়ে প্রবাহিত তড়িৎ প্রবাহের (I) সমানুপাতিক। V = IR ...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FreeClassSection() {
+  const classes = ["ডিপ্লোমা ১ম", "ডিপ্লোমা ৩য়", "ডিপ্লোমা ৫ম", "ডিপ্লোমা ৭ম"];
+  const [active, setActive] = useState(0);
+  return (
+    <section id="free" className="py-20 bg-brand-soft/30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto">
+          <div className="inline-block bg-white border border-brand-accent/30 text-brand-accent text-xs font-bold px-3 py-1 rounded-full">ফ্রি ক্লাস</div>
+          <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold text-brand">আমাদের সকল <span className="text-brand-accent">ফ্রি ক্লাসসমূহ</span></h2>
+          <p className="mt-3 text-muted-foreground">ক্লাসের কোয়ালিটি সম্পর্কে ধারণা পেতে সম্পূর্ণ ফ্রিতে দেখে নিতে পারো কিছু ক্লাস</p>
+        </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-2">
+          {classes.map((c, i) => (
+            <button key={c} onClick={() => setActive(i)} className={`px-5 py-2 rounded-full text-sm font-semibold transition ${active === i ? "bg-gradient-brand text-brand-foreground shadow-soft" : "bg-white text-brand border border-border hover:border-brand-accent"}`}>{c}</button>
+          ))}
+        </div>
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {freeClasses.map((f, i) => (
+            <a key={i} href="#" className="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-elegant hover:-translate-y-1 transition border border-border">
+              <div className="relative aspect-video bg-gradient-brand grid place-items-center">
+                <div className="w-14 h-14 rounded-full bg-white/95 grid place-items-center group-hover:scale-110 transition">
+                  <Play className="w-6 h-6 text-brand-accent fill-brand-accent ml-0.5" />
+                </div>
+                <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded">LIVE</div>
+              </div>
+              <div className="p-4">
+                <div className="font-semibold text-brand leading-snug line-clamp-2">{f.title}</div>
+                <div className="mt-2 text-xs text-muted-foreground"><span className="text-brand-accent font-semibold">{f.sub}</span> · {f.teacher}</div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TestimonialsSection() {
+  return (
+    <section className="py-20 bg-background">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-brand">শিক্ষার্থীরা <span className="text-brand-accent">যা বলছে</span></h2>
+          <p className="mt-3 text-muted-foreground">স্টুডেন্টদের ভালোবাসায় ডিপ্লোমা শিক্ষার্থীদের প্রিয় MIU</p>
+        </div>
+        <div className="mt-12 grid md:grid-cols-3 gap-6">
+          {testimonials.map((t, i) => (
+            <div key={i} className="bg-white rounded-2xl p-6 border border-border shadow-soft">
+              <div className="flex text-yellow-500">
+                {[...Array(5)].map((_, k) => <Star key={k} className="w-4 h-4 fill-yellow-500" />)}
+              </div>
+              <p className="mt-4 text-foreground/80 leading-relaxed">"{t.quote}"</p>
+              <div className="mt-5 pt-5 border-t border-border flex items-center gap-3">
+                <div className="w-11 h-11 rounded-full bg-gradient-brand grid place-items-center text-brand-foreground font-bold">{t.name[0]}</div>
+                <div>
+                  <div className="font-bold text-brand text-sm">{t.name}</div>
+                  <div className="text-xs text-muted-foreground">{t.role}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CTASection() {
+  return (
+    <section className="py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="bg-gradient-hero rounded-3xl p-10 sm:p-14 text-center text-brand-foreground shadow-elegant relative overflow-hidden">
+          <h3 className="text-2xl sm:text-4xl font-extrabold">এখনই যুক্ত হও MIU পরিবারে</h3>
+          <p className="mt-3 text-brand-foreground/85 max-w-xl mx-auto">ডিপ্লোমা ইঞ্জিনিয়ারিং-এর সেরা প্রস্তুতির জন্য আজই ভর্তি হও আমাদের ২০২৬ একাডেমিক প্রোগ্রামে।</p>
+          <a href="#" className="mt-6 inline-flex items-center gap-2 rounded-full bg-white text-brand px-8 py-3 font-semibold shadow-elegant hover:opacity-95">ভর্তি হও <ArrowRight className="w-4 h-4" /></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  const socials = [
+    { icon: Facebook, href: "#", label: "Facebook" },
+    { icon: Youtube, href: "#", label: "YouTube" },
+    { icon: Instagram, href: "#", label: "Instagram" },
+    { icon: Send, href: "#", label: "Telegram" },
+  ];
+  return (
+    <footer className="bg-brand text-brand-foreground pt-16 pb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-4 gap-10">
+        <div>
+          <div className="flex items-center gap-2">
+            <img src={logo} alt="MIU" className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />
+            <div>
+              <div className="font-display font-extrabold text-xl">MIU</div>
+              <div className="text-xs text-brand-foreground/70">Learn · Grow · Succeed</div>
+            </div>
+          </div>
+          <p className="mt-4 text-sm text-brand-foreground/75 leading-relaxed">
+            বাংলাদেশের ডিপ্লোমা ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য পূর্ণাঙ্গ অনলাইন একাডেমিক প্ল্যাটফর্ম।
+          </p>
+        </div>
+        <div>
+          <div className="font-semibold mb-4">প্রোগ্রাম</div>
+          <ul className="space-y-2 text-sm text-brand-foreground/75">
+            <li><a href="#program" className="hover:text-white">একাডেমিক প্রোগ্রাম ২০২৬</a></li>
+            <li><a href="#free" className="hover:text-white">ফ্রি ক্লাস</a></li>
+            <li><a href="#books" className="hover:text-white">বুক স্টোর</a></li>
+            <li><a href="#" className="hover:text-white">মডেল টেস্ট</a></li>
+          </ul>
+        </div>
+        <div>
+          <div className="font-semibold mb-4">কোম্পানি</div>
+          <ul className="space-y-2 text-sm text-brand-foreground/75">
+            <li><a href="#" className="hover:text-white">আমাদের সম্পর্কে</a></li>
+            <li><a href="#teachers" className="hover:text-white">শিক্ষকমণ্ডলী</a></li>
+            <li><a href="#" className="hover:text-white">যোগাযোগ</a></li>
+            <li><a href="#" className="hover:text-white">প্রাইভেসি পলিসি</a></li>
+          </ul>
+        </div>
+        <div>
+          <div className="font-semibold mb-4">যোগাযোগ</div>
+          <p className="text-sm text-brand-foreground/75">সাপোর্ট: +৮৮০ ১৭০০-০০০০০০</p>
+          <p className="text-sm text-brand-foreground/75 mt-1">support@miu.edu.bd</p>
+          <div className="mt-4 flex gap-2">
+            {socials.map(s => (
+              <a key={s.label} href={s.href} aria-label={s.label} className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 grid place-items-center transition">
+                <s.icon className="w-4 h-4" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-white/10 text-center text-xs text-brand-foreground/60">
+        © {new Date().getFullYear()} MIU — Learn Grow Succeed. All rights reserved.
+      </div>
+    </footer>
+  );
+}
+
+function Home() {
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main>
+        <HeroSlider />
+        <IntroSection />
+        <BooksSection />
+        <ProgramSection />
+        <TeachersSection />
+        <AISection />
+        <FreeClassSection />
+        <TestimonialsSection />
+        <CTASection />
+      </main>
+      <Footer />
     </div>
   );
 }

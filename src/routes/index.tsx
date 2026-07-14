@@ -128,10 +128,10 @@ function HeroSlider() {
 
 function IntroSection() {
   const feats = [
-    { icon: Video, label: "লাইভ ক্লাস" },
-    { icon: FileText, label: "পরীক্ষা" },
-    { icon: BookOpen, label: "ম্যাটেরিয়ালস" },
-    { icon: GraduationCap, label: "বই" },
+    { icon: Video, label: "লাইভ ক্লাস", from: "oklch(0.62 0.22 25)", to: "oklch(0.5 0.24 15)" },
+    { icon: FileText, label: "পরীক্ষা", from: "oklch(0.65 0.2 145)", to: "oklch(0.42 0.16 160)" },
+    { icon: BookOpen, label: "ম্যাটেরিয়ালস", from: "oklch(0.68 0.18 65)", to: "oklch(0.5 0.2 40)" },
+    { icon: GraduationCap, label: "বই", from: "oklch(0.6 0.22 300)", to: "oklch(0.4 0.2 285)" },
   ];
   return (
     <section className="relative bg-gradient-to-b from-brand-soft/40 to-background py-20">
@@ -153,9 +153,12 @@ function IntroSection() {
         </div>
         <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
           {feats.map(f => (
-            <div key={f.label} className="bg-white rounded-2xl p-5 shadow-soft border border-border hover:-translate-y-1 hover:shadow-elegant transition">
-              <div className="w-11 h-11 rounded-xl bg-gradient-brand grid place-items-center mx-auto">
-                <f.icon className="w-5 h-5 text-brand-foreground" />
+            <div key={f.label} className="group bg-white rounded-2xl p-5 shadow-soft border border-border hover:-translate-y-1 hover:shadow-elegant transition">
+              <div
+                className="w-14 h-14 rounded-2xl grid place-items-center mx-auto shadow-soft group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300"
+                style={{ backgroundImage: `linear-gradient(135deg, ${f.from}, ${f.to})` }}
+              >
+                <f.icon className="w-6 h-6 text-white" strokeWidth={2.2} />
               </div>
               <div className="mt-3 font-semibold text-brand">{f.label}</div>
             </div>

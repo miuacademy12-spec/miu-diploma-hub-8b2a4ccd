@@ -29,10 +29,10 @@ const semesters = [
 ];
 
 const books = [
-  { title: "ডিপ্লোমা ১ম-২য় পর্ব বান্ডেল", tag: "Foundation", subs: "Physics • Math • Chemistry", from: "oklch(0.55 0.22 258)", to: "oklch(0.35 0.18 265)" },
-  { title: "ডিপ্লোমা ৩য়-৪র্থ পর্ব বান্ডেল", tag: "Core", subs: "Core Engineering Subjects", from: "oklch(0.62 0.2 200)", to: "oklch(0.38 0.16 235)" },
-  { title: "ডিপ্লোমা ৫ম-৬ষ্ঠ পর্ব বান্ডেল", tag: "Advanced", subs: "Specialization Modules", from: "oklch(0.6 0.22 300)", to: "oklch(0.36 0.18 285)" },
-  { title: "ডিপ্লোমা ৭ম-৮ম পর্ব বান্ডেল", tag: "Final", subs: "Final Year & Project", from: "oklch(0.62 0.2 25)", to: "oklch(0.38 0.2 15)" },
+  { title: "ডিপ্লোমা ১ম-২য় পর্ব", subs: "Foundation Bundle", cover: book1 },
+  { title: "ডিপ্লোমা ৩য়-৪র্থ পর্ব", subs: "Core Engineering", cover: book2 },
+  { title: "ডিপ্লোমা ৫ম-৬ষ্ঠ পর্ব", subs: "Specialization", cover: book3 },
+  { title: "ডিপ্লোমা ৭ম-৮ম পর্ব", subs: "Final Year & Project", cover: book4 },
 ];
 
 

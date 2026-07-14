@@ -259,8 +259,19 @@ function ProgramSection() {
 }
 
 function TeachersSection() {
+  const loop = [...teachers, ...teachers];
+  const palette = [
+    ["oklch(0.62 0.22 25)", "oklch(0.45 0.22 15)"],
+    ["oklch(0.68 0.18 60)", "oklch(0.5 0.2 40)"],
+    ["oklch(0.65 0.2 150)", "oklch(0.42 0.16 165)"],
+    ["oklch(0.65 0.2 195)", "oklch(0.42 0.18 220)"],
+    ["oklch(0.6 0.22 258)", "oklch(0.36 0.18 268)"],
+    ["oklch(0.6 0.22 300)", "oklch(0.38 0.2 290)"],
+    ["oklch(0.62 0.22 340)", "oklch(0.42 0.22 355)"],
+    ["oklch(0.72 0.18 100)", "oklch(0.5 0.18 120)"],
+  ];
   return (
-    <section id="teachers" className="py-20 bg-background">
+    <section id="teachers" className="py-20 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-end justify-between flex-wrap gap-4">
           <div>
@@ -269,18 +280,28 @@ function TeachersSection() {
           </div>
           <a href="#" className="text-brand-accent font-semibold hover:underline">সবাইকে দেখো →</a>
         </div>
-        <div className="mt-10 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-          {teachers.map((t, i) => (
-            <div key={i} className="group bg-white rounded-2xl border border-border p-5 text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
-              <div className="w-24 h-24 mx-auto rounded-full bg-gradient-brand grid place-items-center text-brand-foreground font-display font-extrabold text-3xl ring-4 ring-brand-soft">
-                {t.name.split(" ").pop()?.[0]}
+      </div>
+      <div className="mt-10 relative group">
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-background to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-background to-transparent z-10" />
+        <div className="flex gap-5 w-max animate-marquee group-hover:[animation-play-state:paused]">
+          {loop.map((t, i) => {
+            const [from, to] = palette[i % palette.length];
+            return (
+              <div key={i} className="w-64 shrink-0 bg-white rounded-2xl border border-border p-5 text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
+                <div
+                  className="w-24 h-24 mx-auto rounded-full grid place-items-center text-white font-display font-extrabold text-3xl ring-4 ring-brand-soft shadow-elegant"
+                  style={{ backgroundImage: `linear-gradient(135deg, ${from}, ${to})` }}
+                >
+                  {t.name.split(" ").pop()?.[0]}
+                </div>
+                <div className="mt-4 font-bold text-brand">{t.name}</div>
+                <div className="text-xs mt-1 inline-block bg-brand-soft text-brand-accent font-semibold px-2 py-0.5 rounded-full">{t.inst}</div>
+                <div className="mt-2 text-sm text-muted-foreground">{t.exp}</div>
+                <div className="text-xs mt-1 text-brand/70">{t.sub}</div>
               </div>
-              <div className="mt-4 font-bold text-brand">{t.name}</div>
-              <div className="text-xs mt-1 inline-block bg-brand-soft text-brand-accent font-semibold px-2 py-0.5 rounded-full">{t.inst}</div>
-              <div className="mt-2 text-sm text-muted-foreground">{t.exp}</div>
-              <div className="text-xs mt-1 text-brand/70">{t.sub}</div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
@@ -290,8 +311,8 @@ function TeachersSection() {
 function AISection() {
   return (
     <section className="py-20 bg-gradient-hero text-brand-foreground overflow-hidden relative">
-      <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, white 1px, transparent 1px), radial-gradient(circle at 80% 60%, white 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 items-center relative">
+
         <div>
           <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur text-xs font-semibold px-3 py-1 rounded-full">
             <Sparkles className="w-3.5 h-3.5" /> ডিপ্লোমা শিক্ষার্থীদের জন্য প্রথম AI Study Buddy

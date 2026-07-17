@@ -1,33 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHeader, BtnPrimary, BtnGhost, DataTable, StatusPill } from "@/components/admin/AdminShell";
+import { CrudManager } from "@/components/admin/CrudManager";
 
 export const Route = createFileRoute("/admin/teachers")({ component: Teachers });
 
-const t = [
-  { id: 1, name: "ইঞ্জিঃ রাকিবুল হাসান", subject: "Electrical", designation: "সিনিয়র শিক্ষক", qual: "BUET", active: true },
-  { id: 2, name: "ইঞ্জিঃ সাদিয়া আফরিন", subject: "Electronics", designation: "শিক্ষক", qual: "RUET", active: true },
-  { id: 3, name: "ইঞ্জিঃ তারেক আজিজ", subject: "Mathematics", designation: "সিনিয়র শিক্ষক", qual: "CUET", active: true },
-  { id: 4, name: "ইঞ্জিঃ নাফিসা তাবাসসুম", subject: "Computer", designation: "শিক্ষক", qual: "KUET", active: false },
-];
-
 function Teachers() {
   return (
-    <div>
-      <PageHeader title="Teachers" breadcrumb={["Admin", "Content", "Teachers"]}
-        subtitle="শিক্ষক profile add / edit করুন"
-        actions={<><BtnGhost>Export</BtnGhost><BtnPrimary>Add Teacher</BtnPrimary></>} />
-      <DataTable rows={t} columns={[
-        { key: "id", label: "#", className: "w-12" },
-        { key: "name", label: "Teacher", render: (r) => (
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#3b6bff] to-[#132a63] grid place-items-center text-white text-sm font-bold">{r.name[4]}</div>
-            <div><div className="font-medium text-slate-800">{r.name}</div><div className="text-xs text-slate-500">{r.designation}</div></div>
-          </div>
-        )},
-        { key: "subject", label: "Subject" },
-        { key: "qual", label: "Qualification" },
-        { key: "active", label: "Status", render: (r) => <StatusPill active={r.active} /> },
-      ]} />
-    </div>
+    <CrudManager
+      table="teachers"
+      title="Teachers"
+      subtitle="শিক্ষক-শিক্ষিকা add / edit করুন"
+      breadcrumb={["Admin", "Content", "Teachers"]}
+      orderBy={{ column: "sort_order", ascending: true }}
+      fields={[
+        { key: "name", label: "নাম", type: "text", required: true, colSpan: 1 },
+        { key: "designation", label: "Designation", type: "text", colSpan: 1, placeholder: "Sr. Instructor" },
+        { key: "subject", label: "বিষয়", type: "text", colSpan: 2, placeholder: "যে বিষয় পড়ান" },
+        { key: "photo_url", label: "Photo URL", type: "url", colSpan: 2 },
+        { key: "bio", label: "Bio", type: "textarea", colSpan: 2 },
+        { key: "facebook_url", label: "Facebook URL", type: "url", colSpan: 1 },
+        { key: "youtube_url", label: "YouTube URL", type: "url", colSpan: 1 },
+        { key: "sort_order", label: "Order", type: "number", colSpan: 1 },
+        { key: "is_active", label: "Status", type: "boolean", colSpan: 1 },
+      ]}
+      listColumns={[
+        { key: "photo_url", label: "Photo", render: (r) => r.photo_url
+          ? <img src={r.photo_url} alt="" className="w-10 h-10 object-cover rounded-lg" />
+          : <div className="w-10 h-10 rounded-lg bg-slate-200" /> },
+        { key: "name", label: "নাম" },
+        { key: "subject", label: "বিষয়" },
+        { key: "designation", label: "Designation" },
+        { key: "is_active", label: "Status" },
+      ]}
+    />
   );
 }

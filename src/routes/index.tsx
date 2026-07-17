@@ -28,11 +28,11 @@ const semesters = [
   { n: "৮ম", label: "৮ম পর্ব", from: "oklch(0.62 0.22 340)", to: "oklch(0.42 0.22 355)" },
 ];
 
-const books = [
-  { title: "ডিপ্লোমা ১ম-২য় পর্ব", subs: "Foundation Bundle", cover: book1 },
-  { title: "ডিপ্লোমা ৩য়-৪র্থ পর্ব", subs: "Core Engineering", cover: book2 },
-  { title: "ডিপ্লোমা ৫ম-৬ষ্ঠ পর্ব", subs: "Specialization", cover: book3 },
-  { title: "ডিপ্লোমা ৭ম-৮ম পর্ব", subs: "Final Year & Project", cover: book4 },
+const suggestions = [
+  { title: "১ম পর্ব", subs: "Short Suggestion", cover: book1, pdf: "#" },
+  { title: "২য় পর্ব", subs: "Short Suggestion", cover: book2, pdf: "#" },
+  { title: "৩য় পর্ব", subs: "Short Suggestion", cover: book3, pdf: "#" },
+  { title: "৪র্থ পর্ব", subs: "Short Suggestion", cover: book4, pdf: "#" },
 ];
 
 

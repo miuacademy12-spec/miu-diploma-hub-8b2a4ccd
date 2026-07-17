@@ -1,26 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHeader, BtnPrimary, DataTable, StatusPill } from "@/components/admin/AdminShell";
+import { CrudManager } from "@/components/admin/CrudManager";
 
 export const Route = createFileRoute("/admin/notices")({ component: Notices });
 
-const rows = [
-  { id: 1, title: "মিডটার্ম পরীক্ষার রুটিন প্রকাশিত", date: "১৭ জুলাই", popup: true, active: true },
-  { id: 2, title: "নতুন Batch ভর্তি চলছে", date: "১৫ জুলাই", popup: true, active: true },
-  { id: 3, title: "Free Demo Class শুক্রবার", date: "১২ জুলাই", popup: false, active: false },
-];
-
 function Notices() {
   return (
-    <div>
-      <PageHeader title="Notice / Announcement" breadcrumb={["Admin", "Publishing", "Notices"]}
-        actions={<BtnPrimary>Add Notice</BtnPrimary>} />
-      <DataTable rows={rows} columns={[
-        { key: "id", label: "#", className: "w-12" },
-        { key: "title", label: "Title", render: (r) => <span className="font-medium text-slate-800">{r.title}</span> },
-        { key: "date", label: "Date" },
-        { key: "popup", label: "Popup", render: (r) => <StatusPill active={r.popup} /> },
-        { key: "active", label: "Status", render: (r) => <StatusPill active={r.active} /> },
-      ]} />
-    </div>
+    <CrudManager
+      table="notices"
+      title="Notices"
+      subtitle="শিক্ষার্থীদের জন্য নোটিশ প্রকাশ করুন"
+      breadcrumb={["Admin", "Publishing", "Notices"]}
+      orderBy={{ column: "created_at", ascending: false }}
+      fields={[
+        { key: "title", label: "Title", type: "text", required: true, colSpan: 2 },
+        { key: "category", label: "Category", type: "text", colSpan: 1, placeholder: "General / Exam / Class" },
+        { key: "priority", label: "Priority", type: "select", colSpan: 1,
+          options: [
+            { value: "low", label: "Low" }, { value: "normal", label: "Normal" },
+            { value: "high", label: "High" }, { value: "urgent", label: "Urgent" },
+          ] },
+        { key: "body", label: "Notice Body", type: "textarea", colSpan: 2 },
+        { key: "attachment_url", label: "Attachment URL", type: "url", colSpan: 2 },
+        { key: "is_pinned", label: "Pinned", type: "boolean", colSpan: 1 },
+        { key: "is_active", label: "Active", type: "boolean", colSpan: 1 },
+      ]}
+      listColumns={[
+        { key: "title", label: "Title" },
+        { key: "category", label: "Category" },
+        { key: "priority", label: "Priority" },
+        { key: "is_pinned", label: "Pinned", render: (r) => r.is_pinned ? "📌" : "" },
+        { key: "is_active", label: "Status" },
+      ]}
+    />
   );
 }

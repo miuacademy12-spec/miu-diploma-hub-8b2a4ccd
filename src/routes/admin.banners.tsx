@@ -1,33 +1,33 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHeader, BtnPrimary, BtnGhost, DataTable, StatusPill } from "@/components/admin/AdminShell";
+import { CrudManager } from "@/components/admin/CrudManager";
 
 export const Route = createFileRoute("/admin/banners")({ component: Banners });
 
-const rows = [
-  { id: 1, title: "Diploma Admission 2026", image: "banner-1.jpg", order: 1, active: true },
-  { id: 2, title: "নতুন Live Class Series", image: "banner-2.jpg", order: 2, active: true },
-  { id: 3, title: "MIU Buddy AI Assistant", image: "banner-3.jpg", order: 3, active: true },
-  { id: 4, title: "Free Demo Class", image: "banner-4.jpg", order: 4, active: false },
-];
-
 function Banners() {
   return (
-    <div>
-      <PageHeader title="Hero Banner" breadcrumb={["Admin", "Content", "Banner"]}
-        subtitle="Homepage slider-এর banner-গুলো এখান থেকে manage করুন"
-        actions={<><BtnGhost>Export</BtnGhost><BtnPrimary>Add Banner</BtnPrimary></>} />
-      <DataTable
-        rows={rows}
-        columns={[
-          { key: "id", label: "#", className: "w-12" },
-          { key: "image", label: "Preview", render: (r) => (
-            <div className="w-24 h-12 rounded-lg bg-gradient-to-br from-[#3b6bff] to-[#132a63]" />
-          )},
-          { key: "title", label: "Title", render: (r) => <span className="font-medium text-slate-800">{r.title}</span> },
-          { key: "order", label: "Order" },
-          { key: "active", label: "Status", render: (r) => <StatusPill active={r.active} /> },
-        ]}
-      />
-    </div>
+    <CrudManager
+      table="hero_banners"
+      title="Hero Banner"
+      subtitle="Homepage slider-এর banner-গুলো এখান থেকে manage করুন"
+      breadcrumb={["Admin", "Content", "Banner"]}
+      orderBy={{ column: "sort_order", ascending: true }}
+      fields={[
+        { key: "title", label: "Title", type: "text", required: true, placeholder: "Banner heading" },
+        { key: "subtitle", label: "Subtitle", type: "text", placeholder: "Optional subtitle" },
+        { key: "image_url", label: "Image URL", type: "url", colSpan: 2, placeholder: "https://..." },
+        { key: "link_url", label: "Link URL", type: "url", placeholder: "যেখানে click করলে যাবে" },
+        { key: "sort_order", label: "Order", type: "number", colSpan: 1 },
+        { key: "is_active", label: "Status", type: "boolean", colSpan: 1 },
+      ]}
+      listColumns={[
+        { key: "sort_order", label: "#" },
+        { key: "image_url", label: "Preview", render: (r) => r.image_url
+          ? <img src={r.image_url} alt="" className="w-24 h-12 object-cover rounded-lg" />
+          : <div className="w-24 h-12 rounded-lg bg-gradient-to-br from-[#3b6bff] to-[#132a63]" /> },
+        { key: "title", label: "Title" },
+        { key: "subtitle", label: "Subtitle" },
+        { key: "is_active", label: "Status" },
+      ]}
+    />
   );
 }

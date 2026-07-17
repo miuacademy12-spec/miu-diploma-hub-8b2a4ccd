@@ -5,7 +5,46 @@ import { z } from "zod";
 
 export const Route = createFileRoute("/auth")({
   component: AuthPage,
+  validateSearch: (s: Record<string, unknown>) => ({
+    mode: s.mode === "signup" ? "signup" : "signin",
+  }),
 });
+
+const TECHNOLOGIES = [
+  "Computer Science and Technology (CST)",
+  "Civil Technology",
+  "Electrical Technology",
+  "Electronics Technology",
+  "Mechanical Technology",
+  "Power Technology",
+  "Automobile Technology",
+  "Refrigeration & Air Conditioning (RAC) Technology",
+  "Architecture Technology",
+  "Civil (Wood) Technology",
+  "Environmental Technology",
+  "Food Technology",
+  "Textile Technology",
+  "Garments Design & Pattern Making Technology",
+  "Chemical Technology",
+  "Ceramic Technology",
+  "Glass Technology",
+  "Instrumentation & Process Control Technology",
+  "Mechatronics Technology",
+  "Marine Technology",
+  "Ship Building Technology",
+  "Aeronautical Technology",
+  "Telecommunication Technology",
+  "Data Telecommunication & Networking Technology",
+  "Graphics Design Technology",
+  "Printing Technology",
+  "Surveying Technology",
+  "Mining & Mine Survey Technology",
+  "Agriculture Technology",
+  "Fisheries Technology",
+  "Livestock Technology",
+];
+
+const SEMESTERS = ["১ম পর্ব", "২য় পর্ব", "৩য় পর্ব", "৪র্থ পর্ব", "৫ম পর্ব", "৬ষ্ঠ পর্ব", "৭ম পর্ব", "৮ম পর্ব"];
 
 const signInSchema = z.object({
   email: z.string().email("সঠিক ইমেইল দিন"),
@@ -14,21 +53,41 @@ const signInSchema = z.object({
 
 const signUpSchema = signInSchema.extend({
   full_name: z.string().trim().min(2, "নাম দিন").max(100),
-  phone: z.string().trim().max(20).optional().or(z.literal("")),
+  phone: z.string().trim().min(6, "ফোন নম্বর দিন").max(20),
+  technology: z.string().min(1, "টেকনোলজি সিলেক্ট করুন"),
+  polytechnic_type: z.enum(["সরকারি", "বেসরকারি"], { message: "পলিটেকনিকের ধরন সিলেক্ট করুন" }),
+  polytechnic_name: z.string().trim().min(2, "পলিটেকনিকের নাম দিন").max(150),
+  roll_number: z.string().trim().min(1, "রোল নম্বর দিন").max(30),
+  current_semester: z.string().min(1, "বর্তমান পর্ব সিলেক্ট করুন"),
 });
+
+const initialForm = {
+  email: "",
+  password: "",
+  full_name: "",
+  phone: "",
+  technology: "",
+  polytechnic_type: "",
+  polytechnic_name: "",
+  roll_number: "",
+  current_semester: "",
+};
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const search = Route.useSearch();
+  const [mode, setMode] = useState<"signin" | "signup">(search.mode as any);
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState<{ type: "error" | "ok"; text: string } | null>(null);
-  const [form, setForm] = useState({ email: "", password: "", full_name: "", phone: "" });
+  const [form, setForm] = useState(initialForm);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) navigate({ to: "/" });
     });
   }, [navigate]);
+
+  const update = (k: keyof typeof initialForm, v: string) => setForm((f) => ({ ...f, [k]: v }));
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -59,11 +118,19 @@ function AuthPage() {
           password: parsed.data.password,
           options: {
             emailRedirectTo: window.location.origin,
-            data: { full_name: parsed.data.full_name, phone: parsed.data.phone ?? "" },
+            data: {
+              full_name: parsed.data.full_name,
+              phone: parsed.data.phone,
+              technology: parsed.data.technology,
+              polytechnic_type: parsed.data.polytechnic_type,
+              polytechnic_name: parsed.data.polytechnic_name,
+              roll_number: parsed.data.roll_number,
+              current_semester: parsed.data.current_semester,
+            },
           },
         });
         if (error) throw error;
-        setMsg({ type: "ok", text: "একাউন্ট তৈরি হয়েছে! ইমেইল যাচাই করে লগইন করুন।" });
+        setMsg({ type: "ok", text: "একাউন্ট তৈরি হয়েছে! এখন লগইন করুন।" });
         setMode("signin");
       }
     } catch (err: any) {
@@ -73,82 +140,98 @@ function AuthPage() {
     }
   }
 
+  const inputCls = "w-full mt-1 px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white";
+  const labelCls = "text-sm font-semibold text-slate-700";
+
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ background: "linear-gradient(135deg,#0f172a 0%,#1e40af 100%)" }}>
-      <div className="w-full max-w-md">
+      <div className={`w-full ${mode === "signup" ? "max-w-2xl" : "max-w-md"}`}>
         <Link to="/" className="block text-center text-white/90 mb-6 hover:text-white">← হোমে ফিরে যান</Link>
-        <div className="bg-white rounded-3xl shadow-2xl p-8">
+        <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8">
           <div className="text-center mb-6">
             <h1 className="text-3xl font-bold text-slate-900">
               {mode === "signin" ? "লগইন করুন" : "রেজিস্ট্রেশন"}
             </h1>
-            <p className="text-slate-500 mt-1 text-sm">MIU একাডেমিক প্ল্যাটফর্মে স্বাগতম</p>
+            <p className="text-slate-500 mt-1 text-sm">
+              {mode === "signin" ? "MIU একাডেমিক প্ল্যাটফর্মে স্বাগতম" : "ডিপ্লোমা ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য"}
+            </p>
           </div>
 
           <div className="flex bg-slate-100 rounded-full p-1 mb-6">
-            <button
-              type="button"
-              onClick={() => setMode("signin")}
-              className={`flex-1 py-2 rounded-full text-sm font-semibold transition ${mode === "signin" ? "bg-blue-600 text-white shadow" : "text-slate-600"}`}
-            >
+            <button type="button" onClick={() => setMode("signin")}
+              className={`flex-1 py-2 rounded-full text-sm font-semibold transition ${mode === "signin" ? "bg-blue-600 text-white shadow" : "text-slate-600"}`}>
               লগইন
             </button>
-            <button
-              type="button"
-              onClick={() => setMode("signup")}
-              className={`flex-1 py-2 rounded-full text-sm font-semibold transition ${mode === "signup" ? "bg-blue-600 text-white shadow" : "text-slate-600"}`}
-            >
+            <button type="button" onClick={() => setMode("signup")}
+              className={`flex-1 py-2 rounded-full text-sm font-semibold transition ${mode === "signup" ? "bg-blue-600 text-white shadow" : "text-slate-600"}`}>
               রেজিস্ট্রেশন
             </button>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === "signup" && (
-              <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-semibold text-slate-700">পূর্ণ নাম</label>
-                  <input
-                    type="text"
-                    value={form.full_name}
-                    onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                    className="w-full mt-1 px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="আপনার নাম"
-                  />
+                  <label className={labelCls}>পূর্ণ নাম *</label>
+                  <input type="text" value={form.full_name} onChange={(e) => update("full_name", e.target.value)} className={inputCls} placeholder="আপনার নাম" />
                 </div>
                 <div>
-                  <label className="text-sm font-semibold text-slate-700">ফোন (ঐচ্ছিক)</label>
-                  <input
-                    type="tel"
-                    value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    className="w-full mt-1 px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="01XXXXXXXXX"
-                  />
+                  <label className={labelCls}>ফোন নম্বর *</label>
+                  <input type="tel" value={form.phone} onChange={(e) => update("phone", e.target.value)} className={inputCls} placeholder="01XXXXXXXXX" />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className={labelCls}>টেকনোলজি *</label>
+                  <select value={form.technology} onChange={(e) => update("technology", e.target.value)} className={inputCls}>
+                    <option value="">— টেকনোলজি সিলেক্ট করুন —</option>
+                    {TECHNOLOGIES.map((t) => <option key={t} value={t}>{t}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className={labelCls}>পলিটেকনিকের ধরন *</label>
+                  <select value={form.polytechnic_type} onChange={(e) => update("polytechnic_type", e.target.value)} className={inputCls}>
+                    <option value="">— সিলেক্ট করুন —</option>
+                    <option value="সরকারি">সরকারি পলিটেকনিক</option>
+                    <option value="বেসরকারি">বেসরকারি পলিটেকনিক</option>
+                  </select>
+                </div>
+                <div>
+                  <label className={labelCls}>বর্তমান পর্ব *</label>
+                  <select value={form.current_semester} onChange={(e) => update("current_semester", e.target.value)} className={inputCls}>
+                    <option value="">— পর্ব সিলেক্ট করুন —</option>
+                    {SEMESTERS.map((s) => <option key={s} value={s}>{s}</option>)}
+                  </select>
+                </div>
+                <div className="sm:col-span-2">
+                  <label className={labelCls}>পলিটেকনিক ইনস্টিটিউটের নাম *</label>
+                  <input type="text" value={form.polytechnic_name} onChange={(e) => update("polytechnic_name", e.target.value)} className={inputCls} placeholder="যেমন: ঢাকা পলিটেকনিক ইনস্টিটিউট" />
+                </div>
+                <div>
+                  <label className={labelCls}>রোল নম্বর *</label>
+                  <input type="text" value={form.roll_number} onChange={(e) => update("roll_number", e.target.value)} className={inputCls} placeholder="আপনার রোল নম্বর" />
+                </div>
+                <div>
+                  <label className={labelCls}>ইমেইল *</label>
+                  <input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} className={inputCls} placeholder="you@example.com" required />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className={labelCls}>পাসওয়ার্ড * <span className="text-slate-400 font-normal">(কমপক্ষে ৬ অক্ষর)</span></label>
+                  <input type="password" value={form.password} onChange={(e) => update("password", e.target.value)} className={inputCls} placeholder="••••••••" required />
+                </div>
+              </div>
+            )}
+
+            {mode === "signin" && (
+              <>
+                <div>
+                  <label className={labelCls}>ইমেইল</label>
+                  <input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} className={inputCls} placeholder="you@example.com" required />
+                </div>
+                <div>
+                  <label className={labelCls}>পাসওয়ার্ড</label>
+                  <input type="password" value={form.password} onChange={(e) => update("password", e.target.value)} className={inputCls} placeholder="••••••••" required />
                 </div>
               </>
             )}
-            <div>
-              <label className="text-sm font-semibold text-slate-700">ইমেইল</label>
-              <input
-                type="email"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full mt-1 px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="you@example.com"
-                required
-              />
-            </div>
-            <div>
-              <label className="text-sm font-semibold text-slate-700">পাসওয়ার্ড</label>
-              <input
-                type="password"
-                value={form.password}
-                onChange={(e) => setForm({ ...form, password: e.target.value })}
-                className="w-full mt-1 px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="••••••••"
-                required
-              />
-            </div>
 
             {msg && (
               <div className={`text-sm rounded-xl px-4 py-2.5 ${msg.type === "error" ? "bg-red-50 text-red-700 border border-red-200" : "bg-emerald-50 text-emerald-700 border border-emerald-200"}`}>
@@ -156,13 +239,10 @@ function AuthPage() {
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
+            <button type="submit" disabled={loading}
               className="w-full py-3 rounded-xl text-white font-bold shadow-lg transition disabled:opacity-60"
-              style={{ background: "linear-gradient(135deg,#1e40af,#0ea5e9)" }}
-            >
-              {loading ? "অপেক্ষা করুন..." : mode === "signin" ? "লগইন" : "একাউন্ট তৈরি করুন"}
+              style={{ background: "linear-gradient(135deg,#1e40af,#0ea5e9)" }}>
+              {loading ? "অপেক্ষা করুন..." : mode === "signin" ? "লগইন করুন" : "রেজিস্ট্রেশন সম্পন্ন করুন"}
             </button>
           </form>
         </div>

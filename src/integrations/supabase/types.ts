@@ -555,12 +555,18 @@ export type Database = {
           avatar_url: string | null
           bio: string | null
           created_at: string
+          current_semester: string | null
           department: string | null
+          email: string | null
           full_name: string | null
           id: string
           institution: string | null
           phone: string | null
+          polytechnic_name: string | null
+          polytechnic_type: string | null
+          roll_number: string | null
           semester: string | null
+          technology: string | null
           updated_at: string
         }
         Insert: {
@@ -568,12 +574,18 @@ export type Database = {
           avatar_url?: string | null
           bio?: string | null
           created_at?: string
+          current_semester?: string | null
           department?: string | null
+          email?: string | null
           full_name?: string | null
           id: string
           institution?: string | null
           phone?: string | null
+          polytechnic_name?: string | null
+          polytechnic_type?: string | null
+          roll_number?: string | null
           semester?: string | null
+          technology?: string | null
           updated_at?: string
         }
         Update: {
@@ -581,12 +593,18 @@ export type Database = {
           avatar_url?: string | null
           bio?: string | null
           created_at?: string
+          current_semester?: string | null
           department?: string | null
+          email?: string | null
           full_name?: string | null
           id?: string
           institution?: string | null
           phone?: string | null
+          polytechnic_name?: string | null
+          polytechnic_type?: string | null
+          roll_number?: string | null
           semester?: string | null
+          technology?: string | null
           updated_at?: string
         }
         Relationships: []

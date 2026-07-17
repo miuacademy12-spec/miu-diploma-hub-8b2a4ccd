@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   Phone, ChevronLeft, ChevronRight, Video, FileText, BookOpen, GraduationCap,
@@ -148,9 +148,9 @@ function IntroSection() {
           শুরু করো তোমার ডিপ্লোমা ইঞ্জিনিয়ারিং একাডেমিক পড়াশোনা এবং প্র্যাকটিক্যাল স্কিল ডেভেলপমেন্ট — MIU-এর সাথে!
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <a href="#program" className="inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-7 py-3 font-semibold shadow-elegant hover:opacity-95 transition">
+          <Link to="/auth" search={{ mode: "signup" } as any} className="inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-7 py-3 font-semibold shadow-elegant hover:opacity-95 transition">
             শুরু করো <ArrowRight className="w-4 h-4" />
-          </a>
+          </Link>
           <a href="#free" className="inline-flex items-center gap-2 rounded-full border-2 border-brand/20 bg-white text-brand px-7 py-3 font-semibold hover:border-brand-accent transition">
             ফ্রি ক্লাস দেখো
           </a>

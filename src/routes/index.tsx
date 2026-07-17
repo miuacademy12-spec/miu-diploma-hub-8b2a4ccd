@@ -290,17 +290,19 @@ function TeachersSection() {
           {loop.map((t, i) => {
             const [from, to] = palette[i % palette.length];
             return (
-              <div key={i} className="w-64 shrink-0 bg-white rounded-2xl border border-border p-5 text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
+              <div key={i} className="w-64 shrink-0 bg-white rounded-2xl border border-border overflow-hidden text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
                 <div
-                  className="w-24 h-24 mx-auto rounded-full grid place-items-center text-white font-display font-extrabold text-3xl ring-4 ring-brand-soft shadow-elegant"
+                  className="w-full aspect-square grid place-items-center text-white font-display font-extrabold text-7xl"
                   style={{ backgroundImage: `linear-gradient(135deg, ${from}, ${to})` }}
                 >
                   {t.name.split(" ").pop()?.[0]}
                 </div>
-                <div className="mt-4 font-bold text-brand">{t.name}</div>
-                <div className="text-xs mt-1 inline-block bg-brand-soft text-brand-accent font-semibold px-2 py-0.5 rounded-full">{t.inst}</div>
-                <div className="mt-2 text-sm text-muted-foreground">{t.exp}</div>
-                <div className="text-xs mt-1 text-brand/70">{t.sub}</div>
+                <div className="p-4">
+                  <div className="font-bold text-brand">{t.name}</div>
+                  <div className="text-xs mt-1 inline-block bg-brand-soft text-brand-accent font-semibold px-2 py-0.5 rounded-full">{t.inst}</div>
+                  <div className="mt-2 text-sm text-muted-foreground">{t.exp}</div>
+                  <div className="text-xs mt-1 text-brand/70">{t.sub}</div>
+                </div>
               </div>
             );
           })}

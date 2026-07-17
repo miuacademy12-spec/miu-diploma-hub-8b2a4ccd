@@ -86,10 +86,26 @@ export function AdminShell() {
                     <Link
                       key={item.to}
                       to={item.to}
-                      className={`flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm transition-all ${active ? "bg-white text-[#0f1f4a] font-semibold shadow-lg shadow-black/20" : "text-white/75 hover:bg-white/10 hover:text-white"}`}
+                      style={active ? {
+                        background: `linear-gradient(135deg, rgba(${item.glow},0.28), rgba(${item.glow},0.08))`,
+                        boxShadow: `inset 0 0 0 1px rgba(${item.glow},0.35), 0 8px 24px -8px rgba(${item.glow},0.45)`,
+                        backdropFilter: "blur(12px)",
+                      } : undefined}
+                      className={`group relative flex items-center gap-3 px-2.5 py-2 rounded-xl text-sm transition-all ${active ? "text-white font-semibold" : "text-white/75 hover:bg-white/5 hover:text-white"}`}
                     >
-                      <Icon className="w-[18px] h-[18px] shrink-0" />
+                      <span
+                        className={`w-8 h-8 rounded-lg grid place-items-center shrink-0 bg-gradient-to-br ${item.gradient} shadow-md transition-transform group-hover:scale-105`}
+                        style={{ boxShadow: `0 6px 16px -6px rgba(${item.glow},0.7)` }}
+                      >
+                        <Icon className="w-[16px] h-[16px] text-white drop-shadow" />
+                      </span>
                       {!collapsed && <span className="truncate">{item.label}</span>}
+                      {active && !collapsed && (
+                        <span
+                          className="ml-auto w-1.5 h-1.5 rounded-full"
+                          style={{ background: `rgb(${item.glow})`, boxShadow: `0 0 8px rgb(${item.glow})` }}
+                        />
+                      )}
                     </Link>
                   );
                 })}

@@ -178,12 +178,18 @@ function BooksSection() {
     <section id="books" className="py-20 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-brand">আমাদের একাডেমিক সিরিজ এর <span className="text-brand-accent">বই সমূহ</span></h2>
-          <p className="mt-3 text-muted-foreground">টপিকভিত্তিক কনসেপ্ট, বোর্ড কমন প্রশ্ন-উত্তর, সব সমাধান এখন এক ছাদের নিচে</p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-brand">আমাদের একাডেমিক <span className="text-brand-accent">Short Suggestion সমূহ</span></h2>
+          <p className="mt-3 text-muted-foreground">প্রতিটি পর্বের গুরুত্বপূর্ণ প্রশ্ন-উত্তর ও শর্ট সাজেশন এখন PDF আকারে ডাউনলোড করো</p>
         </div>
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {books.map((b, i) => (
-            <div key={i} className="group bg-white rounded-3xl border border-border shadow-soft hover:shadow-elegant hover:-translate-y-2 transition-all duration-500 overflow-hidden">
+          {suggestions.map((b, i) => (
+            <a
+              key={i}
+              href={b.pdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group bg-white rounded-3xl border border-border shadow-soft hover:shadow-elegant hover:-translate-y-2 transition-all duration-500 overflow-hidden block"
+            >
               <div className="relative aspect-[4/3] bg-brand-soft/40 overflow-hidden">
                 <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "repeating-linear-gradient(115deg, transparent 0 22px, rgba(255,255,255,0.6) 22px 24px)" }} />
                 <img
@@ -194,19 +200,23 @@ function BooksSection() {
                   height={640}
                   className="relative w-full h-full object-contain p-4 group-hover:scale-105 group-hover:-rotate-1 transition-transform duration-500"
                 />
+                <div className="absolute top-3 right-3 inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-full bg-brand-accent text-white shadow">PDF</div>
               </div>
               <div className="p-5 flex items-center justify-between gap-3">
-                <div className="font-display font-bold text-brand text-base sm:text-lg leading-tight">{b.title}</div>
-                <a href="#" className="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-brand-accent hover:gap-2 transition-all">
-                  বিস্তারিত দেখো <ArrowRight className="w-4 h-4" />
-                </a>
+                <div>
+                  <div className="text-xs text-muted-foreground">{b.subs}</div>
+                  <div className="font-display font-bold text-brand text-base sm:text-lg leading-tight">{b.title}</div>
+                </div>
+                <span className="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-brand-accent group-hover:gap-2 transition-all">
+                  ডাউনলোড <ArrowRight className="w-4 h-4" />
+                </span>
               </div>
-            </div>
+            </a>
           ))}
         </div>
         <div className="mt-14 text-center">
           <a href="#" className="inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-7 py-3 font-semibold shadow-elegant hover:opacity-95 transition">
-            বুক স্টোর <ArrowRight className="w-4 h-4" />
+            সব সাজেশন দেখো <ArrowRight className="w-4 h-4" />
           </a>
         </div>
       </div>

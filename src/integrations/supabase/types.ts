@@ -14,16 +14,725 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      academic_programs: {
+        Row: {
+          created_at: string
+          description: string | null
+          gradient: string | null
+          icon_name: string | null
+          id: string
+          is_active: boolean
+          link_url: string | null
+          semester_number: number
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          gradient?: string | null
+          icon_name?: string | null
+          id?: string
+          is_active?: boolean
+          link_url?: string | null
+          semester_number: number
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          gradient?: string | null
+          icon_name?: string | null
+          id?: string
+          is_active?: boolean
+          link_url?: string | null
+          semester_number?: number
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ai_section: {
+        Row: {
+          cta_text: string | null
+          cta_url: string | null
+          description: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean
+          subtitle: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          cta_text?: string | null
+          cta_url?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          subtitle?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          cta_text?: string | null
+          cta_url?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          subtitle?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      batches: {
+        Row: {
+          cover_image_url: string | null
+          created_at: string
+          description: string | null
+          end_date: string | null
+          id: string
+          is_active: boolean
+          name: string
+          price: number
+          semester: string | null
+          start_date: string | null
+          updated_at: string
+        }
+        Insert: {
+          cover_image_url?: string | null
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          price?: number
+          semester?: string | null
+          start_date?: string | null
+          updated_at?: string
+        }
+        Update: {
+          cover_image_url?: string | null
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          price?: number
+          semester?: string | null
+          start_date?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      blog_posts: {
+        Row: {
+          author_id: string | null
+          content: string | null
+          cover_image_url: string | null
+          created_at: string
+          excerpt: string | null
+          id: string
+          is_published: boolean
+          published_at: string | null
+          slug: string
+          tags: string[] | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          author_id?: string | null
+          content?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          is_published?: boolean
+          published_at?: string | null
+          slug: string
+          tags?: string[] | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string | null
+          content?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          is_published?: boolean
+          published_at?: string | null
+          slug?: string
+          tags?: string[] | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      enrollments: {
+        Row: {
+          amount_paid: number | null
+          batch_id: string
+          enrolled_at: string
+          id: string
+          payment_reference: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount_paid?: number | null
+          batch_id: string
+          enrolled_at?: string
+          id?: string
+          payment_reference?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_paid?: number | null
+          batch_id?: string
+          enrolled_at?: string
+          id?: string
+          payment_reference?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enrollments_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exams: {
+        Row: {
+          batch_id: string | null
+          created_at: string
+          description: string | null
+          duration_minutes: number | null
+          ends_at: string | null
+          id: string
+          is_published: boolean
+          semester: string | null
+          starts_at: string | null
+          subject: string | null
+          title: string
+          total_marks: number | null
+          updated_at: string
+        }
+        Insert: {
+          batch_id?: string | null
+          created_at?: string
+          description?: string | null
+          duration_minutes?: number | null
+          ends_at?: string | null
+          id?: string
+          is_published?: boolean
+          semester?: string | null
+          starts_at?: string | null
+          subject?: string | null
+          title: string
+          total_marks?: number | null
+          updated_at?: string
+        }
+        Update: {
+          batch_id?: string | null
+          created_at?: string
+          description?: string | null
+          duration_minutes?: number | null
+          ends_at?: string | null
+          id?: string
+          is_published?: boolean
+          semester?: string | null
+          starts_at?: string | null
+          subject?: string | null
+          title?: string
+          total_marks?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exams_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      feature_cards: {
+        Row: {
+          created_at: string
+          description: string | null
+          gradient: string | null
+          icon_name: string | null
+          id: string
+          is_active: boolean
+          link_url: string | null
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          gradient?: string | null
+          icon_name?: string | null
+          id?: string
+          is_active?: boolean
+          link_url?: string | null
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          gradient?: string | null
+          icon_name?: string | null
+          id?: string
+          is_active?: boolean
+          link_url?: string | null
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      hero_banners: {
+        Row: {
+          created_at: string
+          id: string
+          image_url: string
+          is_active: boolean
+          link_url: string | null
+          sort_order: number
+          subtitle: string | null
+          title: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          image_url: string
+          is_active?: boolean
+          link_url?: string | null
+          sort_order?: number
+          subtitle?: string | null
+          title?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_url?: string
+          is_active?: boolean
+          link_url?: string | null
+          sort_order?: number
+          subtitle?: string | null
+          title?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      live_classes: {
+        Row: {
+          batch_id: string | null
+          created_at: string
+          description: string | null
+          drive_file_id: string | null
+          duration_minutes: number | null
+          id: string
+          is_free: boolean
+          is_published: boolean
+          scheduled_at: string | null
+          subject: string | null
+          teacher_id: string | null
+          thumbnail_url: string | null
+          title: string
+          updated_at: string
+          video_source: Database["public"]["Enums"]["video_source"]
+          video_url: string | null
+        }
+        Insert: {
+          batch_id?: string | null
+          created_at?: string
+          description?: string | null
+          drive_file_id?: string | null
+          duration_minutes?: number | null
+          id?: string
+          is_free?: boolean
+          is_published?: boolean
+          scheduled_at?: string | null
+          subject?: string | null
+          teacher_id?: string | null
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string
+          video_source?: Database["public"]["Enums"]["video_source"]
+          video_url?: string | null
+        }
+        Update: {
+          batch_id?: string | null
+          created_at?: string
+          description?: string | null
+          drive_file_id?: string | null
+          duration_minutes?: number | null
+          id?: string
+          is_free?: boolean
+          is_published?: boolean
+          scheduled_at?: string | null
+          subject?: string | null
+          teacher_id?: string | null
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string
+          video_source?: Database["public"]["Enums"]["video_source"]
+          video_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "live_classes_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "live_classes_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
+            referencedRelation: "teachers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      materials: {
+        Row: {
+          cover_image_url: string | null
+          created_at: string
+          description: string | null
+          file_size_kb: number | null
+          file_type: string | null
+          file_url: string | null
+          id: string
+          is_active: boolean
+          is_public: boolean
+          semester: string | null
+          sort_order: number
+          subject: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          cover_image_url?: string | null
+          created_at?: string
+          description?: string | null
+          file_size_kb?: number | null
+          file_type?: string | null
+          file_url?: string | null
+          id?: string
+          is_active?: boolean
+          is_public?: boolean
+          semester?: string | null
+          sort_order?: number
+          subject?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          cover_image_url?: string | null
+          created_at?: string
+          description?: string | null
+          file_size_kb?: number | null
+          file_type?: string | null
+          file_url?: string | null
+          id?: string
+          is_active?: boolean
+          is_public?: boolean
+          semester?: string | null
+          sort_order?: number
+          subject?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      media_library: {
+        Row: {
+          created_at: string
+          file_name: string
+          file_size_kb: number | null
+          file_type: string | null
+          file_url: string
+          folder: string | null
+          id: string
+          uploaded_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          file_name: string
+          file_size_kb?: number | null
+          file_type?: string | null
+          file_url: string
+          folder?: string | null
+          id?: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          file_name?: string
+          file_size_kb?: number | null
+          file_type?: string | null
+          file_url?: string
+          folder?: string | null
+          id?: string
+          uploaded_by?: string | null
+        }
+        Relationships: []
+      }
+      notices: {
+        Row: {
+          attachment_url: string | null
+          body: string | null
+          category: string | null
+          created_at: string
+          id: string
+          is_active: boolean
+          is_pinned: boolean
+          priority: string | null
+          publish_at: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          attachment_url?: string | null
+          body?: string | null
+          category?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_pinned?: boolean
+          priority?: string | null
+          publish_at?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          attachment_url?: string | null
+          body?: string | null
+          category?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_pinned?: boolean
+          priority?: string | null
+          publish_at?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          address: string | null
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          department: string | null
+          full_name: string | null
+          id: string
+          institution: string | null
+          phone: string | null
+          semester: string | null
+          updated_at: string
+        }
+        Insert: {
+          address?: string | null
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          department?: string | null
+          full_name?: string | null
+          id: string
+          institution?: string | null
+          phone?: string | null
+          semester?: string | null
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          department?: string | null
+          full_name?: string | null
+          id?: string
+          institution?: string | null
+          phone?: string | null
+          semester?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      short_suggestions: {
+        Row: {
+          cover_image_url: string | null
+          created_at: string
+          description: string | null
+          file_size_kb: number | null
+          id: string
+          is_active: boolean
+          pdf_url: string | null
+          semester: string | null
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          cover_image_url?: string | null
+          created_at?: string
+          description?: string | null
+          file_size_kb?: number | null
+          id?: string
+          is_active?: boolean
+          pdf_url?: string | null
+          semester?: string | null
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          cover_image_url?: string | null
+          created_at?: string
+          description?: string | null
+          file_size_kb?: number | null
+          id?: string
+          is_active?: boolean
+          pdf_url?: string | null
+          semester?: string | null
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value?: Json
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: []
+      }
+      teachers: {
+        Row: {
+          bio: string | null
+          created_at: string
+          designation: string | null
+          facebook_url: string | null
+          id: string
+          is_active: boolean
+          name: string
+          photo_url: string | null
+          sort_order: number
+          subject: string | null
+          updated_at: string
+          youtube_url: string | null
+        }
+        Insert: {
+          bio?: string | null
+          created_at?: string
+          designation?: string | null
+          facebook_url?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          photo_url?: string | null
+          sort_order?: number
+          subject?: string | null
+          updated_at?: string
+          youtube_url?: string | null
+        }
+        Update: {
+          bio?: string | null
+          created_at?: string
+          designation?: string | null
+          facebook_url?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          photo_url?: string | null
+          sort_order?: number
+          subject?: string | null
+          updated_at?: string
+          youtube_url?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "teacher" | "student"
+      video_source: "youtube" | "drive" | "vimeo" | "other"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +859,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "teacher", "student"],
+      video_source: ["youtube", "drive", "vimeo", "other"],
+    },
   },
 } as const

@@ -110,7 +110,7 @@ function HeroSlider() {
       <div className="relative w-full overflow-hidden aspect-[16/9] sm:aspect-[21/9] md:h-[460px] lg:h-[560px] md:aspect-auto">
         <div className="flex h-full transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
           {banners.map((b, idx) => (
-            <img key={idx} src={b} alt={`banner ${idx + 1}`} className="w-full h-full flex-shrink-0 object-contain sm:object-cover block" />
+            <img key={idx} src={b} alt={`banner ${idx + 1}`} className="w-full h-full flex-shrink-0 object-cover block" />
           ))}
         </div>
         <button onClick={() => setI((i - 1 + banners.length) % banners.length)} className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 sm:w-12 sm:h-12 grid place-items-center shadow-soft">
@@ -290,17 +290,19 @@ function TeachersSection() {
           {loop.map((t, i) => {
             const [from, to] = palette[i % palette.length];
             return (
-              <div key={i} className="w-64 shrink-0 bg-white rounded-2xl border border-border p-5 text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
+              <div key={i} className="w-64 shrink-0 bg-white rounded-2xl border border-border overflow-hidden text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
                 <div
-                  className="w-24 h-24 mx-auto rounded-full grid place-items-center text-white font-display font-extrabold text-3xl ring-4 ring-brand-soft shadow-elegant"
+                  className="w-full aspect-square grid place-items-center text-white font-display font-extrabold text-7xl"
                   style={{ backgroundImage: `linear-gradient(135deg, ${from}, ${to})` }}
                 >
                   {t.name.split(" ").pop()?.[0]}
                 </div>
-                <div className="mt-4 font-bold text-brand">{t.name}</div>
-                <div className="text-xs mt-1 inline-block bg-brand-soft text-brand-accent font-semibold px-2 py-0.5 rounded-full">{t.inst}</div>
-                <div className="mt-2 text-sm text-muted-foreground">{t.exp}</div>
-                <div className="text-xs mt-1 text-brand/70">{t.sub}</div>
+                <div className="p-4">
+                  <div className="font-bold text-brand">{t.name}</div>
+                  <div className="text-xs mt-1 inline-block bg-brand-soft text-brand-accent font-semibold px-2 py-0.5 rounded-full">{t.inst}</div>
+                  <div className="mt-2 text-sm text-muted-foreground">{t.exp}</div>
+                  <div className="text-xs mt-1 text-brand/70">{t.sub}</div>
+                </div>
               </div>
             );
           })}

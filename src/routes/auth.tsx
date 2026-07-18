@@ -224,7 +224,8 @@ function AuthPage() {
                     </>
                   ) : (
                     <>
-                      রেজিস্ট্রেশন করুন <br />
+                      <span className="bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 bg-clip-text text-transparent">রেজিস্ট্রেশন করুন</span>
+
                       <span className="bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 bg-clip-text text-transparent">রেজিস্ট্রেশন করুন</span>
                     </>
                   )}

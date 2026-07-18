@@ -101,29 +101,61 @@ function Header() {
 
 function HeroSlider() {
   const [i, setI] = useState(0);
+  const [slides, setSlides] = useState<{ image_url: string; title?: string; link_url?: string }[]>([]);
+
   useEffect(() => {
-    const t = setInterval(() => setI(v => (v + 1) % banners.length), 4500);
-    return () => clearInterval(t);
+    import("@/integrations/supabase/client").then(({ supabase }) => {
+      supabase
+        .from("hero_banners")
+        .select("image_url,title,link_url,sort_order,is_active")
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true })
+        .then(({ data }) => {
+          const rows = (data ?? []).filter((r: any) => r.image_url);
+          if (rows.length) setSlides(rows);
+          else setSlides([{ image_url: banner1 }, { image_url: banner2 }, { image_url: banner3 }]);
+        });
+    });
   }, []);
+
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const t = setInterval(() => setI(v => (v + 1) % slides.length), 4500);
+    return () => clearInterval(t);
+  }, [slides.length]);
+
+  if (!slides.length) {
+    return <section className="relative w-full bg-brand aspect-[16/9] sm:aspect-[21/9] md:h-[460px] lg:h-[560px] md:aspect-auto" />;
+  }
+
+  const go = (n: number) => setI((n + slides.length) % slides.length);
+
   return (
     <section className="relative w-full bg-brand block leading-none">
       <div className="relative w-full overflow-hidden aspect-[16/9] sm:aspect-[21/9] md:h-[460px] lg:h-[560px] md:aspect-auto">
         <div className="flex h-full transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
-          {banners.map((b, idx) => (
-            <img key={idx} src={b} alt={`banner ${idx + 1}`} className="w-full h-full flex-shrink-0 object-cover block" />
-          ))}
+          {slides.map((s, idx) => {
+            const img = <img src={s.image_url} alt={s.title ?? `banner ${idx + 1}`} className="w-full h-full flex-shrink-0 object-cover block" />;
+            return s.link_url
+              ? <a key={idx} href={s.link_url} className="w-full h-full flex-shrink-0 block">{img}</a>
+              : <div key={idx} className="w-full h-full flex-shrink-0">{img}</div>;
+          })}
         </div>
-        <button onClick={() => setI((i - 1 + banners.length) % banners.length)} className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 sm:w-12 sm:h-12 grid place-items-center shadow-soft">
-          <ChevronLeft className="w-5 h-5 text-brand" />
-        </button>
-        <button onClick={() => setI((i + 1) % banners.length)} className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 sm:w-12 sm:h-12 grid place-items-center shadow-soft">
-          <ChevronRight className="w-5 h-5 text-brand" />
-        </button>
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5">
-          {banners.map((_, idx) => (
-            <button key={idx} onClick={() => setI(idx)} className={`h-1.5 rounded-full transition-all ${idx === i ? "w-6 bg-white" : "w-2 bg-white/60"}`} />
-          ))}
-        </div>
+        {slides.length > 1 && (
+          <>
+            <button onClick={() => go(i - 1)} className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 sm:w-12 sm:h-12 grid place-items-center shadow-soft">
+              <ChevronLeft className="w-5 h-5 text-brand" />
+            </button>
+            <button onClick={() => go(i + 1)} className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 sm:w-12 sm:h-12 grid place-items-center shadow-soft">
+              <ChevronRight className="w-5 h-5 text-brand" />
+            </button>
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5">
+              {slides.map((_, idx) => (
+                <button key={idx} onClick={() => setI(idx)} className={`h-1.5 rounded-full transition-all ${idx === i ? "w-6 bg-white" : "w-2 bg-white/60"}`} />
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

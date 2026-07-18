@@ -132,7 +132,7 @@ function HeroSlider() {
 
   return (
     <section className="relative w-full bg-brand block leading-none">
-      <div className="relative w-full overflow-hidden aspect-[16/9] sm:aspect-[21/9] md:h-[460px] lg:h-[560px] md:aspect-auto">
+      <div className="relative w-full overflow-hidden aspect-[21/9]">
         <div className="flex h-full transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
           {slides.map((s, idx) => {
             const img = <img src={s.image_url} alt={s.title ?? `banner ${idx + 1}`} className="w-full h-full flex-shrink-0 object-cover block" />;

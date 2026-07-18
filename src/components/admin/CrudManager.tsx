@@ -173,7 +173,7 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
                       sizeKb={editing.file_size_kb}
                       category={f.driveCategory ?? "materials"}
                       accept={f.accept ?? "application/pdf"}
-                      onUploaded={(meta) => setEditing({ ...editing, [f.key]: meta.drive_file_id, original_filename: meta.original_filename, file_size_kb: meta.file_size_kb, drive_mime_type: meta.drive_mime_type })}
+                      onUploaded={(meta: { drive_file_id: string; original_filename: string; file_size_kb: number; drive_mime_type: string }) => setEditing({ ...editing, [f.key]: meta.drive_file_id, original_filename: meta.original_filename, file_size_kb: meta.file_size_kb, drive_mime_type: meta.drive_mime_type })}
                     />
                   ) : (
                     <input type={f.type === "number" ? "number" : f.type === "url" ? "url" : "text"}

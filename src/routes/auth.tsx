@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { z } from "zod";
+import { getPolytechnics } from "@/lib/polytechnics";
 
 export const Route = createFileRoute("/auth")({
   component: AuthPage,
@@ -80,14 +81,38 @@ function AuthPage() {
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState<{ type: "error" | "ok"; text: string } | null>(null);
   const [form, setForm] = useState(initialForm);
+  const [polyFocus, setPolyFocus] = useState(false);
+  const polyBoxRef = useRef<HTMLDivElement>(null);
+
+  async function routeAfterAuth(uid: string) {
+    const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", uid);
+    const isAdmin = roles?.some((r: any) => r.role === "admin");
+    navigate({ to: isAdmin ? "/admin" : "/" });
+  }
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate({ to: "/" });
+      if (data.session) routeAfterAuth(data.session.user.id);
     });
-  }, [navigate]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    function onClick(e: MouseEvent) {
+      if (polyBoxRef.current && !polyBoxRef.current.contains(e.target as Node)) setPolyFocus(false);
+    }
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, []);
 
   const update = (k: keyof typeof initialForm, v: string) => setForm((f) => ({ ...f, [k]: v }));
+
+  const polySuggestions = useMemo(() => {
+    const list = getPolytechnics(form.polytechnic_type);
+    const q = form.polytechnic_name.trim().toLowerCase();
+    if (!q) return list.slice(0, 8);
+    return list.filter((p) => p.toLowerCase().includes(q)).slice(0, 10);
+  }, [form.polytechnic_type, form.polytechnic_name]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -100,13 +125,13 @@ function AuthPage() {
           setMsg({ type: "error", text: parsed.error.issues[0].message });
           return;
         }
-        const { error } = await supabase.auth.signInWithPassword({
+        const { data, error } = await supabase.auth.signInWithPassword({
           email: parsed.data.email,
           password: parsed.data.password,
         });
         if (error) throw error;
         setMsg({ type: "ok", text: "লগইন সফল! রিডাইরেক্ট হচ্ছে..." });
-        setTimeout(() => navigate({ to: "/" }), 400);
+        setTimeout(() => routeAfterAuth(data.user!.id), 300);
       } else {
         const parsed = signUpSchema.safeParse(form);
         if (!parsed.success) {
@@ -201,9 +226,36 @@ function AuthPage() {
                     {SEMESTERS.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
-                <div className="sm:col-span-2">
+                <div className="sm:col-span-2 relative" ref={polyBoxRef}>
                   <label className={labelCls}>পলিটেকনিক ইনস্টিটিউটের নাম *</label>
-                  <input type="text" value={form.polytechnic_name} onChange={(e) => update("polytechnic_name", e.target.value)} className={inputCls} placeholder="যেমন: ঢাকা পলিটেকনিক ইনস্টিটিউট" />
+                  <input
+                    type="text"
+                    value={form.polytechnic_name}
+                    onChange={(e) => { update("polytechnic_name", e.target.value); setPolyFocus(true); }}
+                    onFocus={() => setPolyFocus(true)}
+                    className={inputCls}
+                    placeholder={form.polytechnic_type ? "নামের প্রথম অক্ষর টাইপ করুন..." : "প্রথমে পলিটেকনিকের ধরন সিলেক্ট করুন"}
+                    autoComplete="off"
+                  />
+                  {polyFocus && polySuggestions.length > 0 && (
+                    <div className="absolute z-30 left-0 right-0 mt-1 max-h-64 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl">
+                      {polySuggestions.map((p) => (
+                        <button
+                          type="button"
+                          key={p}
+                          onClick={() => { update("polytechnic_name", p); setPolyFocus(false); }}
+                          className="w-full text-left px-4 py-2.5 text-sm hover:bg-blue-50 hover:text-blue-700 border-b border-slate-100 last:border-b-0"
+                        >
+                          {p}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {form.polytechnic_type && polyFocus && polySuggestions.length === 0 && (
+                    <div className="absolute z-30 left-0 right-0 mt-1 rounded-xl border border-slate-200 bg-white shadow-xl px-4 py-3 text-sm text-slate-500">
+                      কোন match পাওয়া যায়নি — আপনি নিজেই নাম টাইপ করতে পারবেন
+                    </div>
+                  )}
                 </div>
                 <div>
                   <label className={labelCls}>রোল নম্বর *</label>

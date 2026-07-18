@@ -84,7 +84,7 @@ function Header() {
           <a href="tel:+8801700000000" className="hidden sm:inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-brand-accent">
             <Phone className="w-4 h-4" /> কল করো
           </a>
-          <a href="#" className="inline-flex items-center rounded-full bg-gradient-brand text-brand-foreground px-4 sm:px-5 py-2 text-sm font-semibold shadow-soft hover:opacity-95 transition">লগ ইন</a>
+          <a href="/auth" className="inline-flex items-center rounded-full bg-gradient-brand text-brand-foreground px-4 sm:px-5 py-2 text-sm font-semibold shadow-soft hover:opacity-95 transition">লগ ইন</a>
           <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="menu">
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>

@@ -160,6 +160,15 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
                       <input type="checkbox" checked={!!editing[f.key]} onChange={(e) => setEditing({ ...editing, [f.key]: e.target.checked })} className="w-4 h-4" />
                       <span className="text-sm text-slate-600">Active</span>
                     </label>
+                  ) : f.type === "drive" ? (
+                    <DriveUploadField
+                      value={editing[f.key]}
+                      filename={editing.original_filename}
+                      sizeKb={editing.file_size_kb}
+                      category={f.driveCategory ?? "materials"}
+                      accept={f.accept ?? "application/pdf"}
+                      onUploaded={(meta) => setEditing({ ...editing, [f.key]: meta.drive_file_id, original_filename: meta.original_filename, file_size_kb: meta.file_size_kb, drive_mime_type: meta.drive_mime_type })}
+                    />
                   ) : (
                     <input type={f.type === "number" ? "number" : f.type === "url" ? "url" : "text"}
                       value={editing[f.key] ?? ""} onChange={(e) => setEditing({ ...editing, [f.key]: e.target.value })}

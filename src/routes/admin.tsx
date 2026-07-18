@@ -14,7 +14,7 @@ function AdminGate() {
 
   useEffect(() => {
     if (!loading && (!isAuthenticated || !isAdmin)) {
-      navigate({ to: "/admin-login" });
+      navigate({ to: "/auth" });
     }
   }, [loading, isAuthenticated, isAdmin, navigate]);
 

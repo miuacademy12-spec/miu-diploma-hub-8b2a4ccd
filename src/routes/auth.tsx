@@ -81,14 +81,38 @@ function AuthPage() {
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState<{ type: "error" | "ok"; text: string } | null>(null);
   const [form, setForm] = useState(initialForm);
+  const [polyFocus, setPolyFocus] = useState(false);
+  const polyBoxRef = useRef<HTMLDivElement>(null);
+
+  async function routeAfterAuth(uid: string) {
+    const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", uid);
+    const isAdmin = roles?.some((r: any) => r.role === "admin");
+    navigate({ to: isAdmin ? "/admin" : "/" });
+  }
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate({ to: "/" });
+      if (data.session) routeAfterAuth(data.session.user.id);
     });
-  }, [navigate]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    function onClick(e: MouseEvent) {
+      if (polyBoxRef.current && !polyBoxRef.current.contains(e.target as Node)) setPolyFocus(false);
+    }
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, []);
 
   const update = (k: keyof typeof initialForm, v: string) => setForm((f) => ({ ...f, [k]: v }));
+
+  const polySuggestions = useMemo(() => {
+    const list = getPolytechnics(form.polytechnic_type);
+    const q = form.polytechnic_name.trim().toLowerCase();
+    if (!q) return list.slice(0, 8);
+    return list.filter((p) => p.toLowerCase().includes(q)).slice(0, 10);
+  }, [form.polytechnic_type, form.polytechnic_name]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -101,13 +125,13 @@ function AuthPage() {
           setMsg({ type: "error", text: parsed.error.issues[0].message });
           return;
         }
-        const { error } = await supabase.auth.signInWithPassword({
+        const { data, error } = await supabase.auth.signInWithPassword({
           email: parsed.data.email,
           password: parsed.data.password,
         });
         if (error) throw error;
         setMsg({ type: "ok", text: "লগইন সফল! রিডাইরেক্ট হচ্ছে..." });
-        setTimeout(() => navigate({ to: "/" }), 400);
+        setTimeout(() => routeAfterAuth(data.user!.id), 300);
       } else {
         const parsed = signUpSchema.safeParse(form);
         if (!parsed.success) {

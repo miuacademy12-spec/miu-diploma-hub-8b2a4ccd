@@ -179,6 +179,33 @@ export type Database = {
         }
         Relationships: []
       }
+      drive_folders: {
+        Row: {
+          category: string
+          created_at: string
+          folder_id: string
+          folder_name: string
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          folder_id: string
+          folder_name: string
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          folder_id?: string
+          folder_name?: string
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       enrollments: {
         Row: {
           amount_paid: number | null
@@ -428,12 +455,16 @@ export type Database = {
           cover_image_url: string | null
           created_at: string
           description: string | null
+          drive_file_id: string | null
+          drive_mime_type: string | null
           file_size_kb: number | null
           file_type: string | null
           file_url: string | null
           id: string
           is_active: boolean
           is_public: boolean
+          login_required: boolean
+          original_filename: string | null
           semester: string | null
           sort_order: number
           subject: string | null
@@ -444,12 +475,16 @@ export type Database = {
           cover_image_url?: string | null
           created_at?: string
           description?: string | null
+          drive_file_id?: string | null
+          drive_mime_type?: string | null
           file_size_kb?: number | null
           file_type?: string | null
           file_url?: string | null
           id?: string
           is_active?: boolean
           is_public?: boolean
+          login_required?: boolean
+          original_filename?: string | null
           semester?: string | null
           sort_order?: number
           subject?: string | null
@@ -460,12 +495,16 @@ export type Database = {
           cover_image_url?: string | null
           created_at?: string
           description?: string | null
+          drive_file_id?: string | null
+          drive_mime_type?: string | null
           file_size_kb?: number | null
           file_type?: string | null
           file_url?: string | null
           id?: string
           is_active?: boolean
           is_public?: boolean
+          login_required?: boolean
+          original_filename?: string | null
           semester?: string | null
           sort_order?: number
           subject?: string | null
@@ -614,9 +653,13 @@ export type Database = {
           cover_image_url: string | null
           created_at: string
           description: string | null
+          drive_file_id: string | null
+          drive_mime_type: string | null
           file_size_kb: number | null
           id: string
           is_active: boolean
+          login_required: boolean
+          original_filename: string | null
           pdf_url: string | null
           semester: string | null
           sort_order: number
@@ -627,9 +670,13 @@ export type Database = {
           cover_image_url?: string | null
           created_at?: string
           description?: string | null
+          drive_file_id?: string | null
+          drive_mime_type?: string | null
           file_size_kb?: number | null
           id?: string
           is_active?: boolean
+          login_required?: boolean
+          original_filename?: string | null
           pdf_url?: string | null
           semester?: string | null
           sort_order?: number
@@ -640,9 +687,13 @@ export type Database = {
           cover_image_url?: string | null
           created_at?: string
           description?: string | null
+          drive_file_id?: string | null
+          drive_mime_type?: string | null
           file_size_kb?: number | null
           id?: string
           is_active?: boolean
+          login_required?: boolean
+          original_filename?: string | null
           pdf_url?: string | null
           semester?: string | null
           sort_order?: number

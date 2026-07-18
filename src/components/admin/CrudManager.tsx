@@ -61,9 +61,15 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
       fields.forEach((f) => {
         let v = editing[f.key];
         if (f.type === "number") v = v === "" || v == null ? null : Number(v);
-        if (f.type === "text" || f.type === "textarea" || f.type === "url") v = v ?? "";
+        if (f.type === "text" || f.type === "textarea" || f.type === "url" || f.type === "drive") v = v ?? "";
         payload[f.key] = v;
       });
+      // Persist Drive metadata alongside drive field
+      if (fields.some((f) => f.type === "drive")) {
+        if (editing.original_filename !== undefined) payload.original_filename = editing.original_filename ?? null;
+        if (editing.file_size_kb !== undefined) payload.file_size_kb = editing.file_size_kb == null || editing.file_size_kb === "" ? null : Number(editing.file_size_kb);
+        if (editing.drive_mime_type !== undefined) payload.drive_mime_type = editing.drive_mime_type ?? null;
+      }
       if (editing.id) {
         const { error } = await supabase.from(table as any).update(payload).eq("id", editing.id);
         if (error) throw error;

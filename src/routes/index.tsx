@@ -125,7 +125,7 @@ function HeroSlider() {
   }, [slides.length]);
 
   if (!slides.length) {
-    return <section className="relative w-full bg-brand aspect-[16/9] sm:aspect-[21/9] md:h-[460px] lg:h-[560px] md:aspect-auto" />;
+    return <section className="relative w-full bg-brand aspect-[21/9]" />;
   }
 
   const go = (n: number) => setI((n + slides.length) % slides.length);

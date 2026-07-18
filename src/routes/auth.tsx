@@ -349,9 +349,9 @@ function AuthPage() {
             </div>
           </div>
         </div>
-      </div>
   );
 }
+
 
 const inputCls = "w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50/60 hover:bg-white focus:bg-white transition text-sm text-slate-900 placeholder:text-slate-400";
 

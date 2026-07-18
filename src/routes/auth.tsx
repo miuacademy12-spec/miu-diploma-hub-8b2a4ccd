@@ -185,34 +185,31 @@ function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen w-full relative overflow-hidden" style={{ background: "linear-gradient(135deg,#0b1120 0%,#0f172a 40%,#1e3a8a 100%)" }}>
+    <div className="min-h-screen lg:h-screen w-full relative overflow-hidden" style={{ background: "linear-gradient(135deg,#0b1120 0%,#0f172a 40%,#1e3a8a 100%)" }}>
       {/* Ambient orbs */}
       <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full opacity-30 blur-3xl" style={{ background: "radial-gradient(circle,#3b82f6,transparent 70%)" }} />
       <div className="pointer-events-none absolute -bottom-40 -right-40 h-[28rem] w-[28rem] rounded-full opacity-25 blur-3xl" style={{ background: "radial-gradient(circle,#8b5cf6,transparent 70%)" }} />
       <div className="pointer-events-none absolute top-1/3 right-1/4 h-72 w-72 rounded-full opacity-20 blur-3xl" style={{ background: "radial-gradient(circle,#06b6d4,transparent 70%)" }} />
 
-      <div className="relative z-10 min-h-screen w-full flex flex-col">
-        <div className="px-4 sm:px-6 lg:px-8 pt-4 lg:pt-5">
-          <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium transition">
-            <ArrowLeft className="h-4 w-4" /> হোমে ফিরে যান
-          </Link>
-        </div>
-
-        <div className="flex-1 grid lg:grid-cols-[1.05fr_1.15fr] overflow-hidden bg-white/5 backdrop-blur-xl border-t border-white/10">
+      <div className="relative z-10 min-h-screen lg:h-screen w-full grid lg:grid-cols-[1.05fr_1.15fr] bg-white/5 backdrop-blur-xl">
           {/* LEFT — Brand / Info panel */}
           <BrandPanel mode={mode} />
 
           {/* RIGHT — Form panel */}
-          <div className="bg-white p-6 sm:p-10 lg:p-12 overflow-y-auto">
+          <div className="bg-white p-5 sm:p-8 lg:px-10 lg:py-6 lg:h-screen lg:overflow-y-auto">
             <div className="max-w-xl mx-auto">
-              {/* Mobile logo — centered at top */}
-              <div className="flex lg:hidden flex-col items-center mb-5">
+              {/* Mobile-only back link + logo (centered) */}
+              <div className="flex lg:hidden flex-col items-center mb-4">
+                <Link to="/" className="self-start inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 text-xs font-medium mb-3">
+                  <ArrowLeft className="h-3.5 w-3.5" /> হোমে ফিরে যান
+                </Link>
                 <div className="h-16 w-16 rounded-2xl grid place-items-center shadow-xl mb-2" style={{ background: "linear-gradient(135deg,#2563eb,#7c3aed)" }}>
                   <GraduationCap className="h-8 w-8 text-white" />
                 </div>
                 <div className="text-2xl font-black tracking-tight text-slate-900">MIU</div>
                 <div className="text-[11px] text-slate-500 -mt-0.5">Learn · Grow · Succeed</div>
               </div>
+
 
               <div className="mb-6 text-center lg:text-left">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-3">
@@ -227,7 +224,8 @@ function AuthPage() {
                     </>
                   ) : (
                     <>
-                      রেজিস্ট্রেশন করুন <br />
+                      <span className="bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 bg-clip-text text-transparent">রেজিস্ট্রেশন করুন</span>
+
                       <span className="bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 bg-clip-text text-transparent">রেজিস্ট্রেশন করুন</span>
                     </>
                   )}
@@ -352,9 +350,9 @@ function AuthPage() {
             </div>
           </div>
         </div>
-      </div>
   );
 }
+
 
 const inputCls = "w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50/60 hover:bg-white focus:bg-white transition text-sm text-slate-900 placeholder:text-slate-400";
 

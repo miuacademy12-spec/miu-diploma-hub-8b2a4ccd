@@ -1,18 +1,22 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, PageHeader, BtnPrimary, StatusPill } from "./AdminShell";
-import { Loader2, Edit3, Trash2, Plus, X, Save } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { adminUploadDriveFile } from "@/lib/drive.functions";
+import { Card, PageHeader, StatusPill } from "./AdminShell";
+import { Loader2, Edit3, Trash2, Plus, X, Save, UploadCloud, FileCheck2 } from "lucide-react";
 import { toast } from "sonner";
 
 export type FieldDef = {
   key: string;
   label: string;
-  type: "text" | "textarea" | "number" | "url" | "select" | "boolean";
+  type: "text" | "textarea" | "number" | "url" | "select" | "boolean" | "drive";
   options?: { value: string; label: string }[];
   required?: boolean;
   defaultValue?: any;
   placeholder?: string;
   colSpan?: 1 | 2;
+  driveCategory?: "short_suggestions" | "materials" | "books" | "live_classes";
+  accept?: string;
 };
 
 export type CrudProps = {
@@ -57,9 +61,15 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
       fields.forEach((f) => {
         let v = editing[f.key];
         if (f.type === "number") v = v === "" || v == null ? null : Number(v);
-        if (f.type === "text" || f.type === "textarea" || f.type === "url") v = v ?? "";
+        if (f.type === "text" || f.type === "textarea" || f.type === "url" || f.type === "drive") v = v ?? "";
         payload[f.key] = v;
       });
+      // Persist Drive metadata alongside drive field
+      if (fields.some((f) => f.type === "drive")) {
+        if (editing.original_filename !== undefined) payload.original_filename = editing.original_filename ?? null;
+        if (editing.file_size_kb !== undefined) payload.file_size_kb = editing.file_size_kb == null || editing.file_size_kb === "" ? null : Number(editing.file_size_kb);
+        if (editing.drive_mime_type !== undefined) payload.drive_mime_type = editing.drive_mime_type ?? null;
+      }
       if (editing.id) {
         const { error } = await supabase.from(table as any).update(payload).eq("id", editing.id);
         if (error) throw error;
@@ -156,6 +166,15 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
                       <input type="checkbox" checked={!!editing[f.key]} onChange={(e) => setEditing({ ...editing, [f.key]: e.target.checked })} className="w-4 h-4" />
                       <span className="text-sm text-slate-600">Active</span>
                     </label>
+                  ) : f.type === "drive" ? (
+                    <DriveUploadField
+                      value={editing[f.key]}
+                      filename={editing.original_filename}
+                      sizeKb={editing.file_size_kb}
+                      category={f.driveCategory ?? "materials"}
+                      accept={f.accept ?? "application/pdf"}
+                      onUploaded={(meta: { drive_file_id: string; original_filename: string; file_size_kb: number; drive_mime_type: string }) => setEditing({ ...editing, [f.key]: meta.drive_file_id, original_filename: meta.original_filename, file_size_kb: meta.file_size_kb, drive_mime_type: meta.drive_mime_type })}
+                    />
                   ) : (
                     <input type={f.type === "number" ? "number" : f.type === "url" ? "url" : "text"}
                       value={editing[f.key] ?? ""} onChange={(e) => setEditing({ ...editing, [f.key]: e.target.value })}
@@ -174,6 +193,62 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function DriveUploadField({ value, filename, sizeKb, category, accept, onUploaded }: {
+  value?: string | null;
+  filename?: string | null;
+  sizeKb?: number | null;
+  category: "short_suggestions" | "materials" | "books" | "live_classes";
+  accept: string;
+  onUploaded: (meta: { drive_file_id: string; original_filename: string; file_size_kb: number; drive_mime_type: string }) => void;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+  const uploadFn = useServerFn(adminUploadDriveFile);
+
+  async function handleFile(file: File) {
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append("category", category);
+      fd.append("file", file);
+      const res: any = await uploadFn({ data: fd });
+      onUploaded(res);
+      toast.success("Google Drive-এ আপলোড সম্পন্ন");
+    } catch (err: any) {
+      toast.error(err?.message ?? "Upload failed");
+    } finally {
+      setUploading(false);
+      if (inputRef.current) inputRef.current.value = "";
+    }
+  }
+
+  return (
+    <div className="mt-1 space-y-2">
+      <div className="rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/60 p-4 hover:border-[#3b6bff]/50 transition">
+        {value ? (
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 grid place-items-center text-white shadow"><FileCheck2 className="w-5 h-5" /></div>
+            <div className="flex-1 min-w-0">
+              <div className="text-sm font-semibold text-slate-800 truncate">{filename ?? "Uploaded"}</div>
+              <div className="text-[11px] text-slate-500">Drive ID: <span className="font-mono">{value.slice(0, 12)}…</span>{sizeKb ? ` • ${sizeKb} KB` : ""}</div>
+            </div>
+            <button type="button" onClick={() => inputRef.current?.click()} className="text-xs font-semibold text-[#3b6bff] hover:underline">Replace</button>
+          </div>
+        ) : (
+          <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading}
+            className="w-full flex flex-col items-center gap-2 py-4 text-slate-600 hover:text-[#3b6bff] transition disabled:opacity-60">
+            {uploading ? <Loader2 className="w-6 h-6 animate-spin" /> : <UploadCloud className="w-7 h-7" />}
+            <div className="text-sm font-semibold">{uploading ? "আপলোড হচ্ছে…" : "Google Drive-এ আপলোড করুন"}</div>
+            <div className="text-[11px] text-slate-400">PDF/File select করুন — folder auto তৈরি হবে</div>
+          </button>
+        )}
+        <input ref={inputRef} type="file" accept={accept} className="hidden"
+          onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
+      </div>
     </div>
   );
 }

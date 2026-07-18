@@ -32,6 +32,7 @@ import { Route as AdminBlogRouteImport } from './routes/admin.blog'
 import { Route as AdminBannersRouteImport } from './routes/admin.banners'
 import { Route as AdminAiRouteImport } from './routes/admin.ai'
 import { Route as AdminSettingsIndexRouteImport } from './routes/admin.settings.index'
+import { Route as ApiPublicDownloadRouteImport } from './routes/api/public/download'
 import { Route as AdminSettingsThemeRouteImport } from './routes/admin.settings.theme'
 import { Route as AdminSettingsSeoRouteImport } from './routes/admin.settings.seo'
 import { Route as AdminSettingsHeaderRouteImport } from './routes/admin.settings.header'
@@ -152,6 +153,11 @@ const AdminSettingsIndexRoute = AdminSettingsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminSettingsRoute,
 } as any)
+const ApiPublicDownloadRoute = ApiPublicDownloadRouteImport.update({
+  id: '/api/public/download',
+  path: '/api/public/download',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminSettingsThemeRoute = AdminSettingsThemeRouteImport.update({
   id: '/theme',
   path: '/theme',
@@ -200,6 +206,7 @@ export interface FileRoutesByFullPath {
   '/admin/settings/header': typeof AdminSettingsHeaderRoute
   '/admin/settings/seo': typeof AdminSettingsSeoRoute
   '/admin/settings/theme': typeof AdminSettingsThemeRoute
+  '/api/public/download': typeof ApiPublicDownloadRoute
   '/admin/settings/': typeof AdminSettingsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -227,6 +234,7 @@ export interface FileRoutesByTo {
   '/admin/settings/header': typeof AdminSettingsHeaderRoute
   '/admin/settings/seo': typeof AdminSettingsSeoRoute
   '/admin/settings/theme': typeof AdminSettingsThemeRoute
+  '/api/public/download': typeof ApiPublicDownloadRoute
   '/admin/settings': typeof AdminSettingsIndexRoute
 }
 export interface FileRoutesById {
@@ -257,6 +265,7 @@ export interface FileRoutesById {
   '/admin/settings/header': typeof AdminSettingsHeaderRoute
   '/admin/settings/seo': typeof AdminSettingsSeoRoute
   '/admin/settings/theme': typeof AdminSettingsThemeRoute
+  '/api/public/download': typeof ApiPublicDownloadRoute
   '/admin/settings/': typeof AdminSettingsIndexRoute
 }
 export interface FileRouteTypes {
@@ -288,6 +297,7 @@ export interface FileRouteTypes {
     | '/admin/settings/header'
     | '/admin/settings/seo'
     | '/admin/settings/theme'
+    | '/api/public/download'
     | '/admin/settings/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -315,6 +325,7 @@ export interface FileRouteTypes {
     | '/admin/settings/header'
     | '/admin/settings/seo'
     | '/admin/settings/theme'
+    | '/api/public/download'
     | '/admin/settings'
   id:
     | '__root__'
@@ -344,6 +355,7 @@ export interface FileRouteTypes {
     | '/admin/settings/header'
     | '/admin/settings/seo'
     | '/admin/settings/theme'
+    | '/api/public/download'
     | '/admin/settings/'
   fileRoutesById: FileRoutesById
 }
@@ -353,6 +365,7 @@ export interface RootRouteChildren {
   AdminLoginRoute: typeof AdminLoginRoute
   AdminSetupRoute: typeof AdminSetupRoute
   AuthRoute: typeof AuthRoute
+  ApiPublicDownloadRoute: typeof ApiPublicDownloadRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -518,6 +531,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSettingsIndexRouteImport
       parentRoute: typeof AdminSettingsRoute
     }
+    '/api/public/download': {
+      id: '/api/public/download'
+      path: '/api/public/download'
+      fullPath: '/api/public/download'
+      preLoaderRoute: typeof ApiPublicDownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/settings/theme': {
       id: '/admin/settings/theme'
       path: '/theme'
@@ -617,17 +637,8 @@ const rootRouteChildren: RootRouteChildren = {
   AdminLoginRoute: AdminLoginRoute,
   AdminSetupRoute: AdminSetupRoute,
   AuthRoute: AuthRoute,
+  ApiPublicDownloadRoute: ApiPublicDownloadRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

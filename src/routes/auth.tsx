@@ -3,6 +3,25 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { z } from "zod";
 import { getPolytechnics } from "@/lib/polytechnics";
+import {
+  GraduationCap,
+  Sparkles,
+  BookOpen,
+  Users,
+  ShieldCheck,
+  Rocket,
+  Mail,
+  Lock,
+  User,
+  Phone,
+  Building2,
+  Hash,
+  Layers,
+  ChevronDown,
+  ArrowLeft,
+  CheckCircle2,
+  AlertCircle,
+} from "lucide-react";
 
 export const Route = createFileRoute("/auth")({
   component: AuthPage,
@@ -165,138 +184,259 @@ function AuthPage() {
     }
   }
 
-  const inputCls = "w-full mt-1 px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white";
-  const labelCls = "text-sm font-semibold text-slate-700";
+  return (
+    <div className="min-h-screen relative overflow-hidden" style={{ background: "linear-gradient(135deg,#0b1120 0%,#0f172a 40%,#1e3a8a 100%)" }}>
+      {/* Ambient orbs */}
+      <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full opacity-30 blur-3xl" style={{ background: "radial-gradient(circle,#3b82f6,transparent 70%)" }} />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 h-[28rem] w-[28rem] rounded-full opacity-25 blur-3xl" style={{ background: "radial-gradient(circle,#8b5cf6,transparent 70%)" }} />
+      <div className="pointer-events-none absolute top-1/3 right-1/4 h-72 w-72 rounded-full opacity-20 blur-3xl" style={{ background: "radial-gradient(circle,#06b6d4,transparent 70%)" }} />
+
+      <div className="relative z-10 min-h-screen flex items-center justify-center px-4 py-8 lg:py-12">
+        <div className="w-full max-w-6xl">
+          <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 text-sm font-medium transition">
+            <ArrowLeft className="h-4 w-4" /> হোমে ফিরে যান
+          </Link>
+
+          <div className="grid lg:grid-cols-[1.05fr_1.15fr] rounded-3xl overflow-hidden shadow-2xl bg-white/5 backdrop-blur-xl border border-white/10">
+            {/* LEFT — Brand / Info panel */}
+            <BrandPanel mode={mode} />
+
+            {/* RIGHT — Form panel */}
+            <div className="bg-white p-6 sm:p-10 lg:p-12">
+              <div className="max-w-xl mx-auto">
+                <div className="mb-6">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-3">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    MIU একাডেমিক প্ল্যাটফর্ম
+                  </div>
+                  <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                    {mode === "signin" ? "আবার স্বাগতম!" : "নতুন যাত্রা শুরু করুন"}
+                  </h1>
+                  <p className="text-slate-500 mt-2 text-sm sm:text-base">
+                    {mode === "signin" ? "আপনার একাউন্টে লগইন করে শেখা শুরু করুন" : "ডিপ্লোমা ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য professional platform"}
+                  </p>
+                </div>
+
+                {/* Toggle */}
+                <div className="relative flex bg-slate-100 rounded-2xl p-1.5 mb-6 border border-slate-200">
+                  <button type="button" onClick={() => setMode("signin")}
+                    className={`relative flex-1 py-2.5 rounded-xl text-sm font-bold transition-all ${mode === "signin" ? "text-white" : "text-slate-600 hover:text-slate-900"}`}>
+                    {mode === "signin" && <span className="absolute inset-0 rounded-xl shadow-lg" style={{ background: "linear-gradient(135deg,#2563eb,#7c3aed)" }} />}
+                    <span className="relative">লগইন</span>
+                  </button>
+                  <button type="button" onClick={() => setMode("signup")}
+                    className={`relative flex-1 py-2.5 rounded-xl text-sm font-bold transition-all ${mode === "signup" ? "text-white" : "text-slate-600 hover:text-slate-900"}`}>
+                    {mode === "signup" && <span className="absolute inset-0 rounded-xl shadow-lg" style={{ background: "linear-gradient(135deg,#2563eb,#7c3aed)" }} />}
+                    <span className="relative">রেজিস্ট্রেশন</span>
+                  </button>
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  {mode === "signup" && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <Field icon={<User className="h-4 w-4" />} label="পূর্ণ নাম" required>
+                        <input type="text" value={form.full_name} onChange={(e) => update("full_name", e.target.value)} className={inputCls} placeholder="আপনার নাম" />
+                      </Field>
+                      <Field icon={<Phone className="h-4 w-4" />} label="ফোন নম্বর" required>
+                        <input type="tel" value={form.phone} onChange={(e) => update("phone", e.target.value)} className={inputCls} placeholder="01XXXXXXXXX" />
+                      </Field>
+                      <div className="sm:col-span-2">
+                        <Field icon={<Layers className="h-4 w-4" />} label="টেকনোলজি" required>
+                          <SelectBox value={form.technology} onChange={(v) => update("technology", v)} placeholder="— টেকনোলজি সিলেক্ট করুন —" options={TECHNOLOGIES} />
+                        </Field>
+                      </div>
+                      <Field icon={<Building2 className="h-4 w-4" />} label="পলিটেকনিকের ধরন" required>
+                        <SelectBox value={form.polytechnic_type} onChange={(v) => update("polytechnic_type", v)} placeholder="— সিলেক্ট করুন —" options={["সরকারি", "বেসরকারি"]} labels={{ "সরকারি": "সরকারি পলিটেকনিক", "বেসরকারি": "বেসরকারি পলিটেকনিক" }} />
+                      </Field>
+                      <Field icon={<GraduationCap className="h-4 w-4" />} label="বর্তমান পর্ব" required>
+                        <SelectBox value={form.current_semester} onChange={(v) => update("current_semester", v)} placeholder="— পর্ব সিলেক্ট করুন —" options={SEMESTERS} />
+                      </Field>
+                      <div className="sm:col-span-2 relative" ref={polyBoxRef}>
+                        <Field icon={<Building2 className="h-4 w-4" />} label="পলিটেকনিক ইনস্টিটিউটের নাম" required>
+                          <input
+                            type="text"
+                            value={form.polytechnic_name}
+                            onChange={(e) => { update("polytechnic_name", e.target.value); setPolyFocus(true); }}
+                            onFocus={() => setPolyFocus(true)}
+                            className={inputCls}
+                            placeholder={form.polytechnic_type ? "নামের প্রথম অক্ষর টাইপ করুন..." : "প্রথমে পলিটেকনিকের ধরন সিলেক্ট করুন"}
+                            autoComplete="off"
+                          />
+                        </Field>
+                        {polyFocus && polySuggestions.length > 0 && (
+                          <div className="absolute z-30 left-0 right-0 mt-1 max-h-64 overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
+                            {polySuggestions.map((p) => (
+                              <button type="button" key={p}
+                                onClick={() => { update("polytechnic_name", p); setPolyFocus(false); }}
+                                className="w-full text-left px-4 py-2.5 text-sm hover:bg-gradient-to-r hover:from-blue-50 hover:to-violet-50 hover:text-blue-700 border-b border-slate-100 last:border-b-0 transition">
+                                {p}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                        {form.polytechnic_type && polyFocus && polySuggestions.length === 0 && (
+                          <div className="absolute z-30 left-0 right-0 mt-1 rounded-2xl border border-slate-200 bg-white shadow-xl px-4 py-3 text-sm text-slate-500">
+                            কোন match পাওয়া যায়নি — আপনি নিজেই নাম টাইপ করতে পারবেন
+                          </div>
+                        )}
+                      </div>
+                      <Field icon={<Hash className="h-4 w-4" />} label="রোল নম্বর" required>
+                        <input type="text" value={form.roll_number} onChange={(e) => update("roll_number", e.target.value)} className={inputCls} placeholder="আপনার রোল নম্বর" />
+                      </Field>
+                      <Field icon={<Mail className="h-4 w-4" />} label="ইমেইল" required>
+                        <input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} className={inputCls} placeholder="you@example.com" required />
+                      </Field>
+                      <div className="sm:col-span-2">
+                        <Field icon={<Lock className="h-4 w-4" />} label="পাসওয়ার্ড" required hint="কমপক্ষে ৬ অক্ষর">
+                          <input type="password" value={form.password} onChange={(e) => update("password", e.target.value)} className={inputCls} placeholder="••••••••" required />
+                        </Field>
+                      </div>
+                    </div>
+                  )}
+
+                  {mode === "signin" && (
+                    <>
+                      <Field icon={<Mail className="h-4 w-4" />} label="ইমেইল">
+                        <input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} className={inputCls} placeholder="you@example.com" required />
+                      </Field>
+                      <Field icon={<Lock className="h-4 w-4" />} label="পাসওয়ার্ড">
+                        <input type="password" value={form.password} onChange={(e) => update("password", e.target.value)} className={inputCls} placeholder="••••••••" required />
+                      </Field>
+                    </>
+                  )}
+
+                  {msg && (
+                    <div className={`text-sm rounded-2xl px-4 py-3 flex items-start gap-2.5 border ${msg.type === "error" ? "bg-red-50 text-red-700 border-red-200" : "bg-emerald-50 text-emerald-700 border-emerald-200"}`}>
+                      {msg.type === "error" ? <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" /> : <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0" />}
+                      <span>{msg.text}</span>
+                    </div>
+                  )}
+
+                  <button type="submit" disabled={loading}
+                    className="group relative w-full py-3.5 rounded-2xl text-white font-bold shadow-xl transition-all disabled:opacity-60 hover:shadow-2xl hover:-translate-y-0.5 active:translate-y-0"
+                    style={{ background: "linear-gradient(135deg,#2563eb 0%,#7c3aed 50%,#db2777 100%)" }}>
+                    <span className="relative flex items-center justify-center gap-2">
+                      {loading ? "অপেক্ষা করুন..." : mode === "signin" ? "লগইন করুন" : "রেজিস্ট্রেশন সম্পন্ন করুন"}
+                      {!loading && <Rocket className="h-4 w-4 group-hover:translate-x-1 transition" />}
+                    </span>
+                  </button>
+
+                  <p className="text-center text-xs text-slate-500 pt-2">
+                    {mode === "signin" ? "একাউন্ট নেই? " : "ইতোমধ্যে একাউন্ট আছে? "}
+                    <button type="button" onClick={() => setMode(mode === "signin" ? "signup" : "signin")} className="font-bold text-blue-600 hover:text-violet-600 transition">
+                      {mode === "signin" ? "রেজিস্ট্রেশন করুন" : "লগইন করুন"}
+                    </button>
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const inputCls = "w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50/60 hover:bg-white focus:bg-white transition text-sm text-slate-900 placeholder:text-slate-400";
+
+function Field({ icon, label, required, hint, children }: { icon: React.ReactNode; label: string; required?: boolean; hint?: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5 mb-1.5">
+        {label} {required && <span className="text-rose-500">*</span>}
+        {hint && <span className="text-slate-400 font-normal">({hint})</span>}
+      </label>
+      <div className="relative">
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">{icon}</span>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function SelectBox({ value, onChange, placeholder, options, labels }: { value: string; onChange: (v: string) => void; placeholder: string; options: string[]; labels?: Record<string, string> }) {
+  return (
+    <div className="relative">
+      <select value={value} onChange={(e) => onChange(e.target.value)}
+        className={`${inputCls} appearance-none pr-10 cursor-pointer`}>
+        <option value="">{placeholder}</option>
+        {options.map((o) => <option key={o} value={o}>{labels?.[o] ?? o}</option>)}
+      </select>
+      <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+    </div>
+  );
+}
+
+function BrandPanel({ mode }: { mode: "signin" | "signup" }) {
+  const features = mode === "signin"
+    ? [
+        { icon: BookOpen, title: "সম্পূর্ণ Academic Materials", desc: "প্রতিটি পর্বের বই ও suggestion" },
+        { icon: Users, title: "অভিজ্ঞ শিক্ষকমণ্ডলী", desc: "প্রতিটি বিষয়ে expert mentor" },
+        { icon: Sparkles, title: "AI-Powered Learning", desc: "MIU Buddy ২৪/৭ সহায়ক" },
+        { icon: ShieldCheck, title: "নিরাপদ ও Verified", desc: "আপনার data সম্পূর্ণ secure" },
+      ]
+    : [
+        { icon: GraduationCap, title: "ডিপ্লোমা ১ম–৮ম পর্ব", desc: "পূর্ণাঙ্গ academic coverage" },
+        { icon: BookOpen, title: "Short Suggestion PDF", desc: "প্রতিটি বিষয়ের quick note" },
+        { icon: Users, title: "Live Classes", desc: "Interactive online sessions" },
+        { icon: Rocket, title: "পরীক্ষা প্রস্তুতি", desc: "Model test ও mock exam" },
+      ];
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ background: "linear-gradient(135deg,#0f172a 0%,#1e40af 100%)" }}>
-      <div className={`w-full ${mode === "signup" ? "max-w-2xl" : "max-w-md"}`}>
-        <Link to="/" className="block text-center text-white/90 mb-6 hover:text-white">← হোমে ফিরে যান</Link>
-        <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8">
-          <div className="text-center mb-6">
-            <h1 className="text-3xl font-bold text-slate-900">
-              {mode === "signin" ? "লগইন করুন" : "রেজিস্ট্রেশন"}
-            </h1>
-            <p className="text-slate-500 mt-1 text-sm">
-              {mode === "signin" ? "MIU একাডেমিক প্ল্যাটফর্মে স্বাগতম" : "ডিপ্লোমা ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য"}
-            </p>
+    <div className="relative hidden lg:flex flex-col justify-between p-12 text-white overflow-hidden" style={{ background: "linear-gradient(160deg,#1e3a8a 0%,#3730a3 50%,#7c2d92 100%)" }}>
+      {/* Decorative grid */}
+      <div className="absolute inset-0 opacity-[0.08]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "32px 32px" }} />
+      <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle,#ec4899,transparent 70%)" }} />
+      <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle,#06b6d4,transparent 70%)" }} />
+
+      <div className="relative">
+        <div className="flex items-center gap-3 mb-10">
+          <div className="h-12 w-12 rounded-2xl grid place-items-center shadow-xl" style={{ background: "linear-gradient(135deg,#fff,#e0e7ff)" }}>
+            <GraduationCap className="h-6 w-6 text-blue-700" />
           </div>
-
-          <div className="flex bg-slate-100 rounded-full p-1 mb-6">
-            <button type="button" onClick={() => setMode("signin")}
-              className={`flex-1 py-2 rounded-full text-sm font-semibold transition ${mode === "signin" ? "bg-blue-600 text-white shadow" : "text-slate-600"}`}>
-              লগইন
-            </button>
-            <button type="button" onClick={() => setMode("signup")}
-              className={`flex-1 py-2 rounded-full text-sm font-semibold transition ${mode === "signup" ? "bg-blue-600 text-white shadow" : "text-slate-600"}`}>
-              রেজিস্ট্রেশন
-            </button>
+          <div>
+            <div className="text-2xl font-black tracking-tight">MIU</div>
+            <div className="text-xs text-white/70 -mt-0.5">Learn · Grow · Succeed</div>
           </div>
+        </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {mode === "signup" && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className={labelCls}>পূর্ণ নাম *</label>
-                  <input type="text" value={form.full_name} onChange={(e) => update("full_name", e.target.value)} className={inputCls} placeholder="আপনার নাম" />
-                </div>
-                <div>
-                  <label className={labelCls}>ফোন নম্বর *</label>
-                  <input type="tel" value={form.phone} onChange={(e) => update("phone", e.target.value)} className={inputCls} placeholder="01XXXXXXXXX" />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className={labelCls}>টেকনোলজি *</label>
-                  <select value={form.technology} onChange={(e) => update("technology", e.target.value)} className={inputCls}>
-                    <option value="">— টেকনোলজি সিলেক্ট করুন —</option>
-                    {TECHNOLOGIES.map((t) => <option key={t} value={t}>{t}</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label className={labelCls}>পলিটেকনিকের ধরন *</label>
-                  <select value={form.polytechnic_type} onChange={(e) => update("polytechnic_type", e.target.value)} className={inputCls}>
-                    <option value="">— সিলেক্ট করুন —</option>
-                    <option value="সরকারি">সরকারি পলিটেকনিক</option>
-                    <option value="বেসরকারি">বেসরকারি পলিটেকনিক</option>
-                  </select>
-                </div>
-                <div>
-                  <label className={labelCls}>বর্তমান পর্ব *</label>
-                  <select value={form.current_semester} onChange={(e) => update("current_semester", e.target.value)} className={inputCls}>
-                    <option value="">— পর্ব সিলেক্ট করুন —</option>
-                    {SEMESTERS.map((s) => <option key={s} value={s}>{s}</option>)}
-                  </select>
-                </div>
-                <div className="sm:col-span-2 relative" ref={polyBoxRef}>
-                  <label className={labelCls}>পলিটেকনিক ইনস্টিটিউটের নাম *</label>
-                  <input
-                    type="text"
-                    value={form.polytechnic_name}
-                    onChange={(e) => { update("polytechnic_name", e.target.value); setPolyFocus(true); }}
-                    onFocus={() => setPolyFocus(true)}
-                    className={inputCls}
-                    placeholder={form.polytechnic_type ? "নামের প্রথম অক্ষর টাইপ করুন..." : "প্রথমে পলিটেকনিকের ধরন সিলেক্ট করুন"}
-                    autoComplete="off"
-                  />
-                  {polyFocus && polySuggestions.length > 0 && (
-                    <div className="absolute z-30 left-0 right-0 mt-1 max-h-64 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl">
-                      {polySuggestions.map((p) => (
-                        <button
-                          type="button"
-                          key={p}
-                          onClick={() => { update("polytechnic_name", p); setPolyFocus(false); }}
-                          className="w-full text-left px-4 py-2.5 text-sm hover:bg-blue-50 hover:text-blue-700 border-b border-slate-100 last:border-b-0"
-                        >
-                          {p}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                  {form.polytechnic_type && polyFocus && polySuggestions.length === 0 && (
-                    <div className="absolute z-30 left-0 right-0 mt-1 rounded-xl border border-slate-200 bg-white shadow-xl px-4 py-3 text-sm text-slate-500">
-                      কোন match পাওয়া যায়নি — আপনি নিজেই নাম টাইপ করতে পারবেন
-                    </div>
-                  )}
-                </div>
-                <div>
-                  <label className={labelCls}>রোল নম্বর *</label>
-                  <input type="text" value={form.roll_number} onChange={(e) => update("roll_number", e.target.value)} className={inputCls} placeholder="আপনার রোল নম্বর" />
-                </div>
-                <div>
-                  <label className={labelCls}>ইমেইল *</label>
-                  <input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} className={inputCls} placeholder="you@example.com" required />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className={labelCls}>পাসওয়ার্ড * <span className="text-slate-400 font-normal">(কমপক্ষে ৬ অক্ষর)</span></label>
-                  <input type="password" value={form.password} onChange={(e) => update("password", e.target.value)} className={inputCls} placeholder="••••••••" required />
-                </div>
-              </div>
-            )}
+        <h2 className="text-4xl font-black leading-tight mb-4">
+          {mode === "signin" ? (
+            <>স্বাগতম, <br /><span className="bg-gradient-to-r from-cyan-300 via-pink-300 to-yellow-200 bg-clip-text text-transparent">শেখা শুরু করুন</span></>
+          ) : (
+            <>যোগ দিন <br /><span className="bg-gradient-to-r from-cyan-300 via-pink-300 to-yellow-200 bg-clip-text text-transparent">MIU Academy তে</span></>
+          )}
+        </h2>
+        <p className="text-white/75 text-base leading-relaxed max-w-md">
+          {mode === "signin"
+            ? "বাংলাদেশের ডিপ্লোমা ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য সবচেয়ে বিশ্বস্ত online academic platform এ ফিরে আসার জন্য ধন্যবাদ।"
+            : "৩০+ টেকনোলজির শিক্ষার্থীদের জন্য পূর্ণাঙ্গ academic support, live classes, materials এবং AI-powered learning experience।"}
+        </p>
+      </div>
 
-            {mode === "signin" && (
-              <>
-                <div>
-                  <label className={labelCls}>ইমেইল</label>
-                  <input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} className={inputCls} placeholder="you@example.com" required />
-                </div>
-                <div>
-                  <label className={labelCls}>পাসওয়ার্ড</label>
-                  <input type="password" value={form.password} onChange={(e) => update("password", e.target.value)} className={inputCls} placeholder="••••••••" required />
-                </div>
-              </>
-            )}
+      <div className="relative space-y-3 mt-10">
+        {features.map((f) => (
+          <div key={f.title} className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 backdrop-blur border border-white/10 hover:bg-white/10 transition">
+            <div className="h-10 w-10 shrink-0 rounded-xl grid place-items-center shadow-lg" style={{ background: "linear-gradient(135deg,#06b6d4,#8b5cf6)" }}>
+              <f.icon className="h-5 w-5 text-white" />
+            </div>
+            <div className="min-w-0">
+              <div className="font-bold text-sm">{f.title}</div>
+              <div className="text-xs text-white/65">{f.desc}</div>
+            </div>
+          </div>
+        ))}
+      </div>
 
-            {msg && (
-              <div className={`text-sm rounded-xl px-4 py-2.5 ${msg.type === "error" ? "bg-red-50 text-red-700 border border-red-200" : "bg-emerald-50 text-emerald-700 border border-emerald-200"}`}>
-                {msg.text}
-              </div>
-            )}
-
-            <button type="submit" disabled={loading}
-              className="w-full py-3 rounded-xl text-white font-bold shadow-lg transition disabled:opacity-60"
-              style={{ background: "linear-gradient(135deg,#1e40af,#0ea5e9)" }}>
-              {loading ? "অপেক্ষা করুন..." : mode === "signin" ? "লগইন করুন" : "রেজিস্ট্রেশন সম্পন্ন করুন"}
-            </button>
-          </form>
+      <div className="relative flex items-center gap-4 mt-10 pt-6 border-t border-white/10">
+        <div className="flex -space-x-2">
+          {["#f472b6", "#60a5fa", "#34d399", "#fbbf24"].map((c) => (
+            <div key={c} className="h-8 w-8 rounded-full border-2 border-white/80" style={{ background: c }} />
+          ))}
+        </div>
+        <div className="text-xs text-white/80">
+          <div className="font-bold">১০,০০০+ শিক্ষার্থী</div>
+          <div className="text-white/60">ইতোমধ্যে যুক্ত হয়েছেন</div>
         </div>
       </div>
     </div>

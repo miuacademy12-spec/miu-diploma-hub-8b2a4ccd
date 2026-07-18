@@ -406,15 +406,15 @@ function BrandPanel({ mode }: { mode: "signin" | "signup" }) {
       <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle,#06b6d4,transparent 70%)" }} />
 
       <div className="relative">
-        <div className="flex items-center gap-3 mb-10">
-          <div className="h-12 w-12 rounded-2xl grid place-items-center shadow-xl" style={{ background: "linear-gradient(135deg,#fff,#e0e7ff)" }}>
+        <Link to="/" className="flex items-center gap-3 mb-10 group cursor-pointer w-fit">
+          <div className="h-12 w-12 rounded-2xl grid place-items-center shadow-xl transition group-hover:scale-105" style={{ background: "linear-gradient(135deg,#fff,#e0e7ff)" }}>
             <GraduationCap className="h-6 w-6 text-blue-700" />
           </div>
           <div>
-            <div className="text-2xl font-black tracking-tight">MIU</div>
+            <div className="text-2xl font-black tracking-tight group-hover:text-cyan-200 transition">MIU</div>
             <div className="text-xs text-white/70 -mt-0.5">Learn · Grow · Succeed</div>
           </div>
-        </div>
+        </Link>
 
         <h2 className="text-4xl font-black leading-tight mb-4">
           {mode === "signin" ? (

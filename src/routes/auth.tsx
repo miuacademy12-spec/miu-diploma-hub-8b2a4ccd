@@ -191,7 +191,7 @@ function AuthPage() {
       <div className="pointer-events-none absolute -bottom-40 -right-40 h-[28rem] w-[28rem] rounded-full opacity-25 blur-3xl" style={{ background: "radial-gradient(circle,#8b5cf6,transparent 70%)" }} />
       <div className="pointer-events-none absolute top-1/3 right-1/4 h-72 w-72 rounded-full opacity-20 blur-3xl" style={{ background: "radial-gradient(circle,#06b6d4,transparent 70%)" }} />
 
-      <div className="relative z-10 min-h-screen lg:h-screen w-full grid lg:grid-cols-[1.05fr_1.15fr] bg-white/5 backdrop-blur-xl">
+      <div className="relative z-10 min-h-screen lg:h-screen w-full grid lg:grid-cols-[0.85fr_1.35fr] bg-white/5 backdrop-blur-xl">
           {/* LEFT — Brand / Info panel */}
           <BrandPanel mode={mode} />
 

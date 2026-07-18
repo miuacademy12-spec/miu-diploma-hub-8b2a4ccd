@@ -196,3 +196,59 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
     </div>
   );
 }
+
+function DriveUploadField({ value, filename, sizeKb, category, accept, onUploaded }: {
+  value?: string | null;
+  filename?: string | null;
+  sizeKb?: number | null;
+  category: "short_suggestions" | "materials" | "books" | "live_classes";
+  accept: string;
+  onUploaded: (meta: { drive_file_id: string; original_filename: string; file_size_kb: number; drive_mime_type: string }) => void;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+  const uploadFn = useServerFn(adminUploadDriveFile);
+
+  async function handleFile(file: File) {
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append("category", category);
+      fd.append("file", file);
+      const res: any = await uploadFn({ data: fd });
+      onUploaded(res);
+      toast.success("Google Drive-এ আপলোড সম্পন্ন");
+    } catch (err: any) {
+      toast.error(err?.message ?? "Upload failed");
+    } finally {
+      setUploading(false);
+      if (inputRef.current) inputRef.current.value = "";
+    }
+  }
+
+  return (
+    <div className="mt-1 space-y-2">
+      <div className="rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/60 p-4 hover:border-[#3b6bff]/50 transition">
+        {value ? (
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 grid place-items-center text-white shadow"><FileCheck2 className="w-5 h-5" /></div>
+            <div className="flex-1 min-w-0">
+              <div className="text-sm font-semibold text-slate-800 truncate">{filename ?? "Uploaded"}</div>
+              <div className="text-[11px] text-slate-500">Drive ID: <span className="font-mono">{value.slice(0, 12)}…</span>{sizeKb ? ` • ${sizeKb} KB` : ""}</div>
+            </div>
+            <button type="button" onClick={() => inputRef.current?.click()} className="text-xs font-semibold text-[#3b6bff] hover:underline">Replace</button>
+          </div>
+        ) : (
+          <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading}
+            className="w-full flex flex-col items-center gap-2 py-4 text-slate-600 hover:text-[#3b6bff] transition disabled:opacity-60">
+            {uploading ? <Loader2 className="w-6 h-6 animate-spin" /> : <UploadCloud className="w-7 h-7" />}
+            <div className="text-sm font-semibold">{uploading ? "আপলোড হচ্ছে…" : "Google Drive-এ আপলোড করুন"}</div>
+            <div className="text-[11px] text-slate-400">PDF/File select করুন — folder auto তৈরি হবে</div>
+          </button>
+        )}
+        <input ref={inputRef} type="file" accept={accept} className="hidden"
+          onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
+      </div>
+    </div>
+  );
+}

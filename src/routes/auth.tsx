@@ -226,9 +226,36 @@ function AuthPage() {
                     {SEMESTERS.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
-                <div className="sm:col-span-2">
+                <div className="sm:col-span-2 relative" ref={polyBoxRef}>
                   <label className={labelCls}>পলিটেকনিক ইনস্টিটিউটের নাম *</label>
-                  <input type="text" value={form.polytechnic_name} onChange={(e) => update("polytechnic_name", e.target.value)} className={inputCls} placeholder="যেমন: ঢাকা পলিটেকনিক ইনস্টিটিউট" />
+                  <input
+                    type="text"
+                    value={form.polytechnic_name}
+                    onChange={(e) => { update("polytechnic_name", e.target.value); setPolyFocus(true); }}
+                    onFocus={() => setPolyFocus(true)}
+                    className={inputCls}
+                    placeholder={form.polytechnic_type ? "নামের প্রথম অক্ষর টাইপ করুন..." : "প্রথমে পলিটেকনিকের ধরন সিলেক্ট করুন"}
+                    autoComplete="off"
+                  />
+                  {polyFocus && polySuggestions.length > 0 && (
+                    <div className="absolute z-30 left-0 right-0 mt-1 max-h-64 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl">
+                      {polySuggestions.map((p) => (
+                        <button
+                          type="button"
+                          key={p}
+                          onClick={() => { update("polytechnic_name", p); setPolyFocus(false); }}
+                          className="w-full text-left px-4 py-2.5 text-sm hover:bg-blue-50 hover:text-blue-700 border-b border-slate-100 last:border-b-0"
+                        >
+                          {p}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {form.polytechnic_type && polyFocus && polySuggestions.length === 0 && (
+                    <div className="absolute z-30 left-0 right-0 mt-1 rounded-xl border border-slate-200 bg-white shadow-xl px-4 py-3 text-sm text-slate-500">
+                      কোন match পাওয়া যায়নি — আপনি নিজেই নাম টাইপ করতে পারবেন
+                    </div>
+                  )}
                 </div>
                 <div>
                   <label className={labelCls}>রোল নম্বর *</label>

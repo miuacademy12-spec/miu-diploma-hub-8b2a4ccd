@@ -185,37 +185,57 @@ function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen relative overflow-hidden" style={{ background: "linear-gradient(135deg,#0b1120 0%,#0f172a 40%,#1e3a8a 100%)" }}>
+    <div className="min-h-screen w-full relative overflow-hidden" style={{ background: "linear-gradient(135deg,#0b1120 0%,#0f172a 40%,#1e3a8a 100%)" }}>
       {/* Ambient orbs */}
       <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full opacity-30 blur-3xl" style={{ background: "radial-gradient(circle,#3b82f6,transparent 70%)" }} />
       <div className="pointer-events-none absolute -bottom-40 -right-40 h-[28rem] w-[28rem] rounded-full opacity-25 blur-3xl" style={{ background: "radial-gradient(circle,#8b5cf6,transparent 70%)" }} />
       <div className="pointer-events-none absolute top-1/3 right-1/4 h-72 w-72 rounded-full opacity-20 blur-3xl" style={{ background: "radial-gradient(circle,#06b6d4,transparent 70%)" }} />
 
-      <div className="relative z-10 min-h-screen flex items-center justify-center px-4 py-8 lg:py-12">
-        <div className="w-full max-w-6xl">
-          <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 text-sm font-medium transition">
+      <div className="relative z-10 min-h-screen w-full flex flex-col">
+        <div className="px-4 sm:px-6 lg:px-8 pt-4 lg:pt-5">
+          <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium transition">
             <ArrowLeft className="h-4 w-4" /> হোমে ফিরে যান
           </Link>
+        </div>
 
-          <div className="grid lg:grid-cols-[1.05fr_1.15fr] rounded-3xl overflow-hidden shadow-2xl bg-white/5 backdrop-blur-xl border border-white/10">
-            {/* LEFT — Brand / Info panel */}
-            <BrandPanel mode={mode} />
+        <div className="flex-1 grid lg:grid-cols-[1.05fr_1.15fr] overflow-hidden bg-white/5 backdrop-blur-xl border-t border-white/10">
+          {/* LEFT — Brand / Info panel */}
+          <BrandPanel mode={mode} />
 
-            {/* RIGHT — Form panel */}
-            <div className="bg-white p-6 sm:p-10 lg:p-12">
-              <div className="max-w-xl mx-auto">
-                <div className="mb-6">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-3">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    MIU একাডেমিক প্ল্যাটফর্ম
-                  </div>
-                  <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-                    {mode === "signin" ? "আবার স্বাগতম!" : "নতুন যাত্রা শুরু করুন"}
-                  </h1>
-                  <p className="text-slate-500 mt-2 text-sm sm:text-base">
-                    {mode === "signin" ? "আপনার একাউন্টে লগইন করে শেখা শুরু করুন" : "ডিপ্লোমা ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য professional platform"}
-                  </p>
+          {/* RIGHT — Form panel */}
+          <div className="bg-white p-6 sm:p-10 lg:p-12 overflow-y-auto">
+            <div className="max-w-xl mx-auto">
+              {/* Mobile logo — centered at top */}
+              <div className="flex lg:hidden flex-col items-center mb-5">
+                <div className="h-16 w-16 rounded-2xl grid place-items-center shadow-xl mb-2" style={{ background: "linear-gradient(135deg,#2563eb,#7c3aed)" }}>
+                  <GraduationCap className="h-8 w-8 text-white" />
                 </div>
+                <div className="text-2xl font-black tracking-tight text-slate-900">MIU</div>
+                <div className="text-[11px] text-slate-500 -mt-0.5">Learn · Grow · Succeed</div>
+              </div>
+
+              <div className="mb-6 text-center lg:text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-3">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  MIU একাডেমিক প্ল্যাটফর্ম
+                </div>
+                <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                  {mode === "signin" ? (
+                    <>
+                      আপনাকে স্বাগতম <br />
+                      <span className="bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 bg-clip-text text-transparent">MIU Academy তে</span>
+                    </>
+                  ) : (
+                    <>
+                      রেজিস্ট্রেশন করুন <br />
+                      <span className="bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 bg-clip-text text-transparent">রেজিস্ট্রেশন করুন</span>
+                    </>
+                  )}
+                </h1>
+                <p className="text-slate-500 mt-2 text-sm sm:text-base">
+                  {mode === "signin" ? "আপনার একাউন্টে লগইন করে শেখা শুরু করুন" : "ডিপ্লোমা ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য professional platform"}
+                </p>
+              </div>
 
                 {/* Toggle */}
                 <div className="relative flex bg-slate-100 rounded-2xl p-1.5 mb-6 border border-slate-200">

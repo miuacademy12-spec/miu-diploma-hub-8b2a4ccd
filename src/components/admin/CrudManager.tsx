@@ -1,18 +1,22 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, PageHeader, BtnPrimary, StatusPill } from "./AdminShell";
-import { Loader2, Edit3, Trash2, Plus, X, Save } from "lucide-react";
+import { useServerFn } from "@tanstack/react-router";
+import { adminUploadDriveFile } from "@/lib/drive.functions";
+import { Card, PageHeader, StatusPill } from "./AdminShell";
+import { Loader2, Edit3, Trash2, Plus, X, Save, UploadCloud, FileCheck2 } from "lucide-react";
 import { toast } from "sonner";
 
 export type FieldDef = {
   key: string;
   label: string;
-  type: "text" | "textarea" | "number" | "url" | "select" | "boolean";
+  type: "text" | "textarea" | "number" | "url" | "select" | "boolean" | "drive";
   options?: { value: string; label: string }[];
   required?: boolean;
   defaultValue?: any;
   placeholder?: string;
   colSpan?: 1 | 2;
+  driveCategory?: "short_suggestions" | "materials" | "books" | "live_classes";
+  accept?: string;
 };
 
 export type CrudProps = {

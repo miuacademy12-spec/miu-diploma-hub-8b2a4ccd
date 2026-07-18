@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { useServerFn } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { adminUploadDriveFile } from "@/lib/drive.functions";
 import { Card, PageHeader, StatusPill } from "./AdminShell";
 import { Loader2, Edit3, Trash2, Plus, X, Save, UploadCloud, FileCheck2 } from "lucide-react";

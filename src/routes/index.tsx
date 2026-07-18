@@ -101,7 +101,7 @@ function Header() {
 
 function HeroSlider() {
   const [i, setI] = useState(0);
-  const [slides, setSlides] = useState<{ image_url: string; title?: string; link_url?: string }[]>([]);
+  const [slides, setSlides] = useState<{ image_url: string; title?: string | null; link_url?: string | null }[]>([]);
 
   useEffect(() => {
     import("@/integrations/supabase/client").then(({ supabase }) => {

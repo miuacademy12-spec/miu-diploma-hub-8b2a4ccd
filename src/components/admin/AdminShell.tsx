@@ -24,7 +24,8 @@ export const NAV: { section: string; items: NavItem[] }[] = [
     { to: "/admin/exams", label: "Exams", icon: ClipboardList, gradient: "from-orange-400 to-red-500", glow: "251,146,60" },
     { to: "/admin/materials", label: "Materials", icon: FolderOpen, gradient: "from-yellow-400 to-amber-600", glow: "250,204,21" },
     { to: "/admin/programs", label: "Academic Program", icon: GraduationCap, gradient: "from-violet-400 to-purple-600", glow: "167,139,250" },
-    { to: "/admin/books", label: "Academic Series", icon: BookOpen, gradient: "from-emerald-400 to-teal-600", glow: "52,211,153" },
+    { to: "/admin/suggestions", label: "Suggestions", icon: BookOpen, gradient: "from-emerald-400 to-teal-600", glow: "52,211,153" },
+    { to: "/admin/subjects", label: "Subjects Master", icon: ClipboardList, gradient: "from-sky-400 to-indigo-600", glow: "56,189,248" },
   ]},
   { section: "কনটেন্ট", items: [
     { to: "/admin/features", label: "Feature Cards", icon: Sparkles, gradient: "from-amber-300 to-orange-500", glow: "251,191,36" },

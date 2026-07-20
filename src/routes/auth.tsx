@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { z } from "zod";
 import { getPolytechnics } from "@/lib/polytechnics";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 import {
   GraduationCap,
   Sparkles,

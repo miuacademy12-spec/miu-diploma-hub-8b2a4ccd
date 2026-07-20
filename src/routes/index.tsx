@@ -558,10 +558,10 @@ function TestimonialsSection() {
 
 function JoinUsSection() {
   const items = [
-    { label: "ইউটিউব চ্যানেল", cta: "ভিডিও দেখো", href: "#", icon: Youtube, iconBg: "bg-white", iconColor: "text-[#FF0000]", tile: "bg-gradient-to-br from-[#FF3B3B] to-[#C40000]" },
-    { label: "ফেসবুক গ্রুপ", cta: "যুক্ত হও", href: "#", icon: Facebook, iconBg: "bg-white", iconColor: "text-[#E91E63]", tile: "bg-gradient-to-br from-[#EC4899] to-[#BE185D]" },
-    { label: "ইনস্টাগ্রাম", cta: "ফলো করো", href: "#", icon: Instagram, iconBg: "bg-white", iconColor: "text-[#E1306C]", tile: "bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF]" },
-    { label: "ফেসবুক পেজ", cta: "যুক্ত হও", href: "#", icon: Facebook, iconBg: "bg-white", iconColor: "text-[#1877F2]", tile: "bg-[#1877F2]" },
+    { label: "ইউটিউব চ্যানেল", cta: "ভিডিও দেখো", href: "#", icon: ytIcon.url },
+    { label: "ফেসবুক গ্রুপ", cta: "যুক্ত হও", href: "#", icon: fbGroupIcon.url },
+    { label: "ইনস্টাগ্রাম", cta: "ফলো করো", href: "#", icon: igmIcon.url },
+    { label: "ফেসবুক পেজ", cta: "যুক্ত হও", href: "#", icon: fbIcon.url },
   ];
   return (
     <section className="py-16 bg-background">
@@ -571,28 +571,27 @@ function JoinUsSection() {
           <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-foreground">যুক্ত হও <span className="text-brand-accent">আমাদের সাথে</span></h2>
         </div>
         <div className="mt-10 grid sm:grid-cols-2 gap-4 sm:gap-5">
-          {items.map((it, i) => {
-            const Icon = it.icon;
-            return (
-              <a
-                key={i}
-                href={it.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-center justify-between gap-3 rounded-2xl bg-white border border-border p-3 sm:p-4 shadow-soft hover:shadow-elegant hover:-translate-y-0.5 transition-all"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl grid place-items-center shrink-0 ${it.tile}`}>
-                    <Icon className={`w-6 h-6 sm:w-7 sm:h-7 ${it.iconColor} fill-current`} />
-                  </div>
-                  <div className="font-bold text-sm sm:text-lg text-foreground truncate">{it.label}</div>
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs sm:text-sm text-foreground/80 whitespace-nowrap group-hover:border-brand-accent group-hover:text-brand-accent transition-colors">
-                  {it.cta} <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </a>
-            );
-          })}
+          {items.map((it, i) => (
+            <a
+              key={i}
+              href={it.href}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex items-center justify-between gap-3 rounded-2xl bg-white border border-border p-3 sm:p-4 shadow-soft hover:shadow-elegant hover:-translate-y-0.5 transition-all"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <img
+                  src={it.icon}
+                  alt={it.label}
+                  className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0 transition-transform group-hover:scale-105"
+                />
+                <div className="font-bold text-sm sm:text-lg text-foreground truncate">{it.label}</div>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs sm:text-sm text-foreground/80 whitespace-nowrap group-hover:border-brand-accent group-hover:text-brand-accent transition-colors">
+                {it.cta} <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </a>
+          ))}
         </div>
       </div>
     </section>

@@ -242,20 +242,21 @@ function HeroSlider() {
       supabase
         .from("hero_banners")
         // Only lightweight columns — image bytes are served via /api/public/hero-banner/:id
-        .select("id,title,link_url,sort_order,is_active,updated_at,has_mobile:mobile_image_url" as any)
+        .select("id,title,link_url,sort_order,is_active,updated_at" as any)
         .eq("is_active", true)
         .order("sort_order", { ascending: true })
         .then(({ data }) => {
           const rows = (data ?? []) as any[];
           if (rows.length) {
             setSlides(rows.map((r) => {
-              const v = r.updated_at ? `?v=${encodeURIComponent(r.updated_at)}` : "";
+              const v = r.updated_at ? `v=${encodeURIComponent(r.updated_at)}` : "";
+              const base = `/api/public/hero-banner/${r.id}`;
               return {
                 id: r.id,
                 title: r.title,
                 link_url: r.link_url,
-                image_url: `/api/public/hero-banner/${r.id}${v}`,
-                mobile_image_url: r.has_mobile ? `/api/public/hero-banner/${r.id}?m=1${v ? "&" + v.slice(1) : ""}` : null,
+                image_url: v ? `${base}?${v}` : base,
+                mobile_image_url: v ? `${base}?m=1&${v}` : `${base}?m=1`,
               };
             }));
           } else {

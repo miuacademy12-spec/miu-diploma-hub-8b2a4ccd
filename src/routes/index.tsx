@@ -346,7 +346,6 @@ function IntroSection() {
 function BooksSection() {
   const [items, setItems] = useState<any[]>([]);
   const [busyId, setBusyId] = useState<string | null>(null);
-  const navigate = (window as any); // just to keep TS quiet; we'll use Link imperatively via location
   useEffect(() => {
     import("@/integrations/supabase/client").then(async ({ supabase }) => {
       const { data } = await supabase.from("short_suggestions")

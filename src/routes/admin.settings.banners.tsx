@@ -1,13 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
-import {
-  adminDeleteHeroBanner,
-  adminListHeroBanners,
-  adminReorderHeroBanners,
-  adminSaveHeroBanner,
-  adminToggleHeroBanner,
-} from "@/lib/drive.functions";
+import { supabase } from "@/integrations/supabase/client";
 import { Card, BtnPrimary } from "@/components/admin/AdminShell";
 import {
   Loader2, UploadCloud, Trash2, GripVertical, Plus, Image as ImageIcon,
@@ -85,19 +78,19 @@ function BannersSettings() {
   const [uploading, setUploading] = useState<UploadTarget | null>(null);
   const fileRefDesktop = useRef<HTMLInputElement>(null);
   const fileRefMobile = useRef<HTMLInputElement>(null);
-  const listBannersFn = useServerFn(adminListHeroBanners);
-  const saveBannerFn = useServerFn(adminSaveHeroBanner);
-  const toggleBannerFn = useServerFn(adminToggleHeroBanner);
-  const deleteBannerFn = useServerFn(adminDeleteHeroBanner);
-  const reorderBannerFn = useServerFn(adminReorderHeroBanners);
 
   async function load() {
     setLoading(true);
     try {
-      const data = await listBannersFn();
+      const { data, error } = await supabase
+        .from("hero_banners")
+        .select("id,title,image_url,mobile_image_url,sort_order,is_active")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
+      if (error) throw error;
       setRows((data ?? []) as any);
     } catch (err: any) {
-      toast.error(err?.message ?? "Banner load failed");
+      toast.error(err?.message ? `Banner load failed: ${err.message}` : "Banner load failed");
     } finally {
       setLoading(false);
     }
@@ -134,19 +127,22 @@ function BannersSettings() {
     setSaving(true);
     try {
       const payload: any = {
-        id: editing.id,
         title: editing.title || null,
         image_url: editing.image_url,
         mobile_image_url: editing.mobile_image_url || null,
         sort_order: Number(editing.sort_order ?? rows.length + 1),
         is_active: editing.is_active ?? true,
       };
-      await saveBannerFn({ data: payload });
-      toast.success(editing.id ? "Updated" : "Banner added");
+      const query = editing.id
+        ? supabase.from("hero_banners").update(payload).eq("id", editing.id).select("id").single()
+        : supabase.from("hero_banners").insert(payload).select("id").single();
+      const { error } = await query;
+      if (error) throw error;
+      toast.success(editing.id ? "Banner updated" : "Banner saved");
       setEditing(null);
       await load();
     } catch (err: any) {
-      toast.error(err?.message ?? "Save failed");
+      toast.error(err?.message ? `Save failed: ${err.message}` : "Save failed");
     } finally {
       setSaving(false);
     }
@@ -154,7 +150,8 @@ function BannersSettings() {
 
   async function toggleActive(row: Banner) {
     try {
-      await toggleBannerFn({ data: { id: row.id, is_active: !row.is_active } });
+      const { error } = await supabase.from("hero_banners").update({ is_active: !row.is_active }).eq("id", row.id);
+      if (error) throw error;
       await load();
     } catch (err: any) {
       toast.error(err?.message ?? "Status update failed");
@@ -163,7 +160,8 @@ function BannersSettings() {
   async function remove(row: Banner) {
     if (!confirm("Delete this banner?")) return;
     try {
-      await deleteBannerFn({ data: { id: row.id } });
+      const { error } = await supabase.from("hero_banners").delete().eq("id", row.id);
+      if (error) throw error;
       toast.success("Deleted");
       await load();
     } catch (err: any) {
@@ -177,7 +175,11 @@ function BannersSettings() {
     if (!swap) return;
     const a = row.sort_order ?? 0, b = swap.sort_order ?? 0;
     try {
-      await reorderBannerFn({ data: { first: { id: row.id, sort_order: b }, second: { id: swap.id, sort_order: a } } });
+      const [{ error: firstError }, { error: secondError }] = await Promise.all([
+        supabase.from("hero_banners").update({ sort_order: b }).eq("id", row.id),
+        supabase.from("hero_banners").update({ sort_order: a }).eq("id", swap.id),
+      ]);
+      if (firstError || secondError) throw (firstError ?? secondError);
       await load();
     } catch (err: any) {
       toast.error(err?.message ?? "Reorder failed");
@@ -345,8 +347,8 @@ function BannersSettings() {
               </div>
             </div>
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-2 bg-slate-50">
-              <button onClick={() => setEditing(null)} disabled={saving || !!uploading} className="h-10 px-4 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-white">Cancel</button>
-              <button onClick={handleSave} disabled={saving || !!uploading || !editing.image_url}
+               <button type="button" onClick={() => setEditing(null)} disabled={saving || !!uploading} className="h-10 px-4 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-white">Cancel</button>
+               <button type="button" onClick={handleSave} disabled={saving || !!uploading || !editing.image_url}
                 className="h-10 px-5 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2 disabled:opacity-60"
                 style={{ background: "linear-gradient(135deg, oklch(0.6 0.22 258), oklch(0.36 0.18 268))" }}>
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save to Supabase

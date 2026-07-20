@@ -115,9 +115,11 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const ThemeApplier = require("@/components/ThemeApplier").ThemeApplier;
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ThemeApplier />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>

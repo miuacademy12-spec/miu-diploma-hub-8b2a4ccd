@@ -1,0 +1,273 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { adminUploadDriveFile } from "@/lib/drive.functions";
+import { Card, BtnPrimary } from "@/components/admin/AdminShell";
+import {
+  Loader2, UploadCloud, Trash2, GripVertical, Plus, Image as ImageIcon,
+  Info, Monitor, Smartphone, Tablet, X, Save, Eye, EyeOff, ArrowUp, ArrowDown,
+} from "lucide-react";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/admin/settings/banners")({ component: BannersSettings });
+
+type Banner = {
+  id: string;
+  title: string | null;
+  image_url: string | null;
+  sort_order: number | null;
+  is_active: boolean | null;
+};
+
+function BannersSettings() {
+  const [rows, setRows] = useState<Banner[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [editing, setEditing] = useState<Partial<Banner> | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const uploadFn = useServerFn(adminUploadDriveFile);
+
+  async function load() {
+    setLoading(true);
+    const { data, error } = await supabase
+      .from("hero_banners")
+      .select("id,title,image_url,sort_order,is_active")
+      .order("sort_order", { ascending: true });
+    if (error) toast.error(error.message);
+    else setRows((data ?? []) as Banner[]);
+    setLoading(false);
+  }
+  useEffect(() => { load(); }, []);
+
+  function openNew() {
+    setEditing({ title: "", image_url: "", sort_order: (rows.length + 1), is_active: true });
+  }
+
+  async function handleFile(file: File) {
+    if (!file.type.startsWith("image/")) { toast.error("শুধু image file support করে"); return; }
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append("category", "banners");
+      fd.append("file", file);
+      const res: any = await uploadFn({ data: fd });
+      const url = `/api/public/banner-image/${res.drive_file_id}`;
+      setEditing((e) => ({ ...(e ?? {}), image_url: url }));
+      toast.success("Image uploaded");
+    } catch (err: any) {
+      toast.error(err?.message ?? "Upload failed");
+    } finally {
+      setUploading(false);
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  }
+
+  async function handleSave() {
+    if (!editing) return;
+    if (!editing.image_url) { toast.error("Image আপলোড করুন"); return; }
+    setSaving(true);
+    try {
+      const payload = {
+        title: editing.title || null,
+        image_url: editing.image_url,
+        sort_order: Number(editing.sort_order ?? rows.length + 1),
+        is_active: editing.is_active ?? true,
+      };
+      if (editing.id) {
+        const { error } = await supabase.from("hero_banners").update(payload).eq("id", editing.id);
+        if (error) throw error;
+        toast.success("Updated");
+      } else {
+        const { error } = await supabase.from("hero_banners").insert(payload);
+        if (error) throw error;
+        toast.success("Banner added");
+      }
+      setEditing(null);
+      await load();
+    } catch (err: any) {
+      toast.error(err?.message ?? "Save failed");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function toggleActive(row: Banner) {
+    const { error } = await supabase.from("hero_banners").update({ is_active: !row.is_active }).eq("id", row.id);
+    if (error) toast.error(error.message); else load();
+  }
+  async function remove(row: Banner) {
+    if (!confirm("Delete this banner?")) return;
+    const { error } = await supabase.from("hero_banners").delete().eq("id", row.id);
+    if (error) toast.error(error.message); else { toast.success("Deleted"); load(); }
+  }
+  async function move(row: Banner, dir: -1 | 1) {
+    const sorted = [...rows].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+    const idx = sorted.findIndex((r) => r.id === row.id);
+    const swap = sorted[idx + dir];
+    if (!swap) return;
+    const a = row.sort_order ?? 0, b = swap.sort_order ?? 0;
+    await supabase.from("hero_banners").update({ sort_order: b }).eq("id", row.id);
+    await supabase.from("hero_banners").update({ sort_order: a }).eq("id", swap.id);
+    load();
+  }
+
+  return (
+    <div className="space-y-5">
+      {/* Info */}
+      <Card className="p-5">
+        <div className="flex items-start gap-3">
+          <div className="h-10 w-10 rounded-xl grid place-items-center shadow-md shrink-0" style={{ background: "linear-gradient(135deg, oklch(0.6 0.22 258), oklch(0.36 0.18 268))" }}>
+            <Info className="h-5 w-5 text-white" />
+          </div>
+          <div className="min-w-0">
+            <div className="font-bold text-slate-900 mb-1">Hero Banner গাইড</div>
+            <p className="text-xs text-slate-600 mb-3">
+              High quality image আপলোড করুন — banner-এর উপর কোনো লেখা render হবে না। Title শুধু internal reference-এর জন্য।
+              সর্বোত্তম resolution: Desktop <b>1920 × 820 px</b>, Mobile <b>1080 × 608 px</b> (16:9).
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              {[
+                { i: Monitor, t: "Desktop", s: "1920 × 820 px" },
+                { i: Tablet, t: "Tablet", s: "1280 × 720 px" },
+                { i: Smartphone, t: "Mobile", s: "1080 × 608 px" },
+              ].map((x, k) => (
+                <div key={k} className="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center gap-2">
+                  <x.i className="h-4 w-4 text-[oklch(0.48_0.2_263)] shrink-0" />
+                  <div>
+                    <div className="font-bold text-slate-800">{x.t}</div>
+                    <div className="text-slate-500">{x.s}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Card>
+
+      {/* List */}
+      <Card>
+        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+          <div>
+            <div className="font-display font-bold text-[oklch(0.36_0.18_268)]">Hero Banners</div>
+            <div className="text-xs text-slate-500">{rows.length} banner • drag order using arrows</div>
+          </div>
+          <BtnPrimary onClick={openNew} icon={Plus}>নতুন Banner</BtnPrimary>
+        </div>
+
+        {loading ? (
+          <div className="p-16 grid place-items-center"><Loader2 className="w-6 h-6 animate-spin text-[oklch(0.6_0.22_258)]" /></div>
+        ) : rows.length === 0 ? (
+          <div className="p-16 text-center text-slate-500 text-sm">
+            <ImageIcon className="w-10 h-10 mx-auto text-slate-300 mb-2" />
+            কোনো banner নেই। উপরের "নতুন Banner" button থেকে যোগ করুন।
+          </div>
+        ) : (
+          <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {rows.map((r, idx) => (
+              <div key={r.id} className="group rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-lg transition">
+                <div className="relative aspect-[21/9] bg-slate-100">
+                  {r.image_url ? (
+                    <img src={r.image_url} alt={r.title ?? ""} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full grid place-items-center text-slate-400"><ImageIcon className="w-8 h-8" /></div>
+                  )}
+                  {!r.is_active && (
+                    <div className="absolute inset-0 bg-black/40 grid place-items-center text-white text-xs font-semibold">Inactive</div>
+                  )}
+                  <div className="absolute top-2 left-2 bg-white/90 backdrop-blur px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 flex items-center gap-1">
+                    <GripVertical className="w-3 h-3" /> #{r.sort_order ?? idx + 1}
+                  </div>
+                </div>
+                <div className="p-3 flex items-center gap-2">
+                  <div className="flex-1 min-w-0">
+                    <div className="text-sm font-semibold text-slate-800 truncate">{r.title || <span className="text-slate-400 font-normal">Untitled</span>}</div>
+                  </div>
+                  <button onClick={() => move(r, -1)} disabled={idx === 0} className="w-8 h-8 grid place-items-center rounded-lg hover:bg-slate-100 text-slate-500 disabled:opacity-30" title="Move up"><ArrowUp className="w-4 h-4" /></button>
+                  <button onClick={() => move(r, 1)} disabled={idx === rows.length - 1} className="w-8 h-8 grid place-items-center rounded-lg hover:bg-slate-100 text-slate-500 disabled:opacity-30" title="Move down"><ArrowDown className="w-4 h-4" /></button>
+                  <button onClick={() => toggleActive(r)} className="w-8 h-8 grid place-items-center rounded-lg hover:bg-slate-100 text-slate-600" title={r.is_active ? "Hide" : "Show"}>
+                    {r.is_active ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+                  </button>
+                  <button onClick={() => setEditing(r)} className="text-xs font-semibold text-[oklch(0.6_0.22_258)] px-2 py-1 rounded-lg hover:bg-[oklch(0.6_0.22_258)]/10">Edit</button>
+                  <button onClick={() => remove(r)} className="w-8 h-8 grid place-items-center rounded-lg hover:bg-red-50 text-red-500" title="Delete"><Trash2 className="w-4 h-4" /></button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </Card>
+
+      {/* Editor modal */}
+      {editing && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm grid place-items-center p-4" onClick={() => !saving && !uploading && setEditing(null)}>
+          <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 className="font-display font-bold text-[oklch(0.36_0.18_268)] text-lg">{editing.id ? "Edit" : "নতুন"} Hero Banner</h3>
+              <button onClick={() => setEditing(null)} className="p-1 hover:bg-slate-100 rounded-lg"><X className="w-5 h-5" /></button>
+            </div>
+            <div className="px-6 py-5 overflow-y-auto space-y-4">
+              {/* Image uploader */}
+              <div>
+                <label className="text-xs font-semibold text-slate-700">Banner Image <span className="text-red-500">*</span></label>
+                <div className="mt-1 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/60 overflow-hidden">
+                  {editing.image_url ? (
+                    <div className="relative">
+                      <img src={editing.image_url} alt="" className="w-full aspect-[21/9] object-cover" />
+                      <button onClick={() => fileRef.current?.click()} disabled={uploading}
+                        className="absolute bottom-3 right-3 inline-flex items-center gap-2 h-9 px-3 rounded-lg bg-white/95 text-sm font-semibold text-slate-700 shadow hover:bg-white">
+                        {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <UploadCloud className="w-4 h-4" />} Replace
+                      </button>
+                    </div>
+                  ) : (
+                    <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading}
+                      className="w-full flex flex-col items-center gap-2 py-10 text-slate-600 hover:text-[oklch(0.6_0.22_258)]">
+                      {uploading ? <Loader2 className="w-7 h-7 animate-spin" /> : <UploadCloud className="w-8 h-8" />}
+                      <div className="text-sm font-semibold">{uploading ? "আপলোড হচ্ছে…" : "উচ্চ মানের image আপলোড করুন"}</div>
+                      <div className="text-[11px] text-slate-400">JPG / PNG / WebP — 1920×820 px recommended</div>
+                    </button>
+                  )}
+                  <input ref={fileRef} type="file" accept="image/*" className="hidden"
+                    onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
+                </div>
+              </div>
+
+              {/* Title */}
+              <div>
+                <label className="text-xs font-semibold text-slate-700">Title <span className="text-slate-400 font-normal">(internal reference — banner-এ show হবে না)</span></label>
+                <input value={editing.title ?? ""} onChange={(e) => setEditing({ ...editing, title: e.target.value })}
+                  placeholder="যেমন: Admission Campaign 2026"
+                  className="w-full mt-1 h-10 px-3 rounded-xl border border-slate-200 outline-none focus:border-[oklch(0.6_0.22_258)]" />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="text-xs font-semibold text-slate-700">Sort Order</label>
+                  <input type="number" value={editing.sort_order ?? 0}
+                    onChange={(e) => setEditing({ ...editing, sort_order: Number(e.target.value) })}
+                    className="w-full mt-1 h-10 px-3 rounded-xl border border-slate-200 outline-none focus:border-[oklch(0.6_0.22_258)]" />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-slate-700">Status</label>
+                  <label className="mt-2 flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" checked={!!editing.is_active}
+                      onChange={(e) => setEditing({ ...editing, is_active: e.target.checked })} className="w-4 h-4" />
+                    <span className="text-sm text-slate-600">Active (homepage-এ show হবে)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-2 bg-slate-50">
+              <button onClick={() => setEditing(null)} disabled={saving || uploading} className="h-10 px-4 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-white">Cancel</button>
+              <button onClick={handleSave} disabled={saving || uploading || !editing.image_url}
+                className="h-10 px-5 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2 disabled:opacity-60"
+                style={{ background: "linear-gradient(135deg, oklch(0.6 0.22 258), oklch(0.36 0.18 268))" }}>
+                {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

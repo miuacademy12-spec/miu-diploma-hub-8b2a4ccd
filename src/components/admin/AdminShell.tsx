@@ -13,22 +13,22 @@ export const NAV: { section: string; items: NavItem[] }[] = [
   { section: "মূল", items: [
     { to: "/admin", label: "Dashboard", icon: LayoutDashboard, gradient: "from-sky-400 to-blue-600", glow: "56,189,248" },
   ]},
-  { section: "কনটেন্ট", items: [
-    { to: "/admin/banners", label: "Hero Banner", icon: ImageIcon, gradient: "from-pink-400 to-rose-600", glow: "244,114,182" },
-    { to: "/admin/features", label: "Feature Cards", icon: Sparkles, gradient: "from-amber-300 to-orange-500", glow: "251,191,36" },
-    { to: "/admin/books", label: "Academic Series", icon: BookOpen, gradient: "from-emerald-400 to-teal-600", glow: "52,211,153" },
-    { to: "/admin/programs", label: "Academic Program", icon: GraduationCap, gradient: "from-violet-400 to-purple-600", glow: "167,139,250" },
+  { section: "ইউজার", items: [
+    { to: "/admin/students", label: "All Students", icon: UserSquare2, gradient: "from-teal-400 to-cyan-600", glow: "45,212,191" },
     { to: "/admin/teachers", label: "Teachers", icon: Users, gradient: "from-fuchsia-400 to-pink-600", glow: "232,121,249" },
-    { to: "/admin/ai", label: "MIU Buddy (AI)", icon: Bot, gradient: "from-cyan-400 to-indigo-600", glow: "34,211,238" },
+    { to: "/admin/enrollments", label: "Enrollments", icon: FileText, gradient: "from-lime-400 to-emerald-600", glow: "163,230,53" },
+    { to: "/admin/users", label: "Admin Users", icon: ShieldCheck, gradient: "from-emerald-400 to-green-600", glow: "16,185,129" },
   ]},
   { section: "একাডেমিক", items: [
     { to: "/admin/live-classes", label: "Live Classes", icon: Video, gradient: "from-red-400 to-rose-600", glow: "248,113,113" },
     { to: "/admin/exams", label: "Exams", icon: ClipboardList, gradient: "from-orange-400 to-red-500", glow: "251,146,60" },
     { to: "/admin/materials", label: "Materials", icon: FolderOpen, gradient: "from-yellow-400 to-amber-600", glow: "250,204,21" },
+    { to: "/admin/programs", label: "Academic Program", icon: GraduationCap, gradient: "from-violet-400 to-purple-600", glow: "167,139,250" },
+    { to: "/admin/books", label: "Academic Series", icon: BookOpen, gradient: "from-emerald-400 to-teal-600", glow: "52,211,153" },
   ]},
-  { section: "ইউজার", items: [
-    { to: "/admin/enrollments", label: "Enrollments", icon: FileText, gradient: "from-lime-400 to-emerald-600", glow: "163,230,53" },
-    { to: "/admin/students", label: "Students", icon: UserSquare2, gradient: "from-teal-400 to-cyan-600", glow: "45,212,191" },
+  { section: "কনটেন্ট", items: [
+    { to: "/admin/features", label: "Feature Cards", icon: Sparkles, gradient: "from-amber-300 to-orange-500", glow: "251,191,36" },
+    { to: "/admin/ai", label: "MIU Buddy (AI)", icon: Bot, gradient: "from-cyan-400 to-indigo-600", glow: "34,211,238" },
   ]},
   { section: "পাবলিশিং", items: [
     { to: "/admin/notices", label: "Notices", icon: Megaphone, gradient: "from-rose-400 to-pink-600", glow: "251,113,133" },
@@ -36,12 +36,7 @@ export const NAV: { section: string; items: NavItem[] }[] = [
     { to: "/admin/media", label: "Media Library", icon: ImagePlus, gradient: "from-purple-400 to-fuchsia-600", glow: "192,132,252" },
   ]},
   { section: "সেটিংস", items: [
-    { to: "/admin/settings/header", label: "Header Settings", icon: PanelTop, gradient: "from-blue-400 to-indigo-600", glow: "96,165,250" },
-    { to: "/admin/settings/footer", label: "Footer Settings", icon: PanelBottom, gradient: "from-slate-400 to-slate-600", glow: "148,163,184" },
-    { to: "/admin/settings/seo", label: "SEO Settings", icon: Search, gradient: "from-green-400 to-emerald-600", glow: "74,222,128" },
-    { to: "/admin/settings/theme", label: "Theme Settings", icon: Palette, gradient: "from-pink-400 via-purple-500 to-indigo-500", glow: "236,72,153" },
-    { to: "/admin/users", label: "Admin Users", icon: ShieldCheck, gradient: "from-emerald-400 to-green-600", glow: "16,185,129" },
-    { to: "/admin/settings", label: "General Settings", icon: Settings, gradient: "from-slate-300 to-slate-500", glow: "203,213,225" },
+    { to: "/admin/settings", label: "Settings", icon: Settings, gradient: "from-pink-400 via-purple-500 to-indigo-500", glow: "236,72,153" },
   ]},
 ];
 

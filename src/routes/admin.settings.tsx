@@ -5,6 +5,7 @@ export const Route = createFileRoute("/admin/settings")({ component: SettingsLay
 
 const tabs = [
   { to: "/admin/settings", label: "General" },
+  { to: "/admin/settings/banners", label: "Hero Banner" },
   { to: "/admin/settings/header", label: "Header" },
   { to: "/admin/settings/footer", label: "Footer" },
   { to: "/admin/settings/seo", label: "SEO" },

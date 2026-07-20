@@ -597,9 +597,6 @@ function TestimonialsSection() {
     </section>
   );
 }
-    </section>
-  );
-}
 
 function JoinUsSection() {
   const items = [

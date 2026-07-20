@@ -1,22 +1,29 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { PageHeader, BtnPrimary, Card } from "@/components/admin/AdminShell";
-import { Loader2, Plus, Trash2, Edit3, X, Upload, Search } from "lucide-react";
+import { StatCards, PillTabs, SectionLabel } from "@/components/admin/AdminUI";
+import {
+  Loader2, Plus, Trash2, Edit3, X, Upload, Search, FileText, CheckCircle2,
+  BookOpen, FolderTree, Layers, UploadCloud, FileCheck2, ImagePlus,
+} from "lucide-react";
 import {
   listDepartments, listSubjects, adminListSuggestions,
   adminSaveSuggestion, adminDeleteSuggestion,
 } from "@/lib/suggestions.functions";
 import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/suggestions")({ component: SuggestionsAdmin });
 
 const SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8];
-const SEM_LABEL: Record<number, string> = { 1: "১ম পর্ব", 2: "২য় পর্ব", 3: "৩য় পর্ব", 4: "৪র্থ পর্ব", 5: "৫ম পর্ব", 6: "৬ষ্ঠ পর্ব", 7: "৭ম পর্ব", 8: "৮ম পর্ব" };
+const SEM_LABEL: Record<number, string> = {
+  1: "১ম পর্ব", 2: "২য় পর্ব", 3: "৩য় পর্ব", 4: "৪র্থ পর্ব",
+  5: "৫ম পর্ব", 6: "৬ষ্ঠ পর্ব", 7: "৭ম পর্ব", 8: "৮ম পর্ব",
+};
 
 type Dept = { id: string; code: string; name_bn: string; name_en: string };
 type Subject = { id: string; subject_code: string; name_bn: string; name_en: string; semester: number };
-type Suggestion = any;
 
 function SuggestionsAdmin() {
   const listDept = useServerFn(listDepartments);
@@ -26,65 +33,100 @@ function SuggestionsAdmin() {
   const delSugg = useServerFn(adminDeleteSuggestion);
 
   const [depts, setDepts] = useState<Dept[]>([]);
+  const [deptLoadErr, setDeptLoadErr] = useState<string | null>(null);
   const [filterSem, setFilterSem] = useState<number | "">("");
   const [filterDept, setFilterDept] = useState<string>("");
-  const [rows, setRows] = useState<Suggestion[]>([]);
+  const [rows, setRows] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
-  const [editing, setEditing] = useState<Suggestion | null>(null);
+  const [editing, setEditing] = useState<any | null>(null);
 
-  useEffect(() => { void (async () => { setDepts((await listDept()) as any); })(); }, []);
+  useEffect(() => {
+    (async () => {
+      try {
+        const d = (await listDept()) as any;
+        setDepts(d ?? []);
+        if (!d?.length) setDeptLoadErr("কোনো ডিপার্টমেন্ট পাওয়া যায়নি — Subjects Master থেকে যোগ করুন।");
+      } catch (e: any) {
+        setDeptLoadErr(e?.message ?? "Department load ব্যর্থ");
+      }
+    })();
+  }, []);
 
   async function refresh() {
     setLoading(true);
     try {
       const r = (await listSugg({ data: { semester: filterSem || undefined, department_id: filterDept || undefined } as any })) as any;
-      setRows(r);
+      setRows(r ?? []);
+    } catch (e: any) {
+      toast.error(e?.message ?? "Load failed");
     } finally { setLoading(false); }
   }
   useEffect(() => { void refresh(); }, [filterSem, filterDept]);
 
   async function handleDelete(id: string) {
-    if (!confirm("Delete this suggestion?")) return;
-    await delSugg({ data: { id } });
-    void refresh();
+    if (!confirm("এই সাজেশনটি delete করতে চান?")) return;
+    try {
+      await delSugg({ data: { id } });
+      toast.success("Deleted");
+      void refresh();
+    } catch (e: any) { toast.error(e?.message ?? "Delete failed"); }
   }
+
+  const stats = useMemo(() => {
+    const total = rows.length;
+    const live = rows.filter((r) => r.is_active && r.is_published).length;
+    const withPdf = rows.filter((r) => !!r.drive_file_id).length;
+    return { total, live, draft: total - live, withPdf };
+  }, [rows]);
 
   return (
     <div>
       <PageHeader
         title="সাজেশন"
-        subtitle="Subject-wise PDF সাজেশন। প্রথমে পর্ব ও ডিপার্টমেন্ট বাছাই করে সাবজেক্ট ধরে upload করুন।"
+        subtitle="Subject-wise PDF সাজেশন। পর্ব ও ডিপার্টমেন্ট বেছে নিয়ে drag-drop এ Drive-এ সরাসরি upload করুন।"
         breadcrumb={["Admin", "Content", "Suggestions"]}
         actions={<BtnPrimary icon={Plus} onClick={() => setEditing({})}>নতুন সাজেশন</BtnPrimary>}
       />
 
-      <Card className="p-4 mb-4">
-        <div className="flex flex-wrap gap-3 items-end">
-          <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">পর্ব</label>
-            <select value={filterSem} onChange={(e) => setFilterSem(e.target.value ? Number(e.target.value) : "")}
-              className="h-9 px-3 rounded-lg border border-slate-200 text-sm">
-              <option value="">সব পর্ব</option>
-              {SEMESTERS.map((s) => <option key={s} value={s}>{SEM_LABEL[s]}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">ডিপার্টমেন্ট</label>
-            <select value={filterDept} onChange={(e) => setFilterDept(e.target.value)}
-              className="h-9 px-3 rounded-lg border border-slate-200 text-sm min-w-[220px]">
-              <option value="">সব ডিপার্টমেন্ট</option>
-              {depts.map((d) => <option key={d.id} value={d.id}>{d.name_bn} ({d.code})</option>)}
-            </select>
-          </div>
-          <div className="text-xs text-slate-500 ml-auto">মোট: {rows.length}</div>
+      <StatCards items={[
+        { label: "মোট সাজেশন", value: stats.total.toLocaleString("bn-BD"), icon: BookOpen, grad: "from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)]", glow: "99,102,241", sub: "current filter অনুযায়ী" },
+        { label: "Live সাজেশন", value: stats.live.toLocaleString("bn-BD"), icon: CheckCircle2, grad: "from-emerald-400 to-teal-600", glow: "16,185,129", sub: "publish করা" },
+        { label: "PDF যুক্ত", value: stats.withPdf.toLocaleString("bn-BD"), icon: FileText, grad: "from-amber-400 to-orange-500", glow: "245,158,11", sub: "Drive-এ সংরক্ষিত" },
+        { label: "ডিপার্টমেন্ট", value: depts.length, icon: FolderTree, grad: "from-fuchsia-400 to-pink-600", glow: "217,70,239", sub: "system-wide" },
+      ]} />
+
+      <Card className="p-4 md:p-5 mb-4 space-y-4">
+        <div>
+          <SectionLabel icon={Layers}>পর্ব বেছে নিন</SectionLabel>
+          <PillTabs
+            value={filterSem}
+            onChange={(v) => setFilterSem(v as number | "")}
+            options={SEMESTERS.map((s) => ({ value: s, label: SEM_LABEL[s] }))}
+          />
+        </div>
+        <div>
+          <SectionLabel icon={FolderTree}>ডিপার্টমেন্ট বেছে নিন</SectionLabel>
+          {deptLoadErr && <div className="text-xs text-amber-600 mb-2">{deptLoadErr}</div>}
+          <PillTabs
+            value={filterDept}
+            onChange={(v) => setFilterDept(v as string)}
+            options={depts.map((d) => ({ value: d.id, label: `${d.name_bn} (${d.code})` }))}
+          />
         </div>
       </Card>
 
       <Card>
         {loading ? (
-          <div className="p-10 grid place-items-center"><Loader2 className="w-6 h-6 animate-spin text-purple-600" /></div>
+          <div className="p-14 grid place-items-center"><Loader2 className="w-6 h-6 animate-spin text-purple-600" /></div>
         ) : rows.length === 0 ? (
-          <div className="p-10 text-center text-slate-500 text-sm">কোনো সাজেশন পাওয়া যায়নি। উপরে "নতুন সাজেশন" বাটন থেকে যোগ করো।</div>
+          <div className="p-14 text-center">
+            <div className="w-16 h-16 mx-auto rounded-2xl bg-purple-50 grid place-items-center mb-3">
+              <BookOpen className="w-8 h-8 text-purple-500" />
+            </div>
+            <div className="text-slate-700 font-semibold mb-1">কোনো সাজেশন পাওয়া যায়নি</div>
+            <div className="text-sm text-slate-500 mb-4">উপরে "নতুন সাজেশন" বাটন থেকে যোগ করো।</div>
+            <BtnPrimary icon={Plus} onClick={() => setEditing({})}>নতুন সাজেশন</BtnPrimary>
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -103,23 +145,23 @@ function SuggestionsAdmin() {
                 {rows.map((r) => (
                   <tr key={r.id} className="hover:bg-slate-50/60">
                     <td className="px-4 py-3">
-                      {r.cover_image_url ? (
-                        <img src={r.cover_image_url} alt="" className="w-12 h-12 rounded-md object-cover border" />
-                      ) : <div className="w-12 h-12 rounded-md bg-slate-100" />}
+                      {r.cover_image_url
+                        ? <img src={r.cover_image_url} alt="" className="w-12 h-12 rounded-md object-cover border" />
+                        : <div className="w-12 h-12 rounded-md bg-slate-100 grid place-items-center text-slate-300"><ImagePlus className="w-4 h-4" /></div>}
                     </td>
                     <td className="px-4 py-3">
                       <div className="font-semibold text-slate-800">{r.title}</div>
-                      {r.subjects && <div className="text-xs text-slate-500">{r.subjects.name_bn} · {r.subjects.subject_code}</div>}
+                      {r.subjects && <div className="text-xs text-slate-500">{r.subjects.name_bn} · <span className="font-mono">{r.subjects.subject_code}</span></div>}
                     </td>
                     <td className="px-4 py-3 text-slate-600">{r.departments?.name_bn ?? "—"}</td>
                     <td className="px-4 py-3">{r.semester_num ? SEM_LABEL[r.semester_num] : "—"}</td>
                     <td className="px-4 py-3">
                       {r.drive_file_id
-                        ? <span className="text-xs font-semibold text-emerald-600">✓ Drive</span>
+                        ? <span className="text-xs font-semibold text-emerald-600 inline-flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> Drive</span>
                         : <span className="text-xs text-slate-400">—</span>}
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`text-xs px-2 py-0.5 rounded-full ${r.is_active && r.is_published ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
+                      <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${r.is_active && r.is_published ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
                         {r.is_active && r.is_published ? "Live" : "Draft"}
                       </span>
                     </td>
@@ -170,6 +212,9 @@ function SuggestionForm({
     file_size_kb: value.file_size_kb ?? null,
   });
   const [uploadingPdf, setUploadingPdf] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [dragOver, setDragOver] = useState(false);
+  const pdfInputRef = useRef<HTMLInputElement>(null);
   const [saving, setSaving] = useState(false);
   const [isActive, setIsActive] = useState<boolean>(value.is_active ?? true);
   const [isPublished, setIsPublished] = useState<boolean>(value.is_published ?? true);
@@ -178,23 +223,30 @@ function SuggestionForm({
   useEffect(() => {
     if (!deptId) { setSubjects([]); return; }
     void (async () => {
-      const r = (await listSubjFn({ data: { department_id: deptId, semester } })) as any;
-      setSubjects(r);
+      try {
+        const r = (await listSubjFn({ data: { department_id: deptId, semester } })) as any;
+        setSubjects(r ?? []);
+      } catch (e: any) {
+        toast.error(e?.message ?? "Subject load failed");
+      }
     })();
   }, [deptId, semester]);
 
   const filteredSubjects = useMemo(() => {
     const q = subjectSearch.trim().toLowerCase();
     if (!q) return subjects;
-    return subjects.filter((s) => s.name_bn.toLowerCase().includes(q) || s.name_en.toLowerCase().includes(q) || s.subject_code.toLowerCase().includes(q));
+    return subjects.filter((s) =>
+      s.name_bn.toLowerCase().includes(q) ||
+      s.name_en.toLowerCase().includes(q) ||
+      s.subject_code.toLowerCase().includes(q)
+    );
   }, [subjects, subjectSearch]);
 
   async function handleCoverChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]; if (!file) return;
-    // Crop-center to 4:3 (800x600) and encode as WebP
     const img = new Image(); const url = URL.createObjectURL(file);
     await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = () => rej(); img.src = url; });
-    const targetW = 800, targetH = 600; // 4:3
+    const targetW = 800, targetH = 600;
     const srcRatio = img.width / img.height;
     const dstRatio = targetW / targetH;
     let sx = 0, sy = 0, sw = img.width, sh = img.height;
@@ -207,35 +259,60 @@ function SuggestionForm({
     setCover(dataUrl);
   }
 
-
-  async function handlePdfUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]; if (!file) return;
+  async function uploadPdfFile(file: File) {
+    if (file.type && !file.type.includes("pdf") && !file.name.toLowerCase().endsWith(".pdf")) {
+      toast.error("শুধু PDF ফাইল upload করা যাবে");
+      return;
+    }
     setUploadingPdf(true);
+    setUploadProgress(0);
     try {
       const { data: sess } = await supabase.auth.getSession();
       const token = sess.session?.access_token;
-      if (!token) throw new Error("Not authenticated");
+      if (!token) throw new Error("Admin session missing — আবার login করুন");
+
       const fd = new FormData();
       fd.append("category", "suggestions");
       fd.append("file", file);
-      const res = await fetch("/api/public/admin/upload-drive", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-        body: fd,
+
+      const res = await new Promise<any>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "/api/public/admin/upload-drive");
+        xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+        xhr.upload.onprogress = (ev) => {
+          if (ev.lengthComputable) setUploadProgress(Math.round((ev.loaded / ev.total) * 100));
+        };
+        xhr.onload = () => {
+          try {
+            const json = JSON.parse(xhr.responseText || "{}");
+            if (xhr.status >= 200 && xhr.status < 300) resolve(json);
+            else reject(new Error(json.error || `Upload failed (${xhr.status})`));
+          } catch { reject(new Error(`Upload failed (${xhr.status})`)); }
+        };
+        xhr.onerror = () => reject(new Error("Network error"));
+        xhr.send(fd);
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Upload failed");
-      setPdfMeta(json);
+
+      setPdfMeta(res);
+      toast.success("Google Drive-এ upload সম্পন্ন");
     } catch (err: any) {
-      alert(err.message);
+      toast.error(err?.message ?? "Upload failed");
     } finally {
       setUploadingPdf(false);
+      setUploadProgress(0);
+      if (pdfInputRef.current) pdfInputRef.current.value = "";
     }
   }
 
+  function onDrop(e: React.DragEvent) {
+    e.preventDefault(); setDragOver(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) void uploadPdfFile(file);
+  }
+
   async function handleSave() {
-    if (!title.trim()) { alert("Title দিন"); return; }
-    if (!deptId) { alert("ডিপার্টমেন্ট বাছাই করুন"); return; }
+    if (!title.trim()) { toast.error("Title দিন"); return; }
+    if (!deptId) { toast.error("ডিপার্টমেন্ট বাছাই করুন"); return; }
     setSaving(true);
     try {
       await saveFn({
@@ -248,93 +325,159 @@ function SuggestionForm({
           sort_order: sortOrder, is_active: isActive, is_published: isPublished,
         },
       });
+      toast.success(value.id ? "Updated" : "Created");
       onSaved();
     } catch (e: any) {
-      alert(e.message || "Save failed");
+      toast.error(e?.message ?? "Save failed");
     } finally { setSaving(false); }
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 grid place-items-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl max-w-3xl w-full my-8 shadow-2xl">
-        <div className="flex items-center justify-between p-5 border-b">
-          <h2 className="text-lg font-bold" style={{ color: "oklch(0.36 0.18 268)" }}>
-            {value.id ? "সাজেশন এডিট করুন" : "নতুন সাজেশন যোগ করুন"}
-          </h2>
-          <button onClick={onClose} className="w-8 h-8 grid place-items-center rounded-lg hover:bg-slate-100"><X className="w-4 h-4" /></button>
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm grid place-items-start md:place-items-center p-3 md:p-4 overflow-y-auto">
+      <div className="bg-white rounded-2xl max-w-4xl w-full my-4 md:my-8 shadow-2xl">
+        <div className="flex items-center justify-between p-5 border-b sticky top-0 bg-white rounded-t-2xl z-10">
+          <div>
+            <h2 className="text-lg font-bold" style={{ color: "oklch(0.36 0.18 268)" }}>
+              {value.id ? "সাজেশন এডিট করুন" : "নতুন সাজেশন যোগ করুন"}
+            </h2>
+            <div className="text-xs text-slate-500 mt-0.5">PDF Google Drive-এ auto save হবে</div>
+          </div>
+          <button onClick={onClose} className="w-9 h-9 grid place-items-center rounded-lg hover:bg-slate-100"><X className="w-4 h-4" /></button>
         </div>
-        <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Title</label>
-            <input value={title} onChange={(e) => setTitle(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm" placeholder="e.g. Electrical Circuits-1 Final Suggestion" />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">পর্ব</label>
-            <select value={semester} onChange={(e) => setSemester(Number(e.target.value))}
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm">
-              {SEMESTERS.map((s) => <option key={s} value={s}>{SEM_LABEL[s]}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">ডিপার্টমেন্ট</label>
-            <select value={deptId} onChange={(e) => { setDeptId(e.target.value); setSubjectId(""); }}
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm">
-              <option value="">-- বাছাই করুন --</option>
-              {depts.map((d) => <option key={d.id} value={d.id}>{d.name_bn} ({d.code})</option>)}
-            </select>
-          </div>
-          <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Subject (নাম বা code দিয়ে সার্চ)</label>
-            <div className="relative mb-2">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input value={subjectSearch} onChange={(e) => setSubjectSearch(e.target.value)}
-                className="w-full h-10 pl-9 pr-3 rounded-lg border border-slate-200 text-sm"
-                placeholder="e.g. 66811 or Basic Electronics" />
-            </div>
-            <div className="max-h-40 overflow-y-auto border rounded-lg divide-y">
-              {filteredSubjects.length === 0 ? (
-                <div className="p-3 text-xs text-slate-500 text-center">এই পর্ব ও ডিপার্টমেন্টে সাবজেক্ট নেই — Master Data থেকে যোগ করো।</div>
-              ) : filteredSubjects.map((s) => (
-                <button key={s.id} type="button" onClick={() => setSubjectId(s.id)}
-                  className={`w-full text-left p-2.5 text-sm hover:bg-slate-50 flex items-center gap-2 ${subjectId === s.id ? "bg-purple-50" : ""}`}>
-                  <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">{s.subject_code}</span>
-                  <span className="font-medium">{s.name_bn}</span>
-                  {subjectId === s.id && <span className="ml-auto text-purple-600 text-xs">✓ selected</span>}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Description</label>
-            <textarea value={desc} onChange={(e) => setDesc(e.target.value)} rows={2}
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Cover Image (4:3 ratio — 800×600 recommended)</label>
-            <input type="file" accept="image/*" onChange={handleCoverChange} className="text-xs" />
-            {cover && <img src={cover} alt="" className="mt-2 w-32 aspect-[4/3] object-cover rounded border" />}
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">PDF File</label>
-            <input type="file" accept="application/pdf" onChange={handlePdfUpload} className="text-xs" disabled={uploadingPdf} />
 
-            {uploadingPdf && <div className="text-xs text-slate-500 mt-1 flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> Uploading to Drive...</div>}
-            {pdfMeta.drive_file_id && (
-              <div className="text-xs text-emerald-600 mt-1">✓ {pdfMeta.original_filename} ({pdfMeta.file_size_kb} KB)</div>
-            )}
-          </div>
+        <div className="p-5 space-y-5">
+          {/* PDF Upload — top priority */}
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Sort Order</label>
-            <input type="number" value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))}
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm" />
+            <SectionLabel icon={UploadCloud}>PDF ফাইল (Google Drive)</SectionLabel>
+            <div
+              onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+              onDragLeave={() => setDragOver(false)}
+              onDrop={onDrop}
+              onClick={() => !uploadingPdf && !pdfMeta.drive_file_id && pdfInputRef.current?.click()}
+              className={`rounded-2xl border-2 border-dashed p-5 transition cursor-pointer ${
+                dragOver ? "border-purple-500 bg-purple-50" :
+                pdfMeta.drive_file_id ? "border-emerald-300 bg-emerald-50/40" :
+                "border-slate-300 bg-slate-50 hover:border-purple-400 hover:bg-purple-50/40"
+              }`}
+            >
+              {uploadingPdf ? (
+                <div className="text-center py-4">
+                  <Loader2 className="w-8 h-8 mx-auto animate-spin text-purple-600 mb-2" />
+                  <div className="text-sm font-semibold text-slate-700">Drive-এ upload হচ্ছে… {uploadProgress}%</div>
+                  <div className="mt-3 mx-auto max-w-md h-2 rounded-full bg-slate-200 overflow-hidden">
+                    <div className="h-full bg-gradient-to-r from-purple-500 to-indigo-600 transition-all" style={{ width: `${uploadProgress}%` }} />
+                  </div>
+                </div>
+              ) : pdfMeta.drive_file_id ? (
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 grid place-items-center text-white shadow"><FileCheck2 className="w-6 h-6" /></div>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-sm font-bold text-slate-800 truncate">{pdfMeta.original_filename}</div>
+                    <div className="text-xs text-slate-500">
+                      Drive ID: <span className="font-mono">{String(pdfMeta.drive_file_id).slice(0, 14)}…</span>
+                      {pdfMeta.file_size_kb ? ` • ${(pdfMeta.file_size_kb / 1024).toFixed(2)} MB` : ""}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); pdfInputRef.current?.click(); }}
+                    className="text-xs font-semibold text-purple-700 bg-white border border-purple-200 px-3 py-1.5 rounded-lg hover:bg-purple-50"
+                  >Replace</button>
+                </div>
+              ) : (
+                <div className="text-center py-6">
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 grid place-items-center shadow-lg mb-3">
+                    <UploadCloud className="w-7 h-7 text-white" />
+                  </div>
+                  <div className="text-sm font-bold text-slate-800">PDF এখানে drag & drop করুন</div>
+                  <div className="text-xs text-slate-500 mt-1">অথবা click করে file বাছাই করুন — সরাসরি Google Drive-এ save হবে</div>
+                </div>
+              )}
+              <input
+                ref={pdfInputRef} type="file" accept="application/pdf" className="hidden"
+                onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadPdfFile(f); }}
+              />
+            </div>
           </div>
-          <div className="flex items-end gap-4">
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} /> Active</label>
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} /> Published</label>
+
+          {/* Basic */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold text-slate-600 mb-1">Title *</label>
+              <input value={title} onChange={(e) => setTitle(e.target.value)}
+                className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none"
+                placeholder="e.g. Electrical Circuits-1 Final Suggestion" />
+            </div>
+
+            <div className="md:col-span-2">
+              <SectionLabel>পর্ব</SectionLabel>
+              <PillTabs
+                value={semester}
+                onChange={(v) => setSemester(Number(v))}
+                options={SEMESTERS.map((s) => ({ value: s, label: SEM_LABEL[s] }))}
+                allowAll={false}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <SectionLabel>ডিপার্টমেন্ট *</SectionLabel>
+              <PillTabs
+                value={deptId}
+                onChange={(v) => { setDeptId(String(v)); setSubjectId(""); }}
+                options={depts.map((d) => ({ value: d.id, label: `${d.name_bn} (${d.code})` }))}
+                allowAll={false}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold text-slate-600 mb-1">Subject (নাম বা code দিয়ে সার্চ)</label>
+              <div className="relative mb-2">
+                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input value={subjectSearch} onChange={(e) => setSubjectSearch(e.target.value)}
+                  className="w-full h-10 pl-9 pr-3 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none"
+                  placeholder="e.g. 66811 or Basic Electronics" />
+              </div>
+              <div className="max-h-48 overflow-y-auto border rounded-xl divide-y bg-slate-50/30">
+                {!deptId ? (
+                  <div className="p-3 text-xs text-slate-500 text-center">আগে ডিপার্টমেন্ট বাছাই করুন।</div>
+                ) : filteredSubjects.length === 0 ? (
+                  <div className="p-3 text-xs text-slate-500 text-center">এই পর্ব ও ডিপার্টমেন্টে কোনো সাবজেক্ট নেই — Subjects Master থেকে যোগ করুন।</div>
+                ) : filteredSubjects.map((s) => (
+                  <button key={s.id} type="button" onClick={() => setSubjectId(s.id)}
+                    className={`w-full text-left p-2.5 text-sm hover:bg-white flex items-center gap-2 transition ${subjectId === s.id ? "bg-purple-100/70" : ""}`}>
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-white border text-slate-600 shrink-0">{s.subject_code}</span>
+                    <span className="font-medium">{s.name_bn}</span>
+                    {subjectId === s.id && <span className="ml-auto text-purple-600 text-xs font-semibold inline-flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> selected</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold text-slate-600 mb-1">Description</label>
+              <textarea value={desc} onChange={(e) => setDesc(e.target.value)} rows={2}
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none" />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">Cover Image (4:3, auto crop)</label>
+              <input type="file" accept="image/*" onChange={handleCoverChange} className="text-xs" />
+              {cover && <img src={cover} alt="" className="mt-2 w-32 aspect-[4/3] object-cover rounded border" />}
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">Sort Order</label>
+              <input type="number" value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))}
+                className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm" />
+              <div className="flex items-center gap-4 mt-3">
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} /> Active</label>
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} /> Published</label>
+              </div>
+            </div>
           </div>
         </div>
-        <div className="p-5 border-t flex justify-end gap-2">
+
+        <div className="p-5 border-t flex justify-end gap-2 sticky bottom-0 bg-white rounded-b-2xl">
           <button onClick={onClose} className="h-10 px-4 rounded-xl bg-white border border-slate-200 text-sm font-semibold hover:bg-slate-50">বাতিল</button>
           <BtnPrimary icon={Upload} onClick={handleSave} disabled={saving}>{saving ? "Saving..." : "সংরক্ষণ করুন"}</BtnPrimary>
         </div>

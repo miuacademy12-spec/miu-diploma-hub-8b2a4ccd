@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, PageHeader, StatusPill } from "./AdminShell";
-import { Loader2, Edit3, Trash2, Plus, X, Save, UploadCloud, FileCheck2 } from "lucide-react";
+import { StatCards, PillTabs, SectionLabel } from "./AdminUI";
+import { Loader2, Edit3, Trash2, Plus, X, Save, UploadCloud, FileCheck2, Search, Layers } from "lucide-react";
 import { toast } from "sonner";
+
 
 export type FieldDef = {
   key: string;
@@ -17,6 +19,21 @@ export type FieldDef = {
   accept?: string;
 };
 
+export type StatSpec = {
+  label: string;
+  compute: (rows: any[]) => string | number;
+  icon: any;
+  grad: string;
+  glow: string;
+  sub?: string;
+};
+
+export type FilterSpec = {
+  key: string;
+  label: string;
+  options: { value: string | number; label: string }[];
+};
+
 export type CrudProps = {
   table: string;
   title: string;
@@ -25,9 +42,13 @@ export type CrudProps = {
   fields: FieldDef[];
   listColumns: { key: string; label: string; render?: (row: any) => ReactNode }[];
   orderBy?: { column: string; ascending?: boolean };
+  stats?: StatSpec[];
+  filters?: FilterSpec[];
+  searchKeys?: string[];
 };
 
-export function CrudManager({ table, title, subtitle, breadcrumb, fields, listColumns, orderBy }: CrudProps) {
+export function CrudManager({ table, title, subtitle, breadcrumb, fields, listColumns, orderBy, stats, filters, searchKeys }: CrudProps) {
+
   const [rows, setRows] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<any | null>(null);
@@ -93,6 +114,24 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
     else { toast.success("Deleted"); load(); }
   }
 
+  const [filterState, setFilterState] = useState<Record<string, string>>({});
+  const [q, setQ] = useState("");
+
+  const filteredRows = useMemo(() => {
+    let out = rows;
+    if (filters) {
+      filters.forEach((f) => {
+        const v = filterState[f.key];
+        if (v) out = out.filter((r) => String(r[f.key] ?? "") === String(v));
+      });
+    }
+    if (q && searchKeys?.length) {
+      const s = q.toLowerCase();
+      out = out.filter((r) => searchKeys.some((k) => String(r[k] ?? "").toLowerCase().includes(s)));
+    }
+    return out;
+  }, [rows, filterState, q, filters, searchKeys]);
+
   return (
     <div>
       <PageHeader
@@ -102,11 +141,38 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
         actions={<button onClick={openNew} className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-gradient-to-r from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)] text-white text-sm font-semibold shadow-lg shadow-[oklch(0.6_0.22_258)]/30 hover:brightness-110"><Plus className="w-4 h-4" /> নতুন যুক্ত করুন</button>}
       />
 
+      {stats && stats.length > 0 && (
+        <StatCards items={stats.map((s) => ({ label: s.label, value: s.compute(rows), icon: s.icon, grad: s.grad, glow: s.glow, sub: s.sub }))} />
+      )}
+
+      {(filters?.length || searchKeys?.length) && (
+        <Card className="p-4 md:p-5 mb-4 space-y-4">
+          {searchKeys?.length ? (
+            <div className="relative max-w-md">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="খুঁজুন..."
+                className="w-full h-10 pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 outline-none text-sm focus:border-purple-400" />
+            </div>
+          ) : null}
+          {filters?.map((f) => (
+            <div key={f.key}>
+              <SectionLabel icon={Layers}>{f.label}</SectionLabel>
+              <PillTabs
+                value={filterState[f.key] ?? ""}
+                onChange={(v) => setFilterState({ ...filterState, [f.key]: String(v) })}
+                options={f.options.map((o) => ({ value: String(o.value), label: o.label }))}
+              />
+            </div>
+          ))}
+        </Card>
+      )}
+
+
       <Card>
         {loading ? (
           <div className="p-16 grid place-items-center"><Loader2 className="w-6 h-6 animate-spin text-[oklch(0.6_0.22_258)]" /></div>
-        ) : rows.length === 0 ? (
-          <div className="p-16 text-center text-slate-500 text-sm">কোনো ডেটা নেই। উপরে থেকে নতুন যুক্ত করুন।</div>
+        ) : filteredRows.length === 0 ? (
+          <div className="p-16 text-center text-slate-500 text-sm">কোনো ডেটা নেই।</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -117,7 +183,7 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {rows.map((r) => (
+                {filteredRows.map((r) => (
                   <tr key={r.id} className="hover:bg-slate-50/60">
                     {listColumns.map((c) => (
                       <td key={c.key} className="px-4 py-3 text-slate-700">
@@ -132,6 +198,7 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
                     </td>
                   </tr>
                 ))}
+
               </tbody>
             </table>
           </div>

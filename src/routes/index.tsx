@@ -12,10 +12,6 @@ import book1 from "@/assets/book-1.jpg";
 import book2 from "@/assets/book-2.jpg";
 import book3 from "@/assets/book-3.jpg";
 import book4 from "@/assets/book-4.jpg";
-import ytIcon from "@/assets/yt.png.asset.json";
-import fbIcon from "@/assets/fb.png.asset.json";
-import igmIcon from "@/assets/igm.png.asset.json";
-import fbGroupIcon from "@/assets/fb-group.svg.asset.json";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -665,12 +661,60 @@ function TestimonialsSection() {
   );
 }
 
+function BrandIcon({ type }: { type: "yt" | "fb" | "ig" | "fbg" }) {
+  if (type === "yt") {
+    return (
+      <svg viewBox="0 0 48 48" className="w-full h-full">
+        <rect width="48" height="48" rx="12" fill="#FF0000" />
+        <path d="M20 17 L34 24 L20 31 Z" fill="#fff" />
+      </svg>
+    );
+  }
+  if (type === "fb") {
+    return (
+      <svg viewBox="0 0 48 48" className="w-full h-full">
+        <rect width="48" height="48" rx="12" fill="#1877F2" />
+        <path d="M27 16h4v-5h-4c-3.3 0-6 2.7-6 6v3h-4v5h4v13h5V25h4l1-5h-5v-3c0-.6.4-1 1-1z" fill="#fff" />
+      </svg>
+    );
+  }
+  if (type === "fbg") {
+    return (
+      <svg viewBox="0 0 48 48" className="w-full h-full">
+        <rect width="48" height="48" rx="12" fill="#1877F2" />
+        <circle cx="18" cy="20" r="4" fill="#fff" />
+        <circle cx="32" cy="20" r="4" fill="#fff" />
+        <circle cx="24" cy="27" r="5" fill="#fff" />
+        <path d="M11 36c1-4 4-6 7-6s6 2 7 6z" fill="#fff" />
+        <path d="M23 36c1-4 4-6 7-6s6 2 7 6z" fill="#fff" />
+        <path d="M15 38c1.5-5 5-7 9-7s7.5 2 9 7z" fill="#fff" />
+      </svg>
+    );
+  }
+  // Instagram
+  return (
+    <svg viewBox="0 0 48 48" className="w-full h-full">
+      <defs>
+        <linearGradient id="ig-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#F58529" />
+          <stop offset="50%" stopColor="#DD2A7B" />
+          <stop offset="100%" stopColor="#8134AF" />
+        </linearGradient>
+      </defs>
+      <rect width="48" height="48" rx="12" fill="url(#ig-grad)" />
+      <rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" strokeWidth="2.5" />
+      <circle cx="24" cy="24" r="5.5" fill="none" stroke="#fff" strokeWidth="2.5" />
+      <circle cx="32" cy="16" r="1.7" fill="#fff" />
+    </svg>
+  );
+}
+
 function JoinUsSection() {
   const items = [
-    { label: "ইউটিউব চ্যানেল", cta: "ভিডিও দেখো", href: "#", icon: ytIcon.url },
-    { label: "ফেসবুক গ্রুপ", cta: "যুক্ত হও", href: "#", icon: fbGroupIcon.url },
-    { label: "ইনস্টাগ্রাম", cta: "ফলো করো", href: "#", icon: igmIcon.url },
-    { label: "ফেসবুক পেজ", cta: "যুক্ত হও", href: "#", icon: fbIcon.url },
+    { label: "ইউটিউব চ্যানেল", cta: "ভিডিও দেখো", href: "#", type: "yt" as const },
+    { label: "ফেসবুক গ্রুপ", cta: "যুক্ত হও", href: "#", type: "fbg" as const },
+    { label: "ইনস্টাগ্রাম", cta: "ফলো করো", href: "#", type: "ig" as const },
+    { label: "ফেসবুক পেজ", cta: "যুক্ত হও", href: "#", type: "fb" as const },
   ];
   return (
     <section className="py-16 bg-background">
@@ -679,22 +723,20 @@ function JoinUsSection() {
           <p className="text-sm sm:text-base text-muted-foreground">আমাদের লাইভ ক্লাসগুলোতে অংশ নিতে এবং সবসময় আপডেটেড থাকতে,</p>
           <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-foreground">যুক্ত হও <span className="text-brand-accent">আমাদের সাথে</span></h2>
         </div>
-        <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="mt-10 grid sm:grid-cols-2 gap-4 sm:gap-5">
           {items.map((it, i) => (
             <a
               key={i}
               href={it.href}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center justify-between gap-3 rounded-2xl bg-white border border-border p-3 sm:p-4 shadow-soft hover:shadow-elegant hover:-translate-y-0.5 transition-all"
+              className="group flex items-center justify-between gap-3 rounded-2xl bg-white border border-border p-4 shadow-soft hover:shadow-elegant hover:-translate-y-0.5 transition-all"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <img
-                  src={it.icon}
-                  alt={it.label}
-                  className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0 transition-transform group-hover:scale-105"
-                />
-                <div className="font-bold text-sm sm:text-lg text-foreground truncate">{it.label}</div>
+                <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 transition-transform group-hover:scale-105">
+                  <BrandIcon type={it.type} />
+                </div>
+                <div className="font-bold text-base sm:text-lg text-foreground truncate">{it.label}</div>
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs sm:text-sm text-foreground/80 whitespace-nowrap group-hover:border-brand-accent group-hover:text-brand-accent transition-colors">
                 {it.cta} <ArrowRight className="w-3.5 h-3.5" />

@@ -687,7 +687,9 @@ function Home() {
         <AISection />
         <FreeClassSection />
         <TestimonialsSection />
+        <JoinUsSection />
         <CTASection />
+
       </main>
       <Footer />
     </div>

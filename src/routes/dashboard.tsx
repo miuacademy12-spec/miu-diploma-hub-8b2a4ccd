@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate, Outlet } from "@tanstack/react-rout
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 import {
   LayoutDashboard, BookOpen, Video, FolderOpen, Megaphone, User, LogOut, Menu,
   GraduationCap, Loader2, Bell, ChevronDown, FileText, Download, Calendar, Sparkles,
@@ -46,6 +47,7 @@ function StudentGate() {
 
 function StudentPanel({ userId }: { userId: string }) {
   const search = Route.useSearch();
+  const site = useSiteSettings();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [tab, setTab] = useState<NavKey>("home");
@@ -71,12 +73,14 @@ function StudentPanel({ userId }: { userId: string }) {
       >
         <div className="h-16 flex items-center justify-between px-4 border-b border-white/10">
           <Link to="/" className="flex items-center gap-2 overflow-hidden">
-            <div className="w-9 h-9 rounded-xl bg-white grid place-items-center shrink-0">
-              <span className="font-display font-black" style={{ color: "oklch(0.48 0.2 263)" }}>M</span>
+            <div className="w-9 h-9 rounded-xl bg-white grid place-items-center shrink-0 overflow-hidden">
+              {site.logo_url
+                ? <img src={site.logo_url} alt={site.brand_name} className="w-full h-full object-cover" />
+                : <span className="font-display font-black" style={{ color: "oklch(0.48 0.2 263)" }}>{(site.brand_name[0] || "M").toUpperCase()}</span>}
             </div>
             {!collapsed && (
               <div className="leading-tight">
-                <div className="font-display font-bold">MIU Student</div>
+                <div className="font-display font-bold">{site.brand_name} Student</div>
                 <div className="text-[10px] text-white/60 uppercase tracking-wider">My Panel</div>
               </div>
             )}
@@ -118,7 +122,10 @@ function StudentPanel({ userId }: { userId: string }) {
           <div className="w-[260px] h-full text-white p-4 overflow-y-auto"
             style={{ background: "linear-gradient(180deg, oklch(0.6 0.22 258) 0%, oklch(0.36 0.18 268) 100%)" }}
             onClick={(e) => e.stopPropagation()}>
-            <div className="font-bold mb-4">MIU Student</div>
+            <div className="font-bold mb-4 flex items-center gap-2">
+              {site.logo_url && <img src={site.logo_url} alt={site.brand_name} className="w-8 h-8 rounded-lg object-cover" />}
+              {site.brand_name} Student
+            </div>
             {NAV.map((item) => {
               const Icon = item.icon;
               return (

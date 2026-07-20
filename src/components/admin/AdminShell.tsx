@@ -1,5 +1,6 @@
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 import {
   LayoutDashboard, Image as ImageIcon, Sparkles, BookOpen, GraduationCap,
   Users, Video, FileText, FolderOpen, Bot, ClipboardList, UserSquare2,
@@ -45,6 +46,7 @@ export function AdminShell() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = useRouterState({ select: (r) => r.location.pathname });
+  const site = useSiteSettings();
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans">
@@ -55,12 +57,14 @@ export function AdminShell() {
       >
         <div className="h-16 flex items-center justify-between px-4 border-b border-white/10">
           <Link to="/admin" className="flex items-center gap-2 overflow-hidden">
-            <div className="w-9 h-9 rounded-xl bg-white grid place-items-center shrink-0">
-              <span className="font-display font-black" style={{ color: "oklch(0.48 0.2 263)" }}>M</span>
+            <div className="w-9 h-9 rounded-xl bg-white grid place-items-center shrink-0 overflow-hidden">
+              {site.logo_url
+                ? <img src={site.logo_url} alt={site.brand_name} className="w-full h-full object-cover" />
+                : <span className="font-display font-black" style={{ color: "oklch(0.48 0.2 263)" }}>{(site.brand_name[0] || "M").toUpperCase()}</span>}
             </div>
             {!collapsed && (
               <div className="leading-tight">
-                <div className="font-display font-bold">MIU Admin</div>
+                <div className="font-display font-bold">{site.brand_name} Admin</div>
                 <div className="text-[10px] text-white/60 uppercase tracking-wider">Diploma</div>
               </div>
             )}
@@ -135,7 +139,10 @@ export function AdminShell() {
             style={{ background: "linear-gradient(180deg, oklch(0.6 0.22 258) 0%, oklch(0.36 0.18 268) 100%)" }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="font-display font-bold mb-4">MIU Admin</div>
+            <div className="font-display font-bold mb-4 flex items-center gap-2">
+              {site.logo_url && <img src={site.logo_url} alt={site.brand_name} className="w-8 h-8 rounded-lg object-cover" />}
+              {site.brand_name} Admin
+            </div>
             {NAV.flatMap((g) => g.items).map((item) => {
               const Icon = item.icon;
               return (

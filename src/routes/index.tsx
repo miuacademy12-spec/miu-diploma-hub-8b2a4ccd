@@ -5,6 +5,7 @@ import {
   Facebook, Youtube, Instagram, Send, Sparkles, Play, Star, ArrowRight, Menu, X
 } from "lucide-react";
 import logo from "@/assets/miu-logo.jpg";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 import banner1 from "@/assets/hero-banner-1.jpg";
 import banner2 from "@/assets/hero-banner-2.jpg";
 import banner3 from "@/assets/hero-banner-3.jpg";
@@ -189,6 +190,7 @@ function AvatarSketch({ gender, palette }: { gender: string; palette: string[] }
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const site = useSiteSettings();
   const nav = [
     { label: "একাডেমিক প্রোগ্রাম", href: "#program" },
     { label: "ফ্রি ক্লাস", href: "#free" },
@@ -198,18 +200,22 @@ function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <a href="#" className="flex items-center gap-2">
-          <img src={logo} alt="MIU logo" className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />
-          <span className="font-display font-extrabold text-brand text-xl tracking-tight">MIU</span>
+        <a href="/" className="flex items-center gap-2">
+          {site.logo_url
+            ? <img src={site.logo_url} alt={`${site.brand_name} logo`} className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />
+            : <img src={logo} alt={`${site.brand_name} logo`} className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />}
+          <span className="font-display font-extrabold text-brand text-xl tracking-tight">{site.brand_name}</span>
         </a>
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-foreground/80">
           {nav.map(n => <a key={n.href} href={n.href} className="hover:text-brand-accent transition-colors">{n.label}</a>)}
         </nav>
         <div className="flex items-center gap-3">
-          <a href="tel:+8801700000000" className="hidden sm:inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-brand-accent">
-            <Phone className="w-4 h-4" /> কল করো
-          </a>
-          <a href="/auth" className="inline-flex items-center rounded-full bg-gradient-brand text-brand-foreground px-4 sm:px-5 py-2 text-sm font-semibold shadow-soft hover:opacity-95 transition">লগ ইন</a>
+          {site.phone && (
+            <a href={`tel:${site.phone}`} className="hidden sm:inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-brand-accent">
+              <Phone className="w-4 h-4" /> কল করো
+            </a>
+          )}
+          <a href={site.cta_url || "/auth"} className="inline-flex items-center rounded-full bg-gradient-brand text-brand-foreground px-4 sm:px-5 py-2 text-sm font-semibold shadow-soft hover:opacity-95 transition">{site.cta_label || "লগ ইন"}</a>
           <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="menu">
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -223,6 +229,7 @@ function Header() {
     </header>
   );
 }
+
 
 function HeroSlider() {
   const [i, setI] = useState(0);
@@ -798,26 +805,26 @@ function CTASection() {
 }
 
 function Footer() {
+  const site = useSiteSettings();
   const socials = [
-    { icon: Facebook, href: "#", label: "Facebook" },
-    { icon: Youtube, href: "#", label: "YouTube" },
-    { icon: Instagram, href: "#", label: "Instagram" },
-    { icon: Send, href: "#", label: "Telegram" },
-  ];
+    { icon: Facebook, href: site.facebook, label: "Facebook" },
+    { icon: Youtube, href: site.youtube, label: "YouTube" },
+    { icon: Instagram, href: site.instagram, label: "Instagram" },
+  ].filter((s) => s.href);
   return (
     <footer className="bg-brand text-brand-foreground pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-4 gap-10">
         <div>
           <div className="flex items-center gap-2">
-            <img src={logo} alt="MIU" className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />
+            {site.logo_url
+              ? <img src={site.logo_url} alt={site.brand_name} className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />
+              : <img src={logo} alt={site.brand_name} className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />}
             <div>
-              <div className="font-display font-extrabold text-xl">MIU</div>
-              <div className="text-xs text-brand-foreground/70">Learn · Grow · Succeed</div>
+              <div className="font-display font-extrabold text-xl">{site.brand_name}</div>
+              <div className="text-xs text-brand-foreground/70">{site.brand_subtitle}</div>
             </div>
           </div>
-          <p className="mt-4 text-sm text-brand-foreground/75 leading-relaxed">
-            বাংলাদেশের ডিপ্লোমা ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য পূর্ণাঙ্গ অনলাইন একাডেমিক প্ল্যাটফর্ম।
-          </p>
+          <p className="mt-4 text-sm text-brand-foreground/75 leading-relaxed">{site.about}</p>
         </div>
         <div>
           <div className="font-semibold mb-4">প্রোগ্রাম</div>
@@ -839,23 +846,27 @@ function Footer() {
         </div>
         <div>
           <div className="font-semibold mb-4">যোগাযোগ</div>
-          <p className="text-sm text-brand-foreground/75">সাপোর্ট: +৮৮০ ১৭০০-০০০০০০</p>
-          <p className="text-sm text-brand-foreground/75 mt-1">support@miu.edu.bd</p>
-          <div className="mt-4 flex gap-2">
-            {socials.map(s => (
-              <a key={s.label} href={s.href} aria-label={s.label} className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 grid place-items-center transition">
-                <s.icon className="w-4 h-4" />
-              </a>
-            ))}
-          </div>
+          {site.phone && <p className="text-sm text-brand-foreground/75">সাপোর্ট: <a href={`tel:${site.phone}`} className="hover:text-white">{site.phone}</a></p>}
+          {site.email && <p className="text-sm text-brand-foreground/75 mt-1"><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></p>}
+          {site.address && <p className="text-sm text-brand-foreground/75 mt-1">{site.address}</p>}
+          {socials.length > 0 && (
+            <div className="mt-4 flex gap-2">
+              {socials.map(s => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 grid place-items-center transition">
+                  <s.icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-white/10 text-center text-xs text-brand-foreground/60">
-        © {new Date().getFullYear()} MIU — Learn Grow Succeed. All rights reserved.
+        © {new Date().getFullYear()} {site.brand_name} — {site.brand_subtitle}. All rights reserved.
       </div>
     </footer>
   );
 }
+
 
 function Home() {
   return (

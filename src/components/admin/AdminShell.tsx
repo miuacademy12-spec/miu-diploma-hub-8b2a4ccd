@@ -54,12 +54,13 @@ export function AdminShell() {
     <div className="min-h-screen bg-slate-50 font-sans">
       {/* Sidebar — desktop */}
       <aside
-        className={`hidden md:flex fixed inset-y-0 left-0 z-30 flex-col bg-gradient-to-b from-[#0b1638] via-[#0f1f4a] to-[#132a63] text-white transition-all duration-300 ${collapsed ? "w-[74px]" : "w-[260px]"}`}
+        className={`hidden md:flex fixed inset-y-0 left-0 z-30 flex-col text-white transition-all duration-300 ${collapsed ? "w-[74px]" : "w-[260px]"}`}
+        style={{ background: "linear-gradient(180deg, oklch(0.6 0.22 258) 0%, oklch(0.48 0.2 263) 50%, oklch(0.36 0.18 268) 100%)" }}
       >
         <div className="h-16 flex items-center justify-between px-4 border-b border-white/10">
           <Link to="/admin" className="flex items-center gap-2 overflow-hidden">
             <div className="w-9 h-9 rounded-xl bg-white grid place-items-center shrink-0">
-              <span className="font-display font-black text-[#0f1f4a]">M</span>
+              <span className="font-display font-black" style={{ color: "oklch(0.48 0.2 263)" }}>M</span>
             </div>
             {!collapsed && (
               <div className="leading-tight">
@@ -126,7 +127,11 @@ export function AdminShell() {
       {/* Sidebar — mobile drawer */}
       {mobileOpen && (
         <div className="md:hidden fixed inset-0 z-40 bg-black/50" onClick={() => setMobileOpen(false)}>
-          <div className="w-[260px] h-full bg-[#0f1f4a] text-white p-4 overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="w-[260px] h-full text-white p-4 overflow-y-auto"
+            style={{ background: "linear-gradient(180deg, oklch(0.6 0.22 258) 0%, oklch(0.36 0.18 268) 100%)" }}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="font-display font-bold mb-4">MIU Admin</div>
             {NAV.flatMap((g) => g.items).map((item) => {
               const Icon = item.icon;
@@ -148,14 +153,14 @@ export function AdminShell() {
           <button className="md:hidden p-2" onClick={() => setMobileOpen(true)}><Menu className="w-5 h-5" /></button>
           <div className="flex-1 max-w-md relative">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input placeholder="খুঁজুন..." className="w-full h-10 pl-9 pr-3 rounded-xl bg-slate-100 border border-transparent focus:border-[#3b6bff] focus:bg-white outline-none text-sm" />
+            <input placeholder="খুঁজুন..." className="w-full h-10 pl-9 pr-3 rounded-xl bg-slate-100 border border-transparent focus:bg-white outline-none text-sm" style={{ borderColor: "transparent" }} onFocus={(e) => e.currentTarget.style.borderColor = "oklch(0.6 0.22 258)"} onBlur={(e) => e.currentTarget.style.borderColor = "transparent"} />
           </div>
           <button className="relative w-10 h-10 grid place-items-center rounded-xl hover:bg-slate-100">
             <Bell className="w-5 h-5 text-slate-700" />
-            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#ff4757]" />
+            <span className="absolute top-2 right-2 w-2 h-2 rounded-full" style={{ background: "oklch(0.6 0.22 258)" }} />
           </button>
           <div className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-xl hover:bg-slate-100 cursor-pointer">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#3b6bff] to-[#132a63] grid place-items-center text-white text-sm font-bold">A</div>
+            <div className="w-8 h-8 rounded-full grid place-items-center text-white text-sm font-bold" style={{ background: "linear-gradient(135deg, oklch(0.6 0.22 258), oklch(0.36 0.18 268))" }}>A</div>
             <div className="hidden sm:block leading-tight">
               <div className="text-sm font-semibold text-slate-800">Admin</div>
               <div className="text-[10px] text-slate-500">Super Admin</div>
@@ -187,7 +192,7 @@ export function PageHeader({
             ))}
           </div>
         )}
-        <h1 className="text-2xl md:text-3xl font-display font-bold text-[#0f1f4a]">{title}</h1>
+        <h1 className="text-2xl md:text-3xl font-display font-bold" style={{ color: "oklch(0.36 0.18 268)" }}>{title}</h1>
         {subtitle && <p className="text-sm text-slate-500 mt-1">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -195,16 +200,16 @@ export function PageHeader({
   );
 }
 
-export function BtnPrimary({ children, icon: Icon = Plus }: { children: ReactNode; icon?: any }) {
+export function BtnPrimary({ children, icon: Icon = Plus, onClick, type = "button", disabled }: { children: ReactNode; icon?: any; onClick?: () => void; type?: "button" | "submit"; disabled?: boolean }) {
   return (
-    <button className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-gradient-to-r from-[#3b6bff] to-[#132a63] text-white text-sm font-semibold shadow-lg shadow-[#3b6bff]/30 hover:brightness-110 transition">
+    <button type={type} onClick={onClick} disabled={disabled} className="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-white text-sm font-semibold shadow-lg hover:brightness-110 transition disabled:opacity-60" style={{ background: "linear-gradient(135deg, oklch(0.6 0.22 258), oklch(0.36 0.18 268))", boxShadow: "0 10px 24px -8px oklch(0.48 0.2 263 / 0.5)" }}>
       <Icon className="w-4 h-4" /> {children}
     </button>
   );
 }
-export function BtnGhost({ children, icon: Icon = Download }: { children: ReactNode; icon?: any }) {
+export function BtnGhost({ children, icon: Icon = Download, onClick }: { children: ReactNode; icon?: any; onClick?: () => void }) {
   return (
-    <button className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+    <button onClick={onClick} className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
       <Icon className="w-4 h-4" /> {children}
     </button>
   );
@@ -281,7 +286,7 @@ export function DataTable<T extends Record<string, any>>({
         <div>Showing 1–{rows.length} of {rows.length}</div>
         <div className="flex gap-1">
           <button className="px-3 h-8 rounded-lg border border-slate-200 hover:bg-slate-50">Prev</button>
-          <button className="px-3 h-8 rounded-lg bg-[#0f1f4a] text-white">1</button>
+          <button className="px-3 h-8 rounded-lg text-white" style={{ background: "oklch(0.36 0.18 268)" }}>1</button>
           <button className="px-3 h-8 rounded-lg border border-slate-200 hover:bg-slate-50">2</button>
           <button className="px-3 h-8 rounded-lg border border-slate-200 hover:bg-slate-50">Next</button>
         </div>

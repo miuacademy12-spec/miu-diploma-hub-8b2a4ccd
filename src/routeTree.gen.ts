@@ -13,9 +13,12 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as SuggestionsSemesterRouteImport } from './routes/suggestions.$semester'
 import { Route as SemesterSemesterRouteImport } from './routes/semester.$semester'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as AdminTeachersRouteImport } from './routes/admin.teachers'
+import { Route as AdminSuggestionsRouteImport } from './routes/admin.suggestions'
+import { Route as AdminSubjectsRouteImport } from './routes/admin.subjects'
 import { Route as AdminStudentsRouteImport } from './routes/admin.students'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminProgramsRouteImport } from './routes/admin.programs'
@@ -60,6 +63,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const SuggestionsSemesterRoute = SuggestionsSemesterRouteImport.update({
+  id: '/suggestions/$semester',
+  path: '/suggestions/$semester',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SemesterSemesterRoute = SemesterSemesterRouteImport.update({
   id: '/semester/$semester',
   path: '/semester/$semester',
@@ -73,6 +81,16 @@ const AdminUsersRoute = AdminUsersRouteImport.update({
 const AdminTeachersRoute = AdminTeachersRouteImport.update({
   id: '/teachers',
   path: '/teachers',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSuggestionsRoute = AdminSuggestionsRouteImport.update({
+  id: '/suggestions',
+  path: '/suggestions',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSubjectsRoute = AdminSubjectsRouteImport.update({
+  id: '/subjects',
+  path: '/subjects',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminStudentsRoute = AdminStudentsRouteImport.update({
@@ -210,9 +228,12 @@ export interface FileRoutesByFullPath {
   '/admin/programs': typeof AdminProgramsRoute
   '/admin/settings': typeof AdminSettingsRouteWithChildren
   '/admin/students': typeof AdminStudentsRoute
+  '/admin/subjects': typeof AdminSubjectsRoute
+  '/admin/suggestions': typeof AdminSuggestionsRoute
   '/admin/teachers': typeof AdminTeachersRoute
   '/admin/users': typeof AdminUsersRoute
   '/semester/$semester': typeof SemesterSemesterRoute
+  '/suggestions/$semester': typeof SuggestionsSemesterRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/settings/banners': typeof AdminSettingsBannersRoute
   '/admin/settings/footer': typeof AdminSettingsFooterRoute
@@ -240,9 +261,12 @@ export interface FileRoutesByTo {
   '/admin/notices': typeof AdminNoticesRoute
   '/admin/programs': typeof AdminProgramsRoute
   '/admin/students': typeof AdminStudentsRoute
+  '/admin/subjects': typeof AdminSubjectsRoute
+  '/admin/suggestions': typeof AdminSuggestionsRoute
   '/admin/teachers': typeof AdminTeachersRoute
   '/admin/users': typeof AdminUsersRoute
   '/semester/$semester': typeof SemesterSemesterRoute
+  '/suggestions/$semester': typeof SuggestionsSemesterRoute
   '/admin': typeof AdminIndexRoute
   '/admin/settings/banners': typeof AdminSettingsBannersRoute
   '/admin/settings/footer': typeof AdminSettingsFooterRoute
@@ -273,9 +297,12 @@ export interface FileRoutesById {
   '/admin/programs': typeof AdminProgramsRoute
   '/admin/settings': typeof AdminSettingsRouteWithChildren
   '/admin/students': typeof AdminStudentsRoute
+  '/admin/subjects': typeof AdminSubjectsRoute
+  '/admin/suggestions': typeof AdminSuggestionsRoute
   '/admin/teachers': typeof AdminTeachersRoute
   '/admin/users': typeof AdminUsersRoute
   '/semester/$semester': typeof SemesterSemesterRoute
+  '/suggestions/$semester': typeof SuggestionsSemesterRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/settings/banners': typeof AdminSettingsBannersRoute
   '/admin/settings/footer': typeof AdminSettingsFooterRoute
@@ -307,9 +334,12 @@ export interface FileRouteTypes {
     | '/admin/programs'
     | '/admin/settings'
     | '/admin/students'
+    | '/admin/subjects'
+    | '/admin/suggestions'
     | '/admin/teachers'
     | '/admin/users'
     | '/semester/$semester'
+    | '/suggestions/$semester'
     | '/admin/'
     | '/admin/settings/banners'
     | '/admin/settings/footer'
@@ -337,9 +367,12 @@ export interface FileRouteTypes {
     | '/admin/notices'
     | '/admin/programs'
     | '/admin/students'
+    | '/admin/subjects'
+    | '/admin/suggestions'
     | '/admin/teachers'
     | '/admin/users'
     | '/semester/$semester'
+    | '/suggestions/$semester'
     | '/admin'
     | '/admin/settings/banners'
     | '/admin/settings/footer'
@@ -369,9 +402,12 @@ export interface FileRouteTypes {
     | '/admin/programs'
     | '/admin/settings'
     | '/admin/students'
+    | '/admin/subjects'
+    | '/admin/suggestions'
     | '/admin/teachers'
     | '/admin/users'
     | '/semester/$semester'
+    | '/suggestions/$semester'
     | '/admin/'
     | '/admin/settings/banners'
     | '/admin/settings/footer'
@@ -389,6 +425,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
   SemesterSemesterRoute: typeof SemesterSemesterRoute
+  SuggestionsSemesterRoute: typeof SuggestionsSemesterRoute
   ApiPublicDownloadRoute: typeof ApiPublicDownloadRoute
   ApiPublicAdminUploadDriveRoute: typeof ApiPublicAdminUploadDriveRoute
   ApiPublicBannerImageIdRoute: typeof ApiPublicBannerImageIdRoute
@@ -424,6 +461,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/suggestions/$semester': {
+      id: '/suggestions/$semester'
+      path: '/suggestions/$semester'
+      fullPath: '/suggestions/$semester'
+      preLoaderRoute: typeof SuggestionsSemesterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/semester/$semester': {
       id: '/semester/$semester'
       path: '/semester/$semester'
@@ -443,6 +487,20 @@ declare module '@tanstack/react-router' {
       path: '/teachers'
       fullPath: '/admin/teachers'
       preLoaderRoute: typeof AdminTeachersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/suggestions': {
+      id: '/admin/suggestions'
+      path: '/suggestions'
+      fullPath: '/admin/suggestions'
+      preLoaderRoute: typeof AdminSuggestionsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/subjects': {
+      id: '/admin/subjects'
+      path: '/subjects'
+      fullPath: '/admin/subjects'
+      preLoaderRoute: typeof AdminSubjectsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/students': {
@@ -646,6 +704,8 @@ interface AdminRouteChildren {
   AdminProgramsRoute: typeof AdminProgramsRoute
   AdminSettingsRoute: typeof AdminSettingsRouteWithChildren
   AdminStudentsRoute: typeof AdminStudentsRoute
+  AdminSubjectsRoute: typeof AdminSubjectsRoute
+  AdminSuggestionsRoute: typeof AdminSuggestionsRoute
   AdminTeachersRoute: typeof AdminTeachersRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -666,6 +726,8 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminProgramsRoute: AdminProgramsRoute,
   AdminSettingsRoute: AdminSettingsRouteWithChildren,
   AdminStudentsRoute: AdminStudentsRoute,
+  AdminSubjectsRoute: AdminSubjectsRoute,
+  AdminSuggestionsRoute: AdminSuggestionsRoute,
   AdminTeachersRoute: AdminTeachersRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
@@ -678,6 +740,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
   SemesterSemesterRoute: SemesterSemesterRoute,
+  SuggestionsSemesterRoute: SuggestionsSemesterRoute,
   ApiPublicDownloadRoute: ApiPublicDownloadRoute,
   ApiPublicAdminUploadDriveRoute: ApiPublicAdminUploadDriveRoute,
   ApiPublicBannerImageIdRoute: ApiPublicBannerImageIdRoute,

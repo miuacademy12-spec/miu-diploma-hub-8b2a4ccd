@@ -345,85 +345,64 @@ function IntroSection() {
 
 function BooksSection() {
   const [items, setItems] = useState<any[]>([]);
-  const [busyId, setBusyId] = useState<string | null>(null);
   useEffect(() => {
     import("@/integrations/supabase/client").then(async ({ supabase }) => {
-      const { data } = await supabase.from("short_suggestions")
-        .select("id,title,semester,description,cover_image_url,drive_file_id,login_required,is_active,sort_order")
-        .eq("is_active", true)
+      // Show one cover per semester (1-4) — pick most recent published suggestion per semester
+      const { data } = await (supabase as any).from("short_suggestions")
+        .select("id,title,semester_num,cover_image_url,is_active,is_published,sort_order")
+        .eq("is_active", true).eq("is_published", true)
         .order("sort_order", { ascending: true })
-        .limit(8);
+        .limit(40);
       setItems(data ?? []);
     });
   }, []);
 
   const fallbackCovers = [book1, book2, book3, book4];
-  const display = items.length > 0 ? items : [
-    { id: "d1", title: "১ম পর্ব", semester: "Short Suggestion", cover_image_url: book1, drive_file_id: null, login_required: true },
-    { id: "d2", title: "২য় পর্ব", semester: "Short Suggestion", cover_image_url: book2, drive_file_id: null, login_required: true },
-    { id: "d3", title: "৩য় পর্ব", semester: "Short Suggestion", cover_image_url: book3, drive_file_id: null, login_required: true },
-    { id: "d4", title: "৪র্থ পর্ব", semester: "Short Suggestion", cover_image_url: book4, drive_file_id: null, login_required: true },
-  ];
-
-  async function handleDownload(item: any) {
-    if (!item.drive_file_id) { window.location.href = "/auth"; return; }
-    setBusyId(item.id);
-    try {
-      const { supabase } = await import("@/integrations/supabase/client");
-      const { data: sess } = await supabase.auth.getSession();
-      if (!sess.session) {
-        window.location.href = `/auth?redirect=${encodeURIComponent("/#books")}`;
-        return;
-      }
-      const { getDownloadUrl } = await import("@/lib/drive.functions");
-      const res: any = await getDownloadUrl({ data: { table: "short_suggestions", id: item.id } });
-      window.location.href = res.url;
-    } catch (e: any) {
-      alert(e?.message ?? "Download failed");
-    } finally {
-      setBusyId(null);
-    }
-  }
+  const semesterCards = [1, 2, 3, 4].map((n, i) => {
+    const found = (items || []).find((it: any) => it.semester_num === n && it.cover_image_url);
+    return {
+      semester: n,
+      label: ["১ম পর্ব", "২য় পর্ব", "৩য় পর্ব", "৪র্থ পর্ব"][i],
+      cover: found?.cover_image_url || fallbackCovers[i],
+    };
+  });
 
   return (
     <section id="books" className="py-20 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-brand">আমাদের একাডেমিক <span className="text-brand-accent">Short Suggestion সমূহ</span></h2>
-          <p className="mt-3 text-muted-foreground">প্রতিটি পর্বের গুরুত্বপূর্ণ প্রশ্ন-উত্তর ও শর্ট সাজেশন PDF আকারে ডাউনলোড করো — <span className="font-semibold text-brand">রেজিস্ট্রেশন বাধ্যতামূলক</span></p>
+          <p className="mt-3 text-muted-foreground">প্রতিটি পর্বের subject-wise শর্ট সাজেশন PDF — <span className="font-semibold text-brand">রেজিস্ট্রেশন করে</span> নিজের ডিপার্টমেন্ট অনুযায়ী দেখো</p>
         </div>
         <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-          {display.map((b, i) => (
-            <button
-              key={b.id}
-              type="button"
-              onClick={() => handleDownload(b)}
-              disabled={busyId === b.id}
-              className="text-left group bg-white rounded-3xl border border-border shadow-soft hover:shadow-elegant hover:-translate-y-2 transition-all duration-500 overflow-hidden block disabled:opacity-70"
+          {semesterCards.map((c) => (
+            <Link
+              key={c.semester}
+              to="/suggestions/$semester"
+              params={{ semester: String(c.semester) }}
+              className="text-left group bg-white rounded-3xl border border-border shadow-soft hover:shadow-elegant hover:-translate-y-2 transition-all duration-500 overflow-hidden block"
             >
-              <div className="relative aspect-[4/3] bg-brand-soft/40 overflow-hidden">
-                <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "repeating-linear-gradient(115deg, transparent 0 22px, rgba(255,255,255,0.6) 22px 24px)" }} />
+              <div className="relative aspect-[3/4] overflow-hidden">
                 <img
-                  src={b.cover_image_url || fallbackCovers[i % 4]}
-                  alt={b.title}
+                  src={c.cover}
+                  alt={`${c.label} সাজেশন`}
                   loading="lazy"
-                  width={800}
-                  height={640}
-                  className="relative w-full h-full object-contain p-4 group-hover:scale-105 group-hover:-rotate-1 transition-transform duration-500"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute top-3 right-3 inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-full bg-brand-accent text-white shadow">PDF</div>
-                {b.login_required && <div className="absolute top-3 left-3 inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-full bg-white/90 text-brand shadow">🔒 Login</div>}
-              </div>
-              <div className="p-5 flex items-center justify-between gap-3">
-                <div>
-                  <div className="text-xs text-muted-foreground">{b.semester ?? "Short Suggestion"}</div>
-                  <div className="font-display font-bold text-brand text-base sm:text-lg leading-tight">{b.title}</div>
+                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-3">
+                  <div className="text-white/80 text-[11px] font-semibold">Short Suggestion</div>
+                  <div className="text-white font-display font-extrabold text-base sm:text-lg">{c.label}</div>
                 </div>
+              </div>
+              <div className="p-4 flex items-center justify-between">
+                <div className="text-xs text-muted-foreground">বিস্তারিত দেখো</div>
                 <span className="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-brand-accent group-hover:gap-2 transition-all">
-                  {busyId === b.id ? "..." : "ডাউনলোড"} <ArrowRight className="w-4 h-4" />
+                  ডাউনলোড <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
-            </button>
+            </Link>
           ))}
         </div>
         <div className="mt-14 text-center">

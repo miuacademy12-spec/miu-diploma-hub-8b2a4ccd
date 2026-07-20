@@ -26,6 +26,7 @@ const SEM_LABEL: Record<string, string> = { "1": "১ম পর্ব", "2": "�
 
 function SuggestionsPage() {
   const { semester } = Route.useParams();
+  const search = Route.useSearch();
   const semNum = Number(semester);
   const navigate = useNavigate();
   const listDept = useServerFn(listDepartments);
@@ -40,6 +41,8 @@ function SuggestionsPage() {
   const [rows, setRows] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
+  const [thanksOpen, setThanksOpen] = useState<boolean>(!!search.thanks);
+  const pendingDownload = search.download;
 
   useEffect(() => { void (async () => setDepts(await listDept() as any))(); }, []);
 
@@ -70,6 +73,17 @@ function SuggestionsPage() {
     })();
   }, [chosenDept, semNum]);
 
+  // Auto-trigger download after successful registration/login
+  useEffect(() => {
+    if (!pendingDownload || !isAuthed || rows.length === 0) return;
+    const item = rows.find((r) => r.id === pendingDownload);
+    if (item) {
+      void handleDownload(item);
+      // clear the query params so refresh doesn't retrigger
+      window.history.replaceState({}, "", `/suggestions/${semester}`);
+    }
+  }, [pendingDownload, isAuthed, rows]);
+
   const deptById = useMemo(() => new Map(depts.map((d) => [d.id, d])), [depts]);
 
   async function handleSaveDept(id: string) {
@@ -81,7 +95,8 @@ function SuggestionsPage() {
 
   async function handleDownload(item: any) {
     if (!isAuthed) {
-      navigate({ to: "/auth", search: { redirect: `/suggestions/${semester}` } as any });
+      const redirectUrl = `/suggestions/${semester}?download=${item.id}`;
+      navigate({ to: "/auth", search: { mode: "signup", redirect: redirectUrl } as any });
       return;
     }
     if (!item.drive_file_id) { alert("PDF এখনো upload হয়নি"); return; }

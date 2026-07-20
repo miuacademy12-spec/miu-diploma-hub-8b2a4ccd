@@ -13,13 +13,6 @@ const CATEGORY_FOLDER_NAMES: Record<Category, string> = {
   live_classes: "MIU - Live Classes",
 };
 
-const TABLE_FOR_CATEGORY: Record<Category, string> = {
-  short_suggestions: "short_suggestions",
-  materials: "materials",
-  books: "short_suggestions",
-  live_classes: "live_classes",
-};
-
 async function ensureAdmin(supabase: any, userId: string) {
   const { data } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
   if (!data) throw new Error("Forbidden: admin only");

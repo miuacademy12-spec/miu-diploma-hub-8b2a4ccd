@@ -54,7 +54,8 @@ export function AdminShell() {
     <div className="min-h-screen bg-slate-50 font-sans">
       {/* Sidebar — desktop */}
       <aside
-        className={`hidden md:flex fixed inset-y-0 left-0 z-30 flex-col bg-gradient-to-b from-[#0b1638] via-[#0f1f4a] to-[#132a63] text-white transition-all duration-300 ${collapsed ? "w-[74px]" : "w-[260px]"}`}
+        className={`hidden md:flex fixed inset-y-0 left-0 z-30 flex-col text-white transition-all duration-300 ${collapsed ? "w-[74px]" : "w-[260px]"}`}
+        style={{ background: "linear-gradient(180deg, oklch(0.6 0.22 258) 0%, oklch(0.48 0.2 263) 50%, oklch(0.36 0.18 268) 100%)" }}
       >
         <div className="h-16 flex items-center justify-between px-4 border-b border-white/10">
           <Link to="/admin" className="flex items-center gap-2 overflow-hidden">

@@ -170,7 +170,7 @@ function SemesterPage() {
             <p className="mt-3 text-muted-foreground">প্রতিটি পর্বের জন্য সাজানো সম্পূর্ণ প্যাকেজ</p>
           </div>
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {s.features.map((f, i) => {
+            {s.features.map((f: (typeof s.features)[number], i: number) => {
               const Icon = ICONS[f.icon];
               return (
                 <div key={i} className="group bg-white rounded-2xl p-6 border border-border shadow-soft hover:shadow-elegant hover:-translate-y-1 transition-all">

@@ -536,7 +536,6 @@ function FreeClassSection() {
 }
 
 function TestimonialsSection() {
-  const [idx, setIdx] = useState(0);
   const [perView, setPerView] = useState(4);
 
   useEffect(() => {
@@ -551,16 +550,10 @@ function TestimonialsSection() {
     return () => window.removeEventListener("resize", calc);
   }, []);
 
-  const maxIdx = Math.max(0, testimonials.length - perView);
-
-  useEffect(() => {
-    const id = setInterval(() => setIdx(i => (i >= maxIdx ? 0 : i + 1)), 3500);
-    return () => clearInterval(id);
-  }, [maxIdx]);
-
-  useEffect(() => { if (idx > maxIdx) setIdx(0); }, [maxIdx, idx]);
-
-  const itemBasis = 100 / perView;
+  const itemBasisPct = 100 / perView; // % of viewport (single copy)
+  // Duplicate the list once so we can translate from 0 → -50% seamlessly.
+  const loop = [...testimonials, ...testimonials];
+  const duration = testimonials.length * 4; // seconds
 
   return (
     <section className="py-20 bg-background">
@@ -570,44 +563,40 @@ function TestimonialsSection() {
           <p className="mt-3 text-muted-foreground">স্টুডেন্টদের ভালোবাসায় ডিপ্লোমা শিক্ষার্থীদের প্রিয় MIU</p>
         </div>
 
-        <div className="mt-12 relative">
-          <div className="overflow-hidden">
-            <div
-              className="flex transition-transform duration-700 ease-out"
-              style={{ transform: `translateX(-${idx * itemBasis}%)` }}
-            >
-              {testimonials.map((t, i) => (
-                <div key={i} className="shrink-0 px-2 sm:px-3" style={{ flexBasis: `${itemBasis}%` }}>
-                  <div className="bg-white rounded-2xl p-4 sm:p-6 border border-border shadow-soft h-full">
-                    <div className="flex text-yellow-500">
-                      {[...Array(5)].map((_, k) => <Star key={k} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-yellow-500" />)}
+        <div className="mt-12 relative overflow-hidden group [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+          <div
+            className="flex w-max animate-testimonial-marquee group-hover:[animation-play-state:paused]"
+            style={{ animationDuration: `${duration}s` }}
+          >
+            {loop.map((t, i) => (
+              <div
+                key={i}
+                className="shrink-0 px-2 sm:px-3"
+                style={{ width: `${itemBasisPct}vw`, maxWidth: `${itemBasisPct}%` }}
+              >
+                <div className="bg-white rounded-2xl p-4 sm:p-6 border border-border shadow-soft h-full">
+                  <div className="flex text-yellow-500">
+                    {[...Array(5)].map((_, k) => <Star key={k} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-yellow-500" />)}
+                  </div>
+                  <p className="mt-3 sm:mt-4 text-foreground/80 leading-relaxed text-xs sm:text-sm">"{t.quote}"</p>
+                  <div className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-border flex items-center gap-2 sm:gap-3">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden shrink-0 ring-2 ring-white shadow-soft">
+                      <AvatarSketch gender={t.gender} palette={t.palette} />
                     </div>
-                    <p className="mt-3 sm:mt-4 text-foreground/80 leading-relaxed text-xs sm:text-sm">"{t.quote}"</p>
-                    <div className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-border flex items-center gap-2 sm:gap-3">
-                      <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-brand grid place-items-center text-brand-foreground font-bold text-sm sm:text-base shrink-0">{t.name[0]}</div>
-                      <div className="min-w-0">
-                        <div className="font-bold text-brand text-xs sm:text-sm truncate">{t.name}</div>
-                        <div className="text-[10px] sm:text-xs text-muted-foreground truncate">{t.role}</div>
-                      </div>
+                    <div className="min-w-0">
+                      <div className="font-bold text-brand text-xs sm:text-sm truncate">{t.name}</div>
+                      <div className="text-[10px] sm:text-xs text-muted-foreground truncate">{t.role}</div>
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-6 flex justify-center gap-2">
-            {Array.from({ length: maxIdx + 1 }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setIdx(i)}
-                aria-label={`slide ${i + 1}`}
-                className={`h-2 rounded-full transition-all ${i === idx ? "w-6 bg-brand-accent" : "w-2 bg-border"}`}
-              />
+              </div>
             ))}
           </div>
         </div>
       </div>
+    </section>
+  );
+}
     </section>
   );
 }

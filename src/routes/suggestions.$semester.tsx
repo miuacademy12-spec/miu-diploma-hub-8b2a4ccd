@@ -8,6 +8,10 @@ import { getDownloadUrl } from "@/lib/drive.functions";
 
 export const Route = createFileRoute("/suggestions/$semester")({
   component: SuggestionsPage,
+  validateSearch: (s: Record<string, unknown>) => ({
+    download: typeof s.download === "string" ? s.download : undefined,
+    thanks: s.thanks === "1" || s.thanks === 1 || s.thanks === true ? true : undefined,
+  }),
   head: ({ params }) => ({
     meta: [
       { title: `${params.semester} পর্ব সাজেশন — MIU Academy` },

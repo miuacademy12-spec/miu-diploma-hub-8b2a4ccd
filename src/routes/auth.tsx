@@ -106,7 +106,7 @@ function AuthPage() {
   async function routeAfterAuth(uid: string) {
     const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", uid);
     const isAdmin = roles?.some((r: any) => r.role === "admin");
-    navigate({ to: isAdmin ? "/admin" : "/" });
+    await navigate({ to: isAdmin ? "/admin" : "/", replace: true });
   }
 
   useEffect(() => {
@@ -150,7 +150,7 @@ function AuthPage() {
         });
         if (error) throw error;
         setMsg({ type: "ok", text: "লগইন সফল! রিডাইরেক্ট হচ্ছে..." });
-        setTimeout(() => routeAfterAuth(data.user!.id), 300);
+        await routeAfterAuth(data.user!.id);
       } else {
         const parsed = signUpSchema.safeParse(form);
         if (!parsed.success) {

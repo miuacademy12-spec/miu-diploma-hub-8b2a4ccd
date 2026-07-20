@@ -11,29 +11,37 @@ export function useAuth() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
+    let active = true;
+
+    async function loadRoles(uid: string) {
+      const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", uid);
+      if (!active) return;
+      setRoles(error ? [] : (data ?? []).map((r: any) => r.role as AppRole));
+    }
+
+    async function syncSession(s: Session | null) {
+      if (!active) return;
       setSession(s);
       setUser(s?.user ?? null);
       if (s?.user) {
-        setTimeout(() => loadRoles(s.user.id), 0);
+        await loadRoles(s.user.id);
       } else {
         setRoles([]);
       }
-    });
-
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setUser(data.session?.user ?? null);
-      if (data.session?.user) loadRoles(data.session.user.id);
-      setLoading(false);
-    });
-
-    async function loadRoles(uid: string) {
-      const { data } = await supabase.from("user_roles").select("role").eq("user_id", uid);
-      setRoles((data ?? []).map((r: any) => r.role as AppRole));
+      if (active) setLoading(false);
     }
 
-    return () => sub.subscription.unsubscribe();
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
+      setLoading(true);
+      void syncSession(s);
+    });
+
+    supabase.auth.getSession().then(({ data }) => syncSession(data.session));
+
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   const isAdmin = roles.includes("admin");

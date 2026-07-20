@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { PageHeader, BtnGhost, Card, StatusPill } from "@/components/admin/AdminShell";
+import { useEffect, useMemo, useState } from "react";
+import { PageHeader, BtnGhost, Card } from "@/components/admin/AdminShell";
 import { supabase } from "@/integrations/supabase/client";
-import { Loader2, Search } from "lucide-react";
+import { Loader2, Search, Users, UserPlus, CalendarDays, TrendingUp } from "lucide-react";
 
 export const Route = createFileRoute("/admin/students")({ component: Students });
 
@@ -20,15 +20,42 @@ function Students() {
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const { data } = await supabase
+      // exclude admin users
+      const { data: adminRoles } = await supabase.from("user_roles").select("user_id").eq("role", "admin");
+      const adminIds = (adminRoles ?? []).map((r: any) => r.user_id);
+
+      let query = supabase
         .from("profiles")
         .select("id, full_name, email, phone, technology, polytechnic_name, roll_number, current_semester, created_at")
         .order("created_at", { ascending: false })
-        .limit(500);
+        .limit(1000);
+      if (adminIds.length > 0) {
+        query = query.not("id", "in", `(${adminIds.join(",")})`);
+      }
+      const { data } = await query;
       setRows((data ?? []) as any);
       setLoading(false);
     })();
   }, []);
+
+  const stats = useMemo(() => {
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+    const startOfPrevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1).getTime();
+
+    let today = 0, thisMonth = 0, prevMonth = 0;
+    rows.forEach((r) => {
+      const t = new Date(r.created_at).getTime();
+      if (t >= startOfToday) today += 1;
+      if (t >= startOfMonth) thisMonth += 1;
+      else if (t >= startOfPrevMonth) prevMonth += 1;
+    });
+    const growth = prevMonth === 0
+      ? (thisMonth > 0 ? 100 : 0)
+      : ((thisMonth - prevMonth) / prevMonth) * 100;
+    return { total: rows.length, today, thisMonth, growth };
+  }, [rows]);
 
   function exportCsv() {
     const header = ["Name","Email","Phone","Technology","Polytechnic","Roll","Semester","Joined"];
@@ -47,14 +74,46 @@ function Students() {
     return [r.full_name, r.email, r.phone, r.polytechnic_name, r.roll_number].some((v) => (v ?? "").toLowerCase().includes(s));
   });
 
+  const statCards = [
+    { label: "মোট Student", value: stats.total.toLocaleString("bn-BD"), icon: Users, grad: "from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)]", glow: "99,102,241", sub: "সব registered students" },
+    { label: "আজকের রেজিস্ট্রেশন", value: stats.today.toLocaleString("bn-BD"), icon: UserPlus, grad: "from-emerald-400 to-teal-600", glow: "16,185,129", sub: "গত ২৪ ঘণ্টায়" },
+    { label: "এ মাসে যোগ", value: stats.thisMonth.toLocaleString("bn-BD"), icon: CalendarDays, grad: "from-amber-400 to-orange-500", glow: "245,158,11", sub: `${new Date().toLocaleString("bn-BD", { month: "long" })} মাসে` },
+    { label: "মাসিক Growth", value: `${stats.growth >= 0 ? "+" : ""}${stats.growth.toFixed(1)}%`, icon: TrendingUp, grad: stats.growth >= 0 ? "from-fuchsia-400 to-pink-600" : "from-rose-400 to-red-600", glow: stats.growth >= 0 ? "217,70,239" : "244,63,94", sub: "গত মাসের তুলনায়" },
+  ];
+
   return (
     <div>
       <PageHeader
         title="Students"
-        subtitle={`মোট ${rows.length.toLocaleString("bn-BD")} জন registered student`}
+        subtitle={`মোট ${rows.length.toLocaleString("bn-BD")} জন registered student (admins বাদে)`}
         breadcrumb={["Admin", "Users", "Students"]}
         actions={<BtnGhost onClick={exportCsv}>Export CSV</BtnGhost>}
       />
+
+      {/* Stat cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6">
+        {statCards.map((s) => {
+          const Icon = s.icon;
+          return (
+            <div key={s.label} className="relative bg-white rounded-2xl border border-slate-200 shadow-sm p-4 overflow-hidden hover:shadow-lg transition"
+              style={{ boxShadow: `0 8px 24px -12px rgba(${s.glow},0.35)` }}>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="text-xs font-semibold text-slate-500">{s.label}</div>
+                  <div className="text-2xl md:text-3xl font-black mt-1" style={{ color: "oklch(0.36 0.18 268)" }}>{s.value}</div>
+                  <div className="text-[11px] text-slate-500 mt-1">{s.sub}</div>
+                </div>
+                <span className={`w-11 h-11 rounded-xl grid place-items-center shrink-0 bg-gradient-to-br ${s.grad} shadow-md`}
+                  style={{ boxShadow: `0 8px 20px -6px rgba(${s.glow},0.7)` }}>
+                  <Icon className="w-5 h-5 text-white" strokeWidth={2.5} />
+                </span>
+              </div>
+              <div className="absolute -bottom-8 -right-8 w-24 h-24 rounded-full opacity-10" style={{ background: `rgb(${s.glow})` }} />
+            </div>
+          );
+        })}
+      </div>
+
       <Card>
         <div className="p-4 border-b border-slate-200 flex items-center gap-2">
           <div className="relative flex-1 max-w-sm">

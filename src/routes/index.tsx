@@ -18,14 +18,14 @@ export const Route = createFileRoute("/")({ component: Home });
 const banners = [banner1, banner2, banner3, banner1, banner2];
 
 const semesters = [
-  { n: "১ম", label: "১ম পর্ব", from: "oklch(0.62 0.22 25)", to: "oklch(0.45 0.22 15)" },
-  { n: "২য়", label: "২য় পর্ব", from: "oklch(0.68 0.18 60)", to: "oklch(0.5 0.2 40)" },
-  { n: "৩য়", label: "৩য় পর্ব", from: "oklch(0.72 0.18 100)", to: "oklch(0.5 0.18 120)" },
-  { n: "৪র্থ", label: "৪র্থ পর্ব", from: "oklch(0.65 0.2 150)", to: "oklch(0.42 0.16 165)" },
-  { n: "৫ম", label: "৫ম পর্ব", from: "oklch(0.65 0.2 195)", to: "oklch(0.42 0.18 220)" },
-  { n: "৬ষ্ঠ", label: "৬ষ্ঠ পর্ব", from: "oklch(0.6 0.22 258)", to: "oklch(0.36 0.18 268)" },
-  { n: "৭ম", label: "৭ম পর্ব", from: "oklch(0.6 0.22 300)", to: "oklch(0.38 0.2 290)" },
-  { n: "৮ম", label: "৮ম পর্ব", from: "oklch(0.62 0.22 340)", to: "oklch(0.42 0.22 355)" },
+  { n: "1st", label: "১ম পর্ব", slug: "1", from: "oklch(0.62 0.22 25)", to: "oklch(0.45 0.22 15)" },
+  { n: "2nd", label: "২য় পর্ব", slug: "2", from: "oklch(0.68 0.18 60)", to: "oklch(0.5 0.2 40)" },
+  { n: "3rd", label: "৩য় পর্ব", slug: "3", from: "oklch(0.72 0.18 100)", to: "oklch(0.5 0.18 120)" },
+  { n: "4th", label: "৪র্থ পর্ব", slug: "4", from: "oklch(0.65 0.2 150)", to: "oklch(0.42 0.16 165)" },
+  { n: "5th", label: "৫ম পর্ব", slug: "5", from: "oklch(0.65 0.2 195)", to: "oklch(0.42 0.18 220)" },
+  { n: "6th", label: "৬ষ্ঠ পর্ব", slug: "6", from: "oklch(0.6 0.22 258)", to: "oklch(0.36 0.18 268)" },
+  { n: "7th", label: "৭ম পর্ব", slug: "7", from: "oklch(0.6 0.22 300)", to: "oklch(0.38 0.2 290)" },
+  { n: "8th", label: "৮ম পর্ব", slug: "8", from: "oklch(0.62 0.22 340)", to: "oklch(0.42 0.22 355)" },
 ];
 
 const suggestions = [

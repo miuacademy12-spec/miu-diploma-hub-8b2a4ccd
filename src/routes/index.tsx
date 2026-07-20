@@ -61,15 +61,67 @@ const freeClasses = [
 ];
 
 const testimonials = [
-  { name: "ফারহান ইসলাম", role: "Diploma in Computer, ৫ম পর্ব", quote: "MIU-এর ক্লাস আর শিটে সেমিস্টার প্রিপারেশন সম্পূর্ণ বদলে গেছে।" },
-  { name: "আরাফাত আল লিওন", role: "Diploma in Electrical, ৪র্থ পর্ব", quote: "স্যারদের পড়ানোর ধরন এতো সুন্দর যে কঠিন টপিকও সহজ লাগে।" },
-  { name: "মোঃ তায়েম ইসলাম", role: "Diploma in Civil, ৩য় পর্ব", quote: "মডেল টেস্ট আর প্র্যাকটিস শিট আমার CGPA বাড়াতে সাহায্য করেছে।" },
-  { name: "সাদিয়া আক্তার", role: "Diploma in Electronics, ২য় পর্ব", quote: "লাইভ ক্লাসে সরাসরি প্রশ্ন করা যায়, তাই কোন কনফিউশন থাকে না।" },
-  { name: "রিফাত মাহমুদ", role: "Diploma in Mechanical, ৬ষ্ঠ পর্ব", quote: "শর্ট সাজেশনগুলো সেমিস্টারের আগে জীবন বাঁচিয়ে দেয়।" },
-  { name: "নুসরাত জাহান", role: "Diploma in Computer, ৩য় পর্ব", quote: "MIU-তে ভর্তি হওয়ার পর প্রথমবার বোর্ডে A+ পেয়েছি।" },
-  { name: "তৌফিক হাসান", role: "Diploma in Power, ৭ম পর্ব", quote: "প্রতিটি সাবজেক্টের জন্য এক্সপার্ট শিক্ষক, দারুন এক্সপেরিয়েন্স।" },
-  { name: "মেহেদী হাসান", role: "Diploma in Civil, ১ম পর্ব", quote: "নতুন ছাত্র হিসেবে MIU আমাকে সঠিক দিশা দেখিয়েছে।" },
+  { name: "ফারহান ইসলাম", role: "Diploma in Computer, ৫ম পর্ব", quote: "MIU-এর ক্লাস আর শিটে সেমিস্টার প্রিপারেশন সম্পূর্ণ বদলে গেছে।", gender: "m", palette: ["#6366F1", "#8B5CF6"] },
+  { name: "আরাফাত আল লিওন", role: "Diploma in Electrical, ৪র্থ পর্ব", quote: "স্যারদের পড়ানোর ধরন এতো সুন্দর যে কঠিন টপিকও সহজ লাগে।", gender: "m", palette: ["#0EA5E9", "#22D3EE"] },
+  { name: "মোঃ তায়েম ইসলাম", role: "Diploma in Civil, ৩য় পর্ব", quote: "মডেল টেস্ট আর প্র্যাকটিস শিট আমার CGPA বাড়াতে সাহায্য করেছে।", gender: "m", palette: ["#F97316", "#F59E0B"] },
+  { name: "সাদিয়া আক্তার", role: "Diploma in Electronics, ২য় পর্ব", quote: "লাইভ ক্লাসে সরাসরি প্রশ্ন করা যায়, তাই কোন কনফিউশন থাকে না।", gender: "f", palette: ["#EC4899", "#F472B6"] },
+  { name: "রিফাত মাহমুদ", role: "Diploma in Mechanical, ৬ষ্ঠ পর্ব", quote: "শর্ট সাজেশনগুলো সেমিস্টারের আগে জীবন বাঁচিয়ে দেয়।", gender: "m", palette: ["#10B981", "#14B8A6"] },
+  { name: "নুসরাত জাহান", role: "Diploma in Computer, ৩য় পর্ব", quote: "MIU-তে ভর্তি হওয়ার পর প্রথমবার বোর্ডে A+ পেয়েছি।", gender: "f", palette: ["#D946EF", "#A855F7"] },
+  { name: "তৌফিক হাসান", role: "Diploma in Power, ৭ম পর্ব", quote: "প্রতিটি সাবজেক্টের জন্য এক্সপার্ট শিক্ষক, দারুন এক্সপেরিয়েন্স।", gender: "m", palette: ["#EF4444", "#F97316"] },
+  { name: "মেহেদী হাসান", role: "Diploma in Civil, ১ম পর্ব", quote: "নতুন ছাত্র হিসেবে MIU আমাকে সঠিক দিশা দেখিয়েছে।", gender: "m", palette: ["#3B82F6", "#06B6D4"] },
 ];
+
+function AvatarSketch({ gender, palette }: { gender: string; palette: string[] }) {
+  const [c1, c2] = palette;
+  const id = `g-${c1.slice(1)}-${c2.slice(1)}`;
+  return (
+    <svg viewBox="0 0 64 64" className="w-full h-full">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={c1} />
+          <stop offset="100%" stopColor={c2} />
+        </linearGradient>
+      </defs>
+      <circle cx="32" cy="32" r="32" fill={`url(#${id})`} />
+      {gender === "f" ? (
+        <g>
+          {/* hair back */}
+          <path d="M14 34 Q14 16 32 16 Q50 16 50 34 L50 46 Q50 40 46 40 L18 40 Q14 40 14 46 Z" fill="#1F1147" opacity="0.95" />
+          {/* face */}
+          <circle cx="32" cy="30" r="12" fill="#FBCFA8" />
+          {/* hair front bangs */}
+          <path d="M20 26 Q26 18 32 20 Q40 18 44 26 Q40 22 32 24 Q24 22 20 26 Z" fill="#1F1147" />
+          {/* eyes */}
+          <circle cx="28" cy="31" r="1.4" fill="#1F1147" />
+          <circle cx="36" cy="31" r="1.4" fill="#1F1147" />
+          {/* smile */}
+          <path d="M28 36 Q32 39 36 36" stroke="#B23A6B" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+          {/* earrings */}
+          <circle cx="20.5" cy="33" r="1.2" fill="#FFD54A" />
+          <circle cx="43.5" cy="33" r="1.2" fill="#FFD54A" />
+          {/* shoulders/top */}
+          <path d="M12 60 Q20 46 32 46 Q44 46 52 60 Z" fill="#FFFFFF" opacity="0.9" />
+        </g>
+      ) : (
+        <g>
+          {/* hair */}
+          <path d="M18 26 Q20 14 32 14 Q44 14 46 26 Q42 22 32 22 Q22 22 18 26 Z" fill="#22223B" />
+          {/* face */}
+          <circle cx="32" cy="30" r="12" fill="#F2C29B" />
+          {/* eyes */}
+          <circle cx="28" cy="30" r="1.4" fill="#22223B" />
+          <circle cx="36" cy="30" r="1.4" fill="#22223B" />
+          {/* smile */}
+          <path d="M28 35 Q32 38 36 35" stroke="#8B3A2B" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+          {/* shirt collar */}
+          <path d="M12 60 Q20 46 32 46 Q44 46 52 60 Z" fill="#FFFFFF" opacity="0.9" />
+          <path d="M28 46 L32 52 L36 46 Z" fill={c1} />
+        </g>
+      )}
+    </svg>
+  );
+}
+
 
 
 function Header() {

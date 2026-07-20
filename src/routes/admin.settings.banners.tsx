@@ -9,7 +9,6 @@ import {
   adminToggleHeroBanner,
 } from "@/lib/drive.functions";
 import { Card, BtnPrimary } from "@/components/admin/AdminShell";
-import { supabase } from "@/integrations/supabase/client";
 import {
   Loader2, UploadCloud, Trash2, GripVertical, Plus, Image as ImageIcon,
   Info, Monitor, Smartphone, X, Save, Eye, EyeOff, ArrowUp, ArrowDown,
@@ -28,6 +27,42 @@ type Banner = {
 };
 
 type UploadTarget = "desktop" | "mobile";
+
+const BANNER_LIMITS: Record<UploadTarget, { maxWidth: number; maxHeight: number; quality: number }> = {
+  desktop: { maxWidth: 1920, maxHeight: 820, quality: 0.86 },
+  mobile: { maxWidth: 1280, maxHeight: 720, quality: 0.86 },
+};
+
+function readImage(file: File) {
+  return new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(img);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("Image টি পড়া যাচ্ছে না। অন্য image দিয়ে চেষ্টা করুন।"));
+    };
+    img.src = objectUrl;
+  });
+}
+
+async function optimizeBannerImage(file: File, target: UploadTarget) {
+  const img = await readImage(file);
+  const limit = BANNER_LIMITS[target];
+  const ratio = Math.min(1, limit.maxWidth / img.naturalWidth, limit.maxHeight / img.naturalHeight);
+  const width = Math.max(1, Math.round(img.naturalWidth * ratio));
+  const height = Math.max(1, Math.round(img.naturalHeight * ratio));
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Image optimize করা যায়নি।");
+  ctx.drawImage(img, 0, 0, width, height);
+  return canvas.toDataURL("image/webp", limit.quality);
+}
 
 function BannersSettings() {
   const [rows, setRows] = useState<Banner[]>([]);
@@ -62,32 +97,17 @@ function BannersSettings() {
 
   async function handleFile(file: File, target: UploadTarget) {
     if (!file.type.startsWith("image/")) { toast.error("শুধু image file support করে"); return; }
+    if (file.size > 12 * 1024 * 1024) { toast.error("Image size 12MB-এর কম রাখুন"); return; }
     setUploading(target);
     try {
-      const fd = new FormData();
-      fd.append("category", "banners");
-      fd.append("file", file);
-
-      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-      const token = sessionData.session?.access_token;
-      if (sessionError || !token) throw new Error("Admin session পাওয়া যায়নি। আবার login করুন।");
-
-      const uploadResponse = await fetch("/api/public/admin/upload-drive", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-        body: fd,
-      });
-      const res: any = await uploadResponse.json().catch(() => ({}));
-      if (!uploadResponse.ok) throw new Error(res?.error ?? "Upload failed");
-
-      const url = `/api/public/banner-image/${res.drive_file_id}`;
+      const url = await optimizeBannerImage(file, target);
       setEditing((e) => ({
         ...(e ?? {}),
         ...(target === "desktop" ? { image_url: url } : { mobile_image_url: url }),
       }));
-      toast.success(`${target === "desktop" ? "Desktop" : "Mobile"} image uploaded`);
+      toast.success(`${target === "desktop" ? "Desktop" : "Mobile"} banner ready — Save চাপুন`);
     } catch (err: any) {
-      toast.error(err?.message ?? "Upload failed");
+      toast.error(err?.message ?? "Image process failed");
     } finally {
       setUploading(null);
       if (fileRefDesktop.current) fileRefDesktop.current.value = "";
@@ -162,9 +182,9 @@ function BannersSettings() {
           <div className="min-w-0">
             <div className="font-bold text-slate-900 mb-1">Hero Banner গাইড</div>
             <p className="text-xs text-slate-600 mb-3">
-              দুই ধরনের image আপলোড করুন — <b>Desktop</b> (wide) এবং <b>Mobile / Tablet</b> (portrait/square)।
+              দুই ধরনের image select করুন — <b>Desktop</b> (wide) এবং <b>Mobile / Tablet</b> (16:9)।
               Desktop ভিজিটর desktop image দেখবে, mobile ও tablet ভিজিটর একই mobile image দেখবে।
-              Banner-এর উপর কোনো লেখা render হবে না।
+              Banner image optimize হয়ে সরাসরি Supabase database-এ save হবে; Google Drive ব্যবহার হবে না।
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {[
@@ -197,9 +217,9 @@ function BannersSettings() {
         {loading ? (
           <div className="p-16 grid place-items-center"><Loader2 className="w-6 h-6 animate-spin text-[oklch(0.6_0.22_258)]" /></div>
         ) : rows.length === 0 ? (
-          <div className="p-16 text-center text-slate-500 text-sm">
+            <div className="p-16 text-center text-slate-500 text-sm">
             <ImageIcon className="w-10 h-10 mx-auto text-slate-300 mb-2" />
-            কোনো banner নেই। উপরের "নতুন Banner" button থেকে যোগ করুন।
+              কোনো banner নেই। উপরের "নতুন Banner" button থেকে select করে Save করুন।
           </div>
         ) : (
           <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -262,7 +282,7 @@ function BannersSettings() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <UploadPanel
                   label="Desktop Banner"
-                  hint="1920 × 820 px (≈ 21:9)"
+                  hint="1920 × 820 px (≈ 21:9) • Supabase"
                   icon={Monitor}
                   required
                   ratioClass="aspect-[21/9]"
@@ -275,7 +295,7 @@ function BannersSettings() {
 
                 <UploadPanel
                   label="Mobile / Tablet Banner"
-                  hint="1280 × 720 px (16:9)"
+                  hint="1280 × 720 px (16:9) • Supabase"
                   icon={Smartphone}
                   ratioClass="aspect-video"
                   url={editing.mobile_image_url || ""}
@@ -316,7 +336,7 @@ function BannersSettings() {
               <button onClick={handleSave} disabled={saving || !!uploading || !editing.image_url}
                 className="h-10 px-5 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2 disabled:opacity-60"
                 style={{ background: "linear-gradient(135deg, oklch(0.6 0.22 258), oklch(0.36 0.18 268))" }}>
-                {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save
+                {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save to Supabase
               </button>
             </div>
           </div>

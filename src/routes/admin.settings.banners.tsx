@@ -222,7 +222,7 @@ function BannersSettings() {
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200">
           <div>
             <div className="font-display font-bold text-[oklch(0.36_0.18_268)]">Hero Banners</div>
-            <div className="text-xs text-slate-500">{rows.length} banner • reorder using arrows</div>
+            <div className="text-xs text-slate-500">{rows.length} banner • Supabase database • reorder using arrows</div>
           </div>
           <BtnPrimary onClick={openNew} icon={Plus}>নতুন Banner</BtnPrimary>
         </div>
@@ -239,7 +239,7 @@ function BannersSettings() {
             {rows.map((r, idx) => (
               <div key={r.id} className="group rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-lg transition">
                 <div className="grid grid-cols-[1fr_auto]">
-                  <div className="relative aspect-[21/9] bg-slate-100">
+                      <div className="relative aspect-[21/9] bg-slate-100">
                     {r.image_url ? (
                       <img src={r.image_url} alt={r.title ?? ""} className="w-full h-full object-cover" />
                     ) : (
@@ -381,10 +381,10 @@ function UploadPanel({
             </button>
           </div>
         ) : (
-          <button type="button" onClick={onPick} disabled={uploading}
+            <button type="button" onClick={onPick} disabled={uploading}
             className={`w-full ${ratioClass} flex flex-col items-center justify-center gap-2 text-slate-600 hover:text-[oklch(0.6_0.22_258)]`}>
             {uploading ? <Loader2 className="w-6 h-6 animate-spin" /> : <UploadCloud className="w-7 h-7" />}
-            <div className="text-xs font-semibold">{uploading ? "আপলোড হচ্ছে…" : "Image আপলোড করুন"}</div>
+            <div className="text-xs font-semibold">{uploading ? "Image প্রস্তুত হচ্ছে…" : "Image select করুন"}</div>
             <div className="text-[10px] text-slate-400">{hint}</div>
           </button>
         )}

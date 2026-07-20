@@ -186,8 +186,18 @@ function AuthPage() {
           },
         });
         if (error) throw error;
-        setMsg({ type: "ok", text: "একাউন্ট তৈরি হয়েছে! এখন লগইন করুন।" });
-        setMode("signin");
+        // Auto sign-in so we can redirect straight back
+        const { data: signInData, error: signInErr } = await supabase.auth.signInWithPassword({
+          email: parsed.data.email,
+          password: parsed.data.password,
+        });
+        if (signInErr || !signInData.user) {
+          setMsg({ type: "ok", text: "একাউন্ট তৈরি হয়েছে! এখন লগইন করুন।" });
+          setMode("signin");
+          return;
+        }
+        setMsg({ type: "ok", text: "রেজিস্ট্রেশন সফল! ধন্যবাদ, রিডাইরেক্ট হচ্ছে..." });
+        await routeAfterAuth(signInData.user.id, { justSignedUp: true });
       }
     } catch (err: any) {
       setMsg({ type: "error", text: err?.message || "একটি ত্রুটি হয়েছে" });

@@ -66,7 +66,7 @@ function Banners() {
           { key: "sort_order", label: "#" },
           { key: "image_url", label: "Preview", render: (r) => r.image_url
             ? <img src={r.image_url} alt="" className="w-24 h-12 object-cover rounded-lg" />
-            : <div className="w-24 h-12 rounded-lg bg-gradient-to-br from-[#3b6bff] to-[#132a63]" /> },
+            : <div className="w-24 h-12 rounded-lg bg-gradient-to-br from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)]" /> },
           { key: "title", label: "Title" },
           { key: "subtitle", label: "Subtitle" },
           { key: "is_active", label: "Status" },

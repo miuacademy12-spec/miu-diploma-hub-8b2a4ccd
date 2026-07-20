@@ -18,7 +18,7 @@ function Users() {
         { key: "id", label: "#", className: "w-12" },
         { key: "name", label: "Admin", render: (r) => (
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#3b6bff] to-[#132a63] grid place-items-center text-white text-xs font-bold">{r.name[0]}</div>
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)] grid place-items-center text-white text-xs font-bold">{r.name[0]}</div>
             <div><div className="font-medium text-slate-800">{r.name}</div><div className="text-xs text-slate-500">{r.email}</div></div>
           </div>
         )},

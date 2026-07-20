@@ -16,7 +16,7 @@ function Media() {
       <PageHeader title="Media Library" breadcrumb={["Admin", "Publishing", "Media"]}
         actions={<BtnPrimary icon={UploadCloud}>Upload</BtnPrimary>} />
       <Card className="p-6 mb-6 border-dashed border-2 text-center">
-        <UploadCloud className="w-10 h-10 mx-auto text-[#3b6bff]" />
+        <UploadCloud className="w-10 h-10 mx-auto text-[oklch(0.6_0.22_258)]" />
         <div className="mt-2 font-semibold text-slate-700">Drag & drop files here</div>
         <div className="text-xs text-slate-500">or click to browse — max 50MB</div>
       </Card>

@@ -17,10 +17,10 @@ function Blog() {
       <div className="grid md:grid-cols-3 gap-4">
         {posts.map((p, i) => (
           <Card key={i} className="overflow-hidden">
-            <div className="aspect-video bg-gradient-to-br from-[#3b6bff] to-[#132a63]" />
+            <div className="aspect-video bg-gradient-to-br from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)]" />
             <div className="p-4">
-              <div className="text-xs text-[#3b6bff] font-semibold">{p.cat}</div>
-              <div className="font-display font-bold text-[#0f1f4a] mt-1">{p.t}</div>
+              <div className="text-xs text-[oklch(0.6_0.22_258)] font-semibold">{p.cat}</div>
+              <div className="font-display font-bold text-[oklch(0.36_0.18_268)] mt-1">{p.t}</div>
               <div className="flex items-center justify-between mt-3 text-xs text-slate-500">
                 <span>{p.date}</span><StatusPill active={p.active} />
               </div>

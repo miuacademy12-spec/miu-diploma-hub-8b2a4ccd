@@ -264,9 +264,9 @@ function BannersSettings() {
 
                 <UploadPanel
                   label="Mobile / Tablet Banner"
-                  hint="1080 × 1350 px (≈ 4:5)"
+                  hint="1280 × 720 px (16:9)"
                   icon={Smartphone}
-                  ratioClass="aspect-[4/5]"
+                  ratioClass="aspect-video"
                   url={editing.mobile_image_url || ""}
                   uploading={uploading === "mobile"}
                   onPick={() => fileRefMobile.current?.click()}

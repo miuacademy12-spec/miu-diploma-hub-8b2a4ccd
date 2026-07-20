@@ -258,7 +258,7 @@ function HeroSlider() {
     return () => clearInterval(t);
   }, [slides.length]);
 
-  const ratioClass = isDesktop ? "aspect-[21/9]" : "aspect-[4/5]";
+  const ratioClass = isDesktop ? "aspect-[21/9]" : "aspect-[16/9]";
 
   if (!slides.length) {
     return <section className={`relative w-full bg-brand ${ratioClass}`} />;

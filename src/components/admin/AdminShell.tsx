@@ -77,7 +77,7 @@ export function AdminShell() {
           {NAV.map((group) => (
             <div key={group.section}>
               {!collapsed && (
-                <div className="text-[10px] uppercase tracking-widest text-white/40 mb-2 px-2">{group.section}</div>
+                <div className="text-[11px] font-semibold uppercase tracking-widest text-white/70 mb-2 px-2">{group.section}</div>
               )}
               <div className="space-y-0.5">
                 {group.items.map((item) => {
@@ -88,23 +88,23 @@ export function AdminShell() {
                       key={item.to}
                       to={item.to}
                       style={active ? {
-                        background: `linear-gradient(135deg, rgba(${item.glow},0.28), rgba(${item.glow},0.08))`,
-                        boxShadow: `inset 0 0 0 1px rgba(${item.glow},0.35), 0 8px 24px -8px rgba(${item.glow},0.45)`,
+                        background: `linear-gradient(135deg, rgba(${item.glow},0.45), rgba(${item.glow},0.18))`,
+                        boxShadow: `inset 0 0 0 1px rgba(${item.glow},0.55), 0 10px 28px -8px rgba(${item.glow},0.6)`,
                         backdropFilter: "blur(12px)",
                       } : undefined}
-                      className={`group relative flex items-center gap-3 px-2.5 py-2 rounded-xl text-sm transition-all ${active ? "text-white font-semibold" : "text-white/75 hover:bg-white/5 hover:text-white"}`}
+                      className={`group relative flex items-center gap-3 px-2.5 py-2 rounded-xl text-[13.5px] transition-all ${active ? "text-white font-bold" : "text-white/90 hover:bg-white/10 hover:text-white font-semibold"}`}
                     >
                       <span
-                        className={`w-8 h-8 rounded-lg grid place-items-center shrink-0 bg-gradient-to-br ${item.gradient} shadow-md transition-transform group-hover:scale-105`}
-                        style={{ boxShadow: `0 6px 16px -6px rgba(${item.glow},0.7)` }}
+                        className={`w-9 h-9 rounded-lg grid place-items-center shrink-0 bg-gradient-to-br ${item.gradient} shadow-md transition-transform group-hover:scale-110`}
+                        style={{ boxShadow: `0 8px 20px -6px rgba(${item.glow},0.9), inset 0 1px 0 rgba(255,255,255,0.35)` }}
                       >
-                        <Icon className="w-[16px] h-[16px] text-white drop-shadow" />
+                        <Icon className="w-[18px] h-[18px] text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]" strokeWidth={2.5} />
                       </span>
-                      {!collapsed && <span className="truncate">{item.label}</span>}
+                      {!collapsed && <span className="truncate tracking-wide">{item.label}</span>}
                       {active && !collapsed && (
                         <span
-                          className="ml-auto w-1.5 h-1.5 rounded-full"
-                          style={{ background: `rgb(${item.glow})`, boxShadow: `0 0 8px rgb(${item.glow})` }}
+                          className="ml-auto w-2 h-2 rounded-full"
+                          style={{ background: `rgb(${item.glow})`, boxShadow: `0 0 12px rgb(${item.glow})` }}
                         />
                       )}
                     </Link>

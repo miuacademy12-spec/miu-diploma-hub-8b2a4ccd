@@ -1,33 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHeader, BtnPrimary, Card, StatusPill } from "@/components/admin/AdminShell";
+import { CrudManager } from "@/components/admin/CrudManager";
 
 export const Route = createFileRoute("/admin/blog")({ component: Blog });
 
-const posts = [
-  { t: "ডিপ্লোমা শেষে কী করবেন?", cat: "Career", date: "১৭ জুলাই", active: true },
-  { t: "MIU-এর নতুন AI Feature", cat: "News", date: "১৫ জুলাই", active: true },
-  { t: "পরীক্ষার প্রস্তুতির ৫টি টিপস", cat: "Guide", date: "১২ জুলাই", active: false },
-];
-
 function Blog() {
   return (
-    <div>
-      <PageHeader title="Blog / News" breadcrumb={["Admin", "Publishing", "Blog"]}
-        actions={<BtnPrimary>New Post</BtnPrimary>} />
-      <div className="grid md:grid-cols-3 gap-4">
-        {posts.map((p, i) => (
-          <Card key={i} className="overflow-hidden">
-            <div className="aspect-video bg-gradient-to-br from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)]" />
-            <div className="p-4">
-              <div className="text-xs text-[oklch(0.6_0.22_258)] font-semibold">{p.cat}</div>
-              <div className="font-display font-bold text-[oklch(0.36_0.18_268)] mt-1">{p.t}</div>
-              <div className="flex items-center justify-between mt-3 text-xs text-slate-500">
-                <span>{p.date}</span><StatusPill active={p.active} />
-              </div>
-            </div>
-          </Card>
-        ))}
-      </div>
-    </div>
+    <CrudManager
+      table="blog_posts"
+      title="Blog / News"
+      subtitle="নতুন blog post publish করুন"
+      breadcrumb={["Admin", "Publishing", "Blog"]}
+      orderBy={{ column: "created_at", ascending: false }}
+      fields={[
+        { key: "title", label: "Title", type: "text", required: true, colSpan: 2 },
+        { key: "slug", label: "Slug (URL)", type: "text", colSpan: 1, placeholder: "diploma-tips" },
+        { key: "cover_image_url", label: "Cover Image URL", type: "url", colSpan: 1 },
+        { key: "excerpt", label: "Excerpt", type: "textarea", colSpan: 2 },
+        { key: "content", label: "Content (Markdown)", type: "textarea", colSpan: 2 },
+        { key: "is_published", label: "Published", type: "boolean", colSpan: 2, defaultValue: true },
+      ]}
+      listColumns={[
+        { key: "title", label: "Title" },
+        { key: "slug", label: "Slug" },
+        { key: "created_at", label: "Date", render: (r) => r.created_at ? new Date(r.created_at).toLocaleDateString("bn-BD") : "—" },
+        { key: "is_published", label: "Status", render: (r) => (
+          <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${r.is_published ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
+            {r.is_published ? "Published" : "Draft"}
+          </span>
+        )},
+      ]}
+    />
   );
 }

@@ -1,27 +1,39 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHeader, BtnPrimary, DataTable, StatusPill } from "@/components/admin/AdminShell";
+import { CrudManager } from "@/components/admin/CrudManager";
 
 export const Route = createFileRoute("/admin/live-classes")({ component: Live });
 
-const rows = [
-  { id: 1, title: "Circuit Analysis - Chapter 3", teacher: "ইঞ্জিঃ রাকিব", date: "১৭ জুলাই, ৮:০০ PM", platform: "YouTube", active: true },
-  { id: 2, title: "Digital Logic Design", teacher: "ইঞ্জিঃ সাদিয়া", date: "১৮ জুলাই, ৯:০০ PM", platform: "Zoom", active: true },
-  { id: 3, title: "Calculus for Engineers", teacher: "ইঞ্জিঃ তারেক", date: "১৯ জুলাই, ৭:৩০ PM", platform: "YouTube", active: false },
-];
-
 function Live() {
   return (
-    <div>
-      <PageHeader title="Live Classes" breadcrumb={["Admin", "Academic", "Live Classes"]}
-        actions={<BtnPrimary>Schedule Class</BtnPrimary>} />
-      <DataTable rows={rows} columns={[
-        { key: "id", label: "#", className: "w-12" },
-        { key: "title", label: "Class", render: (r) => <span className="font-medium text-slate-800">{r.title}</span> },
-        { key: "teacher", label: "Teacher" },
-        { key: "date", label: "Schedule" },
-        { key: "platform", label: "Platform", render: (r) => <span className="px-2 py-0.5 rounded-md bg-slate-100 text-xs">{r.platform}</span> },
-        { key: "active", label: "Status", render: (r) => <StatusPill active={r.active} /> },
-      ]} />
-    </div>
+    <CrudManager
+      table="live_classes"
+      title="Live Classes"
+      subtitle="লাইভ ও রেকর্ডেড ক্লাস schedule করুন — Google Drive / YouTube link support"
+      breadcrumb={["Admin", "Academic", "Live Classes"]}
+      orderBy={{ column: "scheduled_at", ascending: false }}
+      fields={[
+        { key: "title", label: "Class Title", type: "text", required: true, colSpan: 2 },
+        { key: "subject", label: "Subject", type: "text", colSpan: 1 },
+        { key: "scheduled_at", label: "Schedule (ISO datetime)", type: "text", colSpan: 1, placeholder: "2026-07-20T20:00:00Z" },
+        { key: "duration_minutes", label: "Duration (min)", type: "number", colSpan: 1, defaultValue: 60 },
+        { key: "video_url", label: "Video URL (YouTube/Vimeo)", type: "url", colSpan: 1 },
+        { key: "thumbnail_url", label: "Thumbnail URL", type: "url", colSpan: 2 },
+        { key: "description", label: "Description", type: "textarea", colSpan: 2 },
+        { key: "is_free", label: "Free Class", type: "boolean", colSpan: 1, defaultValue: true },
+        { key: "is_published", label: "Published", type: "boolean", colSpan: 1, defaultValue: true },
+      ]}
+      listColumns={[
+        { key: "title", label: "Class" },
+        { key: "subject", label: "Subject" },
+        { key: "scheduled_at", label: "Schedule", render: (r) => r.scheduled_at ? new Date(r.scheduled_at).toLocaleString("bn-BD") : "—" },
+        { key: "duration_minutes", label: "Min" },
+        { key: "is_free", label: "Free", render: (r) => r.is_free ? "✓" : "—" },
+        { key: "is_published", label: "Status", render: (r) => (
+          <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${r.is_published ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
+            {r.is_published ? "Published" : "Draft"}
+          </span>
+        )},
+      ]}
+    />
   );
 }

@@ -12,6 +12,10 @@ import book1 from "@/assets/book-1.jpg";
 import book2 from "@/assets/book-2.jpg";
 import book3 from "@/assets/book-3.jpg";
 import book4 from "@/assets/book-4.jpg";
+import ytIcon from "@/assets/yt.png.asset.json";
+import fbIcon from "@/assets/fb.png.asset.json";
+import igmIcon from "@/assets/igm.png.asset.json";
+import fbGroupIcon from "@/assets/fb-group.svg.asset.json";
 
 export const Route = createFileRoute("/")({ component: Home });
 

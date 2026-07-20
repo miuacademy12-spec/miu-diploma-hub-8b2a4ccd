@@ -191,18 +191,22 @@ function SuggestionForm({
 
   async function handleCoverChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]; if (!file) return;
-    // downscale to <=800px and encode as WebP dataURL, similar to hero-banner pattern
+    // Crop-center to 4:3 (800x600) and encode as WebP
     const img = new Image(); const url = URL.createObjectURL(file);
     await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = () => rej(); img.src = url; });
-    const maxW = 640;
-    const scale = Math.min(1, maxW / img.width);
-    const w = Math.round(img.width * scale); const h = Math.round(img.height * scale);
-    const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext("2d")!; ctx.drawImage(img, 0, 0, w, h);
-    const dataUrl = canvas.toDataURL("image/webp", 0.82);
+    const targetW = 800, targetH = 600; // 4:3
+    const srcRatio = img.width / img.height;
+    const dstRatio = targetW / targetH;
+    let sx = 0, sy = 0, sw = img.width, sh = img.height;
+    if (srcRatio > dstRatio) { sw = img.height * dstRatio; sx = (img.width - sw) / 2; }
+    else { sh = img.width / dstRatio; sy = (img.height - sh) / 2; }
+    const canvas = document.createElement("canvas"); canvas.width = targetW; canvas.height = targetH;
+    const ctx = canvas.getContext("2d")!; ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+    const dataUrl = canvas.toDataURL("image/webp", 0.85);
     URL.revokeObjectURL(url);
     setCover(dataUrl);
   }
+
 
   async function handlePdfUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]; if (!file) return;
@@ -307,13 +311,14 @@ function SuggestionForm({
               className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Cover Image (SEO-optimized)</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">Cover Image (4:3 ratio — 800×600 recommended)</label>
             <input type="file" accept="image/*" onChange={handleCoverChange} className="text-xs" />
-            {cover && <img src={cover} alt="" className="mt-2 w-20 h-20 object-cover rounded border" />}
+            {cover && <img src={cover} alt="" className="mt-2 w-32 aspect-[4/3] object-cover rounded border" />}
           </div>
           <div>
             <label className="block text-xs font-semibold text-slate-600 mb-1">PDF File</label>
             <input type="file" accept="application/pdf" onChange={handlePdfUpload} className="text-xs" disabled={uploadingPdf} />
+
             {uploadingPdf && <div className="text-xs text-slate-500 mt-1 flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> Uploading to Drive...</div>}
             {pdfMeta.drive_file_id && (
               <div className="text-xs text-emerald-600 mt-1">✓ {pdfMeta.original_filename} ({pdfMeta.file_size_kb} KB)</div>

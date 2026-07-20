@@ -226,11 +226,13 @@ function AuthPage() {
                 <Link to="/" className="self-start inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 text-xs font-medium mb-3">
                   <ArrowLeft className="h-3.5 w-3.5" /> হোমে ফিরে যান
                 </Link>
-                <div className="h-16 w-16 rounded-2xl grid place-items-center shadow-xl mb-2" style={{ background: "linear-gradient(135deg,#2563eb,#7c3aed)" }}>
-                  <GraduationCap className="h-8 w-8 text-white" />
+                <div className="h-16 w-16 rounded-2xl grid place-items-center shadow-xl mb-2 overflow-hidden bg-white" style={{ background: site.logo_url ? "#fff" : "linear-gradient(135deg,#2563eb,#7c3aed)" }}>
+                  {site.logo_url
+                    ? <img src={site.logo_url} alt={site.brand_name} className="w-full h-full object-cover" />
+                    : <GraduationCap className="h-8 w-8 text-white" />}
                 </div>
-                <div className="text-2xl font-black tracking-tight text-slate-900">MIU</div>
-                <div className="text-[11px] text-slate-500 -mt-0.5">Learn · Grow · Succeed</div>
+                <div className="text-2xl font-black tracking-tight text-slate-900">{site.brand_name}</div>
+                <div className="text-[11px] text-slate-500 -mt-0.5">{site.brand_subtitle}</div>
               </div>
 
 

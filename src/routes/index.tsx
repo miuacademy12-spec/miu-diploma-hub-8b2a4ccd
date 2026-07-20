@@ -496,11 +496,11 @@ function TeachersSection() {
       <div className="mt-10 relative group">
         <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-background to-transparent z-10" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-background to-transparent z-10" />
-        <div className="flex gap-5 w-max animate-marquee group-hover:[animation-play-state:paused]">
+        <div className="flex gap-3 sm:gap-5 w-max animate-marquee group-hover:[animation-play-state:paused]">
           {loop.map((t, i) => {
             const [from, to] = palette[i % palette.length];
             return (
-              <div key={i} className="w-64 shrink-0 bg-white rounded-2xl border border-border overflow-hidden text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
+              <div key={i} className="w-40 sm:w-64 shrink-0 bg-white rounded-2xl border border-border overflow-hidden text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
                 <div
                   className="w-full aspect-square grid place-items-center text-white font-display font-extrabold text-7xl"
                   style={{ backgroundImage: `linear-gradient(135deg, ${from}, ${to})` }}

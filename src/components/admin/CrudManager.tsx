@@ -171,8 +171,8 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
       <Card>
         {loading ? (
           <div className="p-16 grid place-items-center"><Loader2 className="w-6 h-6 animate-spin text-[oklch(0.6_0.22_258)]" /></div>
-        ) : rows.length === 0 ? (
-          <div className="p-16 text-center text-slate-500 text-sm">কোনো ডেটা নেই। উপরে থেকে নতুন যুক্ত করুন।</div>
+        ) : filteredRows.length === 0 ? (
+          <div className="p-16 text-center text-slate-500 text-sm">কোনো ডেটা নেই।</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -183,7 +183,7 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {rows.map((r) => (
+                {filteredRows.map((r) => (
                   <tr key={r.id} className="hover:bg-slate-50/60">
                     {listColumns.map((c) => (
                       <td key={c.key} className="px-4 py-3 text-slate-700">
@@ -198,6 +198,7 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
                     </td>
                   </tr>
                 ))}
+
               </tbody>
             </table>
           </div>

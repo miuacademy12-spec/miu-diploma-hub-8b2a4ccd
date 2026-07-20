@@ -60,11 +60,11 @@ async function ensureAdmin(request: Request) {
   const supabase = getAuthedSupabase(request);
   const authHeader = request.headers.get("authorization") ?? "";
   const token = authHeader.replace("Bearer ", "").trim();
-  const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
-  if (claimsError || !claimsData?.claims?.sub) throw new Error("Unauthorized");
+  const { data: userData, error: userError } = await supabase.auth.getUser(token);
+  if (userError || !userData?.user?.id) throw new Error("Unauthorized");
 
   const { data: isAdmin, error: roleError } = await supabase.rpc("has_role", {
-    _user_id: claimsData.claims.sub,
+    _user_id: userData.user.id,
     _role: "admin",
   });
   if (roleError) throw new Error(roleError.message);

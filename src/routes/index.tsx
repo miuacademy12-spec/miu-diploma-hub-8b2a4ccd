@@ -581,7 +581,7 @@ function FreeClassSection() {
             <button key={c} onClick={() => setActive(i)} className={`px-5 py-2 rounded-full text-sm font-semibold transition ${active === i ? "bg-gradient-brand text-brand-foreground shadow-soft" : "bg-white text-brand border border-border hover:border-brand-accent"}`}>{c}</button>
           ))}
         </div>
-        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-10 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {freeClasses.map((f, i) => (
             <a key={i} href="#" className="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-elegant hover:-translate-y-1 transition border border-border">
               <div className="relative aspect-video bg-gradient-brand grid place-items-center">
@@ -679,7 +679,7 @@ function JoinUsSection() {
           <p className="text-sm sm:text-base text-muted-foreground">আমাদের লাইভ ক্লাসগুলোতে অংশ নিতে এবং সবসময় আপডেটেড থাকতে,</p>
           <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-foreground">যুক্ত হও <span className="text-brand-accent">আমাদের সাথে</span></h2>
         </div>
-        <div className="mt-10 grid sm:grid-cols-2 gap-4 sm:gap-5">
+        <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {items.map((it, i) => (
             <a
               key={i}

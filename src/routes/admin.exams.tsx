@@ -19,10 +19,10 @@ function Exams() {
         { key: "semester", label: "পর্ব অনুযায়ী", options: SEMESTERS.map((v) => ({ value: v, label: v })) },
       ]}
       stats={[
-        { label: "মোট Exam", value: 0, compute: (r) => r.length.toLocaleString("bn-BD"), icon: ClipboardList, grad: "from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)]", glow: "99,102,241" },
-        { label: "Published", value: 0, compute: (r) => r.filter((x) => x.is_published).length.toLocaleString("bn-BD"), icon: CheckCircle2, grad: "from-emerald-400 to-teal-600", glow: "16,185,129" },
-        { label: "Upcoming", value: 0, compute: (r) => r.filter((x) => x.starts_at && new Date(x.starts_at) > new Date()).length.toLocaleString("bn-BD"), icon: Clock, grad: "from-amber-400 to-orange-500", glow: "245,158,11" },
-        { label: "Avg. Marks", value: 0, compute: (r) => {
+        { label: "মোট Exam", compute: (r) => r.length.toLocaleString("bn-BD"), icon: ClipboardList, grad: "from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)]", glow: "99,102,241" },
+        { label: "Published", compute: (r) => r.filter((x) => x.is_published).length.toLocaleString("bn-BD"), icon: CheckCircle2, grad: "from-emerald-400 to-teal-600", glow: "16,185,129" },
+        { label: "Upcoming", compute: (r) => r.filter((x) => x.starts_at && new Date(x.starts_at) > new Date()).length.toLocaleString("bn-BD"), icon: Clock, grad: "from-amber-400 to-orange-500", glow: "245,158,11" },
+        { label: "Avg. Marks", compute: (r) => {
           const nums = r.map((x) => Number(x.total_marks || 0)).filter((n) => n > 0);
           const avg = nums.length ? Math.round(nums.reduce((a, b) => a + b, 0) / nums.length) : 0;
           return avg.toLocaleString("bn-BD");

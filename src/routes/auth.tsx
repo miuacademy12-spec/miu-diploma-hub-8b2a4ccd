@@ -104,10 +104,21 @@ function AuthPage() {
   const [polyFocus, setPolyFocus] = useState(false);
   const polyBoxRef = useRef<HTMLDivElement>(null);
 
-  async function routeAfterAuth(uid: string) {
+  async function routeAfterAuth(uid: string, opts?: { justSignedUp?: boolean }) {
     const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", uid);
     const isAdmin = roles?.some((r: any) => r.role === "admin");
-    await navigate({ to: isAdmin ? "/admin" : "/", replace: true });
+    if (search.redirect) {
+      // redirect may be a full path with query string — use full navigation
+      const sep = search.redirect.includes("?") ? "&" : "?";
+      const url = opts?.justSignedUp ? `${search.redirect}${sep}thanks=1` : search.redirect;
+      window.location.href = url;
+      return;
+    }
+    if (isAdmin) {
+      await navigate({ to: "/admin", replace: true });
+    } else {
+      window.location.href = opts?.justSignedUp ? "/dashboard?thanks=1" : "/dashboard";
+    }
   }
 
   useEffect(() => {
@@ -175,8 +186,18 @@ function AuthPage() {
           },
         });
         if (error) throw error;
-        setMsg({ type: "ok", text: "একাউন্ট তৈরি হয়েছে! এখন লগইন করুন।" });
-        setMode("signin");
+        // Auto sign-in so we can redirect straight back
+        const { data: signInData, error: signInErr } = await supabase.auth.signInWithPassword({
+          email: parsed.data.email,
+          password: parsed.data.password,
+        });
+        if (signInErr || !signInData.user) {
+          setMsg({ type: "ok", text: "একাউন্ট তৈরি হয়েছে! এখন লগইন করুন।" });
+          setMode("signin");
+          return;
+        }
+        setMsg({ type: "ok", text: "রেজিস্ট্রেশন সফল! ধন্যবাদ, রিডাইরেক্ট হচ্ছে..." });
+        await routeAfterAuth(signInData.user.id, { justSignedUp: true });
       }
     } catch (err: any) {
       setMsg({ type: "error", text: err?.message || "একটি ত্রুটি হয়েছে" });

@@ -8,6 +8,10 @@ import { getDownloadUrl } from "@/lib/drive.functions";
 
 export const Route = createFileRoute("/suggestions/$semester")({
   component: SuggestionsPage,
+  validateSearch: (s: Record<string, unknown>) => ({
+    download: typeof s.download === "string" ? s.download : undefined,
+    thanks: s.thanks === "1" || s.thanks === 1 || s.thanks === true ? true : undefined,
+  }),
   head: ({ params }) => ({
     meta: [
       { title: `${params.semester} পর্ব সাজেশন — MIU Academy` },
@@ -22,6 +26,7 @@ const SEM_LABEL: Record<string, string> = { "1": "১ম পর্ব", "2": "�
 
 function SuggestionsPage() {
   const { semester } = Route.useParams();
+  const search = Route.useSearch();
   const semNum = Number(semester);
   const navigate = useNavigate();
   const listDept = useServerFn(listDepartments);
@@ -36,6 +41,8 @@ function SuggestionsPage() {
   const [rows, setRows] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
+  const [thanksOpen, setThanksOpen] = useState<boolean>(!!search.thanks);
+  const pendingDownload = search.download;
 
   useEffect(() => { void (async () => setDepts(await listDept() as any))(); }, []);
 
@@ -66,6 +73,17 @@ function SuggestionsPage() {
     })();
   }, [chosenDept, semNum]);
 
+  // Auto-trigger download after successful registration/login
+  useEffect(() => {
+    if (!pendingDownload || !isAuthed || rows.length === 0) return;
+    const item = rows.find((r) => r.id === pendingDownload);
+    if (item) {
+      void handleDownload(item);
+      // clear the query params so refresh doesn't retrigger
+      window.history.replaceState({}, "", `/suggestions/${semester}`);
+    }
+  }, [pendingDownload, isAuthed, rows]);
+
   const deptById = useMemo(() => new Map(depts.map((d) => [d.id, d])), [depts]);
 
   async function handleSaveDept(id: string) {
@@ -77,7 +95,8 @@ function SuggestionsPage() {
 
   async function handleDownload(item: any) {
     if (!isAuthed) {
-      navigate({ to: "/auth", search: { redirect: `/suggestions/${semester}` } as any });
+      const redirectUrl = `/suggestions/${semester}?download=${item.id}`;
+      navigate({ to: "/auth", search: { mode: "signup", redirect: redirectUrl } as any });
       return;
     }
     if (!item.drive_file_id) { alert("PDF এখনো upload হয়নি"); return; }
@@ -99,6 +118,18 @@ function SuggestionsPage() {
       </header>
 
       <div className="max-w-6xl mx-auto px-4 py-8 md:py-14">
+        {thanksOpen && (
+          <div className="mb-6 max-w-2xl mx-auto bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl shadow-lg p-4 flex items-start gap-3 animate-in fade-in slide-in-from-top-2">
+            <div className="w-10 h-10 rounded-full bg-white/20 grid place-items-center shrink-0">
+              <GraduationCap className="w-5 h-5" />
+            </div>
+            <div className="flex-1">
+              <div className="font-bold">ধন্যবাদ! রেজিস্ট্রেশন সফল হয়েছে 🎉</div>
+              <div className="text-sm text-white/90">আপনার PDF ডাউনলোড শুরু হচ্ছে...</div>
+            </div>
+            <button onClick={() => setThanksOpen(false)} className="text-white/80 hover:text-white text-xl leading-none">×</button>
+          </div>
+        )}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white shadow-sm text-xs font-semibold text-purple-700 mb-3">
             <GraduationCap className="w-3.5 h-3.5" /> Diploma Engineering

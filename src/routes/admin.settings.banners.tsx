@@ -52,15 +52,28 @@ function readImage(file: File) {
 async function optimizeBannerImage(file: File, target: UploadTarget) {
   const img = await readImage(file);
   const limit = BANNER_LIMITS[target];
-  const ratio = Math.min(1, limit.maxWidth / img.naturalWidth, limit.maxHeight / img.naturalHeight);
-  const width = Math.max(1, Math.round(img.naturalWidth * ratio));
-  const height = Math.max(1, Math.round(img.naturalHeight * ratio));
   const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = limit.maxWidth;
+  canvas.height = limit.maxHeight;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Image optimize করা যায়নি।");
-  ctx.drawImage(img, 0, 0, width, height);
+
+  const targetRatio = limit.maxWidth / limit.maxHeight;
+  const sourceRatio = img.naturalWidth / img.naturalHeight;
+  let sourceWidth = img.naturalWidth;
+  let sourceHeight = img.naturalHeight;
+  let sourceX = 0;
+  let sourceY = 0;
+
+  if (sourceRatio > targetRatio) {
+    sourceWidth = Math.round(img.naturalHeight * targetRatio);
+    sourceX = Math.round((img.naturalWidth - sourceWidth) / 2);
+  } else if (sourceRatio < targetRatio) {
+    sourceHeight = Math.round(img.naturalWidth / targetRatio);
+    sourceY = Math.round((img.naturalHeight - sourceHeight) / 2);
+  }
+
+  ctx.drawImage(img, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, limit.maxWidth, limit.maxHeight);
   return canvas.toDataURL("image/webp", limit.quality);
 }
 

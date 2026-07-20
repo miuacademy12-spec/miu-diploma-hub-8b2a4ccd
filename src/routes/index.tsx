@@ -18,14 +18,14 @@ export const Route = createFileRoute("/")({ component: Home });
 const banners = [banner1, banner2, banner3, banner1, banner2];
 
 const semesters = [
-  { n: "১ম", label: "১ম পর্ব", from: "oklch(0.62 0.22 25)", to: "oklch(0.45 0.22 15)" },
-  { n: "২য়", label: "২য় পর্ব", from: "oklch(0.68 0.18 60)", to: "oklch(0.5 0.2 40)" },
-  { n: "৩য়", label: "৩য় পর্ব", from: "oklch(0.72 0.18 100)", to: "oklch(0.5 0.18 120)" },
-  { n: "৪র্থ", label: "৪র্থ পর্ব", from: "oklch(0.65 0.2 150)", to: "oklch(0.42 0.16 165)" },
-  { n: "৫ম", label: "৫ম পর্ব", from: "oklch(0.65 0.2 195)", to: "oklch(0.42 0.18 220)" },
-  { n: "৬ষ্ঠ", label: "৬ষ্ঠ পর্ব", from: "oklch(0.6 0.22 258)", to: "oklch(0.36 0.18 268)" },
-  { n: "৭ম", label: "৭ম পর্ব", from: "oklch(0.6 0.22 300)", to: "oklch(0.38 0.2 290)" },
-  { n: "৮ম", label: "৮ম পর্ব", from: "oklch(0.62 0.22 340)", to: "oklch(0.42 0.22 355)" },
+  { n: "1st", label: "১ম পর্ব", slug: "1", from: "oklch(0.62 0.22 25)", to: "oklch(0.45 0.22 15)" },
+  { n: "2nd", label: "২য় পর্ব", slug: "2", from: "oklch(0.68 0.18 60)", to: "oklch(0.5 0.2 40)" },
+  { n: "3rd", label: "৩য় পর্ব", slug: "3", from: "oklch(0.72 0.18 100)", to: "oklch(0.5 0.18 120)" },
+  { n: "4th", label: "৪র্থ পর্ব", slug: "4", from: "oklch(0.65 0.2 150)", to: "oklch(0.42 0.16 165)" },
+  { n: "5th", label: "৫ম পর্ব", slug: "5", from: "oklch(0.65 0.2 195)", to: "oklch(0.42 0.18 220)" },
+  { n: "6th", label: "৬ষ্ঠ পর্ব", slug: "6", from: "oklch(0.6 0.22 258)", to: "oklch(0.36 0.18 268)" },
+  { n: "7th", label: "৭ম পর্ব", slug: "7", from: "oklch(0.6 0.22 300)", to: "oklch(0.38 0.2 290)" },
+  { n: "8th", label: "৮ম পর্ব", slug: "8", from: "oklch(0.62 0.22 340)", to: "oklch(0.42 0.22 355)" },
 ];
 
 const suggestions = [
@@ -437,9 +437,10 @@ function ProgramSection() {
         </div>
         <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
           {semesters.map((s, i) => (
-            <a
+            <Link
               key={s.n}
-              href="#"
+              to="/semester/$semester"
+              params={{ semester: s.slug }}
               className="group relative bg-white rounded-2xl p-5 border border-border shadow-soft hover:shadow-elegant hover:-translate-y-2 transition-all duration-300 text-center overflow-hidden"
               style={{ animationDelay: `${i * 60}ms` }}
             >
@@ -449,15 +450,15 @@ function ProgramSection() {
               />
               <div className="relative">
                 <div
-                  className="w-16 h-16 mx-auto rounded-2xl grid place-items-center font-display font-extrabold text-2xl text-white shadow-elegant group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500"
+                  className="w-16 h-16 mx-auto rounded-2xl grid place-items-center font-display font-extrabold text-xl text-white shadow-elegant group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500"
                   style={{ backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})` }}
                 >
                   {s.n}
                 </div>
-                <div className="mt-3 font-semibold text-brand text-sm group-hover:text-white transition-colors duration-300">{s.label}</div>
-                <div className="mt-1 text-[10px] font-semibold tracking-widest uppercase text-muted-foreground group-hover:text-white/85 transition-colors">Semester</div>
+                <div className="mt-3 font-bold text-brand text-sm group-hover:text-white transition-colors duration-300">Semester</div>
+                <div className="mt-0.5 text-xs font-semibold text-muted-foreground group-hover:text-white/90 transition-colors">{s.label}</div>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
         <div className="mt-10 text-center">

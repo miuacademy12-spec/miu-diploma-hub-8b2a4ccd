@@ -13,6 +13,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as SemesterSemesterRouteImport } from './routes/semester.$semester'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as AdminTeachersRouteImport } from './routes/admin.teachers'
 import { Route as AdminStudentsRouteImport } from './routes/admin.students'
@@ -55,6 +56,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AdminRoute,
+} as any)
+const SemesterSemesterRoute = SemesterSemesterRouteImport.update({
+  id: '/semester/$semester',
+  path: '/semester/$semester',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
   id: '/users',
@@ -187,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/admin/students': typeof AdminStudentsRoute
   '/admin/teachers': typeof AdminTeachersRoute
   '/admin/users': typeof AdminUsersRoute
+  '/semester/$semester': typeof SemesterSemesterRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/settings/footer': typeof AdminSettingsFooterRoute
   '/admin/settings/header': typeof AdminSettingsHeaderRoute
@@ -213,6 +220,7 @@ export interface FileRoutesByTo {
   '/admin/students': typeof AdminStudentsRoute
   '/admin/teachers': typeof AdminTeachersRoute
   '/admin/users': typeof AdminUsersRoute
+  '/semester/$semester': typeof SemesterSemesterRoute
   '/admin': typeof AdminIndexRoute
   '/admin/settings/footer': typeof AdminSettingsFooterRoute
   '/admin/settings/header': typeof AdminSettingsHeaderRoute
@@ -242,6 +250,7 @@ export interface FileRoutesById {
   '/admin/students': typeof AdminStudentsRoute
   '/admin/teachers': typeof AdminTeachersRoute
   '/admin/users': typeof AdminUsersRoute
+  '/semester/$semester': typeof SemesterSemesterRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/settings/footer': typeof AdminSettingsFooterRoute
   '/admin/settings/header': typeof AdminSettingsHeaderRoute
@@ -272,6 +281,7 @@ export interface FileRouteTypes {
     | '/admin/students'
     | '/admin/teachers'
     | '/admin/users'
+    | '/semester/$semester'
     | '/admin/'
     | '/admin/settings/footer'
     | '/admin/settings/header'
@@ -298,6 +308,7 @@ export interface FileRouteTypes {
     | '/admin/students'
     | '/admin/teachers'
     | '/admin/users'
+    | '/semester/$semester'
     | '/admin'
     | '/admin/settings/footer'
     | '/admin/settings/header'
@@ -326,6 +337,7 @@ export interface FileRouteTypes {
     | '/admin/students'
     | '/admin/teachers'
     | '/admin/users'
+    | '/semester/$semester'
     | '/admin/'
     | '/admin/settings/footer'
     | '/admin/settings/header'
@@ -339,6 +351,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
+  SemesterSemesterRoute: typeof SemesterSemesterRoute
   ApiPublicDownloadRoute: typeof ApiPublicDownloadRoute
 }
 
@@ -371,6 +384,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/semester/$semester': {
+      id: '/semester/$semester'
+      path: '/semester/$semester'
+      fullPath: '/semester/$semester'
+      preLoaderRoute: typeof SemesterSemesterRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/users': {
       id: '/admin/users'
@@ -595,18 +615,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
+  SemesterSemesterRoute: SemesterSemesterRoute,
   ApiPublicDownloadRoute: ApiPublicDownloadRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

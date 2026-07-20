@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, PageHeader, StatusPill } from "./AdminShell";
-import { Loader2, Edit3, Trash2, Plus, X, Save, UploadCloud, FileCheck2 } from "lucide-react";
+import { StatCards, PillTabs, SectionLabel } from "./AdminUI";
+import { Loader2, Edit3, Trash2, Plus, X, Save, UploadCloud, FileCheck2, Search, Layers } from "lucide-react";
 import { toast } from "sonner";
+
 
 export type FieldDef = {
   key: string;

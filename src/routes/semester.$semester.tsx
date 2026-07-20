@@ -119,7 +119,7 @@ export const Route = createFileRoute("/semester/$semester")({
 const ICONS = { book: BookOpen, video: Video, file: FileText, cap: GraduationCap };
 
 function SemesterPage() {
-  const s = Route.useLoaderData();
+  const s = Route.useLoaderData() as (typeof SEMESTERS)[keyof typeof SEMESTERS];
   const gradient = `linear-gradient(135deg, ${s.from}, ${s.to})`;
 
   return (

@@ -441,22 +441,27 @@ function ProgramSection() {
               key={s.n}
               to="/semester/$semester"
               params={{ semester: s.slug }}
-              className="group relative bg-white rounded-2xl p-5 border border-border shadow-soft hover:shadow-elegant hover:-translate-y-2 transition-all duration-300 text-center overflow-hidden"
+              className="group relative rounded-2xl p-5 text-center overflow-hidden border border-white/60 shadow-soft hover:shadow-elegant hover:-translate-y-2 transition-all duration-300"
               style={{ animationDelay: `${i * 60}ms` }}
             >
+              {/* Soft colored aura behind glass */}
               <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                className="absolute -inset-6 opacity-70 blur-2xl"
                 style={{ backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})` }}
               />
+              {/* Frosted white glass overlay */}
+              <div className="absolute inset-0 bg-white/70 backdrop-blur-xl" />
+              {/* Subtle glossy highlight */}
+              <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/70 to-transparent" />
               <div className="relative">
                 <div
-                  className="w-16 h-16 mx-auto rounded-2xl grid place-items-center font-display font-extrabold text-xl text-white shadow-elegant group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500"
+                  className="w-16 h-16 mx-auto rounded-2xl grid place-items-center font-display font-extrabold text-xl text-white shadow-elegant group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500 ring-1 ring-white/50"
                   style={{ backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})` }}
                 >
                   {s.n}
                 </div>
-                <div className="mt-3 font-bold text-brand text-sm group-hover:text-white transition-colors duration-300">Semester</div>
-                <div className="mt-0.5 text-xs font-semibold text-muted-foreground group-hover:text-white/90 transition-colors">{s.label}</div>
+                <div className="mt-3 font-bold text-brand text-sm">Semester</div>
+                <div className="mt-0.5 text-xs font-semibold text-muted-foreground">{s.label}</div>
               </div>
             </Link>
           ))}

@@ -248,24 +248,20 @@ function HeroSlider() {
     import("@/integrations/supabase/client").then(({ supabase }) => {
       supabase
         .from("hero_banners")
-        // Only lightweight columns — image bytes are served via /api/public/hero-banner/:id
-        .select("id,title,link_url,sort_order,is_active,updated_at" as any)
+        // Fetch image bytes directly (host-agnostic — works on Vercel/CF/any hosting).
+        .select("id,title,link_url,sort_order,is_active,updated_at,image_url,mobile_image_url" as any)
         .eq("is_active", true)
         .order("sort_order", { ascending: true })
         .then(({ data }) => {
           const rows = (data ?? []) as any[];
           if (rows.length) {
-            setSlides(rows.map((r) => {
-              const v = r.updated_at ? `v=${encodeURIComponent(r.updated_at)}` : "";
-              const base = `/api/public/hero-banner/${r.id}`;
-              return {
-                id: r.id,
-                title: r.title,
-                link_url: r.link_url,
-                image_url: v ? `${base}?${v}` : base,
-                mobile_image_url: v ? `${base}?m=1&${v}` : `${base}?m=1`,
-              };
-            }));
+            setSlides(rows.map((r) => ({
+              id: r.id,
+              title: r.title,
+              link_url: r.link_url,
+              image_url: r.image_url || "",
+              mobile_image_url: r.mobile_image_url || null,
+            })).filter(s => s.image_url || s.mobile_image_url));
           } else {
             setSlides([{ image_url: banner1 }, { image_url: banner2 }, { image_url: banner3 }]);
           }

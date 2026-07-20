@@ -179,6 +179,39 @@ export type Database = {
         }
         Relationships: []
       }
+      departments: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          is_active: boolean
+          name_bn: string
+          name_en: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name_bn: string
+          name_en: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name_bn?: string
+          name_en?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       drive_folders: {
         Row: {
           category: string
@@ -599,6 +632,7 @@ export type Database = {
           created_at: string
           current_semester: string | null
           department: string | null
+          department_id: string | null
           email: string | null
           full_name: string | null
           id: string
@@ -618,6 +652,7 @@ export type Database = {
           created_at?: string
           current_semester?: string | null
           department?: string | null
+          department_id?: string | null
           email?: string | null
           full_name?: string | null
           id: string
@@ -637,6 +672,7 @@ export type Database = {
           created_at?: string
           current_semester?: string | null
           department?: string | null
+          department_id?: string | null
           email?: string | null
           full_name?: string | null
           id?: string
@@ -649,61 +685,96 @@ export type Database = {
           technology?: string | null
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "profiles_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       short_suggestions: {
         Row: {
           cover_image_url: string | null
           created_at: string
+          department_id: string | null
           description: string | null
           drive_file_id: string | null
           drive_mime_type: string | null
           file_size_kb: number | null
           id: string
           is_active: boolean
+          is_published: boolean
           login_required: boolean
           original_filename: string | null
           pdf_url: string | null
           semester: string | null
+          semester_num: number | null
           sort_order: number
+          subject_id: string | null
           title: string
           updated_at: string
         }
         Insert: {
           cover_image_url?: string | null
           created_at?: string
+          department_id?: string | null
           description?: string | null
           drive_file_id?: string | null
           drive_mime_type?: string | null
           file_size_kb?: number | null
           id?: string
           is_active?: boolean
+          is_published?: boolean
           login_required?: boolean
           original_filename?: string | null
           pdf_url?: string | null
           semester?: string | null
+          semester_num?: number | null
           sort_order?: number
+          subject_id?: string | null
           title: string
           updated_at?: string
         }
         Update: {
           cover_image_url?: string | null
           created_at?: string
+          department_id?: string | null
           description?: string | null
           drive_file_id?: string | null
           drive_mime_type?: string | null
           file_size_kb?: number | null
           id?: string
           is_active?: boolean
+          is_published?: boolean
           login_required?: boolean
           original_filename?: string | null
           pdf_url?: string | null
           semester?: string | null
+          semester_num?: number | null
           sort_order?: number
+          subject_id?: string | null
           title?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "short_suggestions_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "short_suggestions_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       site_settings: {
         Row: {
@@ -722,6 +793,53 @@ export type Database = {
           value?: Json
         }
         Relationships: []
+      }
+      subjects: {
+        Row: {
+          created_at: string
+          department_id: string
+          id: string
+          is_active: boolean
+          name_bn: string
+          name_en: string
+          semester: number
+          sort_order: number
+          subject_code: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          department_id: string
+          id?: string
+          is_active?: boolean
+          name_bn: string
+          name_en: string
+          semester: number
+          sort_order?: number
+          subject_code: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          department_id?: string
+          id?: string
+          is_active?: boolean
+          name_bn?: string
+          name_en?: string
+          semester?: number
+          sort_order?: number
+          subject_code?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subjects_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       teachers: {
         Row: {

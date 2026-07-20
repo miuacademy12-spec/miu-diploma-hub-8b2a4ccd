@@ -27,6 +27,7 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
   validateSearch: (s: Record<string, unknown>) => ({
     mode: s.mode === "signup" ? "signup" : "signin",
+    redirect: typeof s.redirect === "string" ? s.redirect : undefined,
   }),
 });
 

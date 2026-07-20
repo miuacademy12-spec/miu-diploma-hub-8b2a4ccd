@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
-const CATEGORIES = ["short_suggestions", "materials", "books", "live_classes", "banners"] as const;
+const CATEGORIES = ["short_suggestions", "materials", "books", "live_classes"] as const;
 type Category = typeof CATEGORIES[number];
 
 const CATEGORY_FOLDER_NAMES: Record<Category, string> = {
@@ -10,7 +10,6 @@ const CATEGORY_FOLDER_NAMES: Record<Category, string> = {
   materials: "MIU - Materials",
   books: "MIU - Books",
   live_classes: "MIU - Live Classes",
-  banners: "MIU - Hero Banners",
 };
 
 function json(data: unknown, init?: ResponseInit) {
@@ -113,9 +112,6 @@ export const Route = createFileRoute("/api/public/admin/upload-drive")({
           }
           if (!(file instanceof File)) {
             return json({ error: "File is required" }, { status: 400 });
-          }
-          if (category === "banners" && !file.type.startsWith("image/")) {
-            return json({ error: "Only image files are allowed for banners" }, { status: 400 });
           }
           if (file.size > 20 * 1024 * 1024) {
             return json({ error: "File must be less than 20MB" }, { status: 400 });

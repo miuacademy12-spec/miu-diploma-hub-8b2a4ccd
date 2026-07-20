@@ -496,11 +496,11 @@ function TeachersSection() {
       <div className="mt-10 relative group">
         <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-background to-transparent z-10" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-background to-transparent z-10" />
-        <div className="flex gap-5 w-max animate-marquee group-hover:[animation-play-state:paused]">
+        <div className="flex gap-3 sm:gap-5 w-max animate-marquee group-hover:[animation-play-state:paused]">
           {loop.map((t, i) => {
             const [from, to] = palette[i % palette.length];
             return (
-              <div key={i} className="w-64 shrink-0 bg-white rounded-2xl border border-border overflow-hidden text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
+              <div key={i} className="w-40 sm:w-64 shrink-0 bg-white rounded-2xl border border-border overflow-hidden text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
                 <div
                   className="w-full aspect-square grid place-items-center text-white font-display font-extrabold text-7xl"
                   style={{ backgroundImage: `linear-gradient(135deg, ${from}, ${to})` }}
@@ -710,11 +710,29 @@ function BrandIcon({ type }: { type: "yt" | "fb" | "ig" | "fbg" }) {
 }
 
 function JoinUsSection() {
+  const fallback = { yt: "/icons/yt.png", fb: "/icons/fb.png", ig: "/icons/igm.png", fbg: "/icons/fb-group.svg" };
+  const [icons, setIcons] = useState<{ yt: string; fb: string; ig: string; fbg: string }>(fallback);
+
+  useEffect(() => {
+    import("@/integrations/supabase/client").then(({ supabase }) => {
+      supabase
+        .from("site_settings")
+        .select("value")
+        .eq("key", "social_icons")
+        .maybeSingle()
+        .then(({ data }) => {
+          if (data?.value && typeof data.value === "object") {
+            setIcons({ ...fallback, ...(data.value as any) });
+          }
+        });
+    });
+  }, []);
+
   const items = [
-    { label: "ইউটিউব চ্যানেল", cta: "ভিডিও দেখো", href: "#", type: "yt" as const },
-    { label: "ফেসবুক গ্রুপ", cta: "যুক্ত হও", href: "#", type: "fbg" as const },
-    { label: "ইনস্টাগ্রাম", cta: "ফলো করো", href: "#", type: "ig" as const },
-    { label: "ফেসবুক পেজ", cta: "যুক্ত হও", href: "#", type: "fb" as const },
+    { label: "ইউটিউব চ্যানেল", cta: "ভিডিও দেখো", href: "#", icon: icons.yt },
+    { label: "ফেসবুক গ্রুপ", cta: "যুক্ত হও", href: "#", icon: icons.fbg },
+    { label: "ইনস্টাগ্রাম", cta: "ফলো করো", href: "#", icon: icons.ig },
+    { label: "ফেসবুক পেজ", cta: "যুক্ত হও", href: "#", icon: icons.fb },
   ];
   return (
     <section className="py-16 bg-background">
@@ -733,9 +751,12 @@ function JoinUsSection() {
               className="group flex items-center justify-between gap-3 rounded-2xl bg-white border border-border p-4 shadow-soft hover:shadow-elegant hover:-translate-y-0.5 transition-all"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 transition-transform group-hover:scale-105">
-                  <BrandIcon type={it.type} />
-                </div>
+                <img
+                  src={it.icon}
+                  alt={it.label}
+                  loading="lazy"
+                  className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0 transition-transform group-hover:scale-105"
+                />
                 <div className="font-bold text-base sm:text-lg text-foreground truncate">{it.label}</div>
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs sm:text-sm text-foreground/80 whitespace-nowrap group-hover:border-brand-accent group-hover:text-brand-accent transition-colors">

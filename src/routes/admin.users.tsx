@@ -34,13 +34,13 @@ function AdminUsers() {
   }
 
   const admins = rows.filter((r) => r.role === "admin");
-  const mods = rows.filter((r) => r.role === "moderator");
+  const mods = rows.filter((r) => r.role === "teacher");
 
   return (
     <div>
       <PageHeader
         title="Admin Users & Roles"
-        subtitle={`${admins.length} admin • ${mods.length} moderator • ${rows.length} total`}
+        subtitle={`${admins.length} admin • ${mods.length} teacher • ${rows.length} total`}
         breadcrumb={["Admin", "Settings", "Users"]}
       />
       <Card>
@@ -71,13 +71,13 @@ function AdminUsers() {
                     </td>
                     <td className="px-4 py-3 text-slate-700">{r.profile?.email || "—"}</td>
                     <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${r.role === "admin" ? "bg-red-50 text-red-700" : r.role === "moderator" ? "bg-blue-50 text-blue-700" : "bg-slate-100 text-slate-700"}`}>{r.role}</span>
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${r.role === "admin" ? "bg-red-50 text-red-700" : r.role === "teacher" ? "bg-blue-50 text-blue-700" : "bg-slate-100 text-slate-700"}`}>{r.role}</span>
                     </td>
                     <td className="px-4 py-3 text-right">
                       <select value={r.role} onChange={(e) => updateRole(r.id, e.target.value as Role)}
                         className="h-8 px-2 rounded-lg border border-slate-200 text-xs bg-white">
                         <option value="student">student</option>
-                        <option value="moderator">moderator</option>
+                        <option value="teacher">teacher</option>
                         <option value="admin">admin</option>
                       </select>
                     </td>

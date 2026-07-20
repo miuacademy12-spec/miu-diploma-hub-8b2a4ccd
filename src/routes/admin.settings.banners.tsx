@@ -158,7 +158,7 @@ function BannersSettings() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {[
                 { i: Monitor, t: "Desktop", s: "1920 × 820 px (≈ 21:9)" },
-                { i: Smartphone, t: "Mobile & Tablet", s: "1080 × 1350 px (≈ 4:5)" },
+                { i: Smartphone, t: "Mobile & Tablet", s: "1280 × 720 px (16:9)" },
               ].map((x, k) => (
                 <div key={k} className="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center gap-2">
                   <x.i className="h-4 w-4 text-[oklch(0.48_0.2_263)] shrink-0" />

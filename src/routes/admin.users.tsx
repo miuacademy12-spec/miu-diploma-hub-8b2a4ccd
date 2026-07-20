@@ -7,7 +7,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/users")({ component: AdminUsers });
 
-type Role = "admin" | "student" | "moderator";
+type Role = "admin" | "student" | "teacher";
 type Row = {
   id: string; user_id: string; role: Role;
   profile?: { full_name: string | null; email: string | null };

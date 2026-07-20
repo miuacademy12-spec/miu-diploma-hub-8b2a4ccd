@@ -226,7 +226,7 @@ function Header() {
 
 function HeroSlider() {
   const [i, setI] = useState(0);
-  const [slides, setSlides] = useState<{ image_url: string; mobile_image_url?: string | null; title?: string | null; link_url?: string | null }[]>([]);
+  const [slides, setSlides] = useState<{ id?: string; image_url: string; mobile_image_url?: string | null; title?: string | null; link_url?: string | null }[]>([]);
   const [isDesktop, setIsDesktop] = useState(true);
 
   useEffect(() => {
@@ -241,13 +241,27 @@ function HeroSlider() {
     import("@/integrations/supabase/client").then(({ supabase }) => {
       supabase
         .from("hero_banners")
-        .select("image_url,mobile_image_url,title,link_url,sort_order,is_active" as any)
+        // Only lightweight columns — image bytes are served via /api/public/hero-banner/:id
+        .select("id,title,link_url,sort_order,is_active,updated_at" as any)
         .eq("is_active", true)
         .order("sort_order", { ascending: true })
         .then(({ data }) => {
-          const rows = (data ?? []).filter((r: any) => r.image_url) as any[];
-          if (rows.length) setSlides(rows);
-          else setSlides([{ image_url: banner1 }, { image_url: banner2 }, { image_url: banner3 }]);
+          const rows = (data ?? []) as any[];
+          if (rows.length) {
+            setSlides(rows.map((r) => {
+              const v = r.updated_at ? `v=${encodeURIComponent(r.updated_at)}` : "";
+              const base = `/api/public/hero-banner/${r.id}`;
+              return {
+                id: r.id,
+                title: r.title,
+                link_url: r.link_url,
+                image_url: v ? `${base}?${v}` : base,
+                mobile_image_url: v ? `${base}?m=1&${v}` : `${base}?m=1`,
+              };
+            }));
+          } else {
+            setSlides([{ image_url: banner1 }, { image_url: banner2 }, { image_url: banner3 }]);
+          }
         });
     });
   }, []);
@@ -272,12 +286,13 @@ function HeroSlider() {
         <div className="flex h-full transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
           {slides.map((s, idx) => {
             const src = !isDesktop && s.mobile_image_url ? s.mobile_image_url : s.image_url;
-            const img = <img src={src} alt={s.title ?? `banner ${idx + 1}`} className="w-full h-full flex-shrink-0 object-cover block" />;
+            const img = <img src={src} alt={s.title ?? `banner ${idx + 1}`} loading={idx === 0 ? "eager" : "lazy"} decoding="async" fetchPriority={idx === 0 ? "high" : "auto"} className="w-full h-full flex-shrink-0 object-cover block" />;
             return s.link_url
               ? <a key={idx} href={s.link_url} className="w-full h-full flex-shrink-0 block">{img}</a>
               : <div key={idx} className="w-full h-full flex-shrink-0">{img}</div>;
           })}
         </div>
+
         {slides.length > 1 && (
           <>
             <button onClick={() => go(i - 1)} className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full w-10 h-10 sm:w-12 sm:h-12 grid place-items-center shadow-soft">

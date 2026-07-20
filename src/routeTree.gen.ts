@@ -41,6 +41,7 @@ import { Route as AdminSettingsSeoRouteImport } from './routes/admin.settings.se
 import { Route as AdminSettingsHeaderRouteImport } from './routes/admin.settings.header'
 import { Route as AdminSettingsFooterRouteImport } from './routes/admin.settings.footer'
 import { Route as AdminSettingsBannersRouteImport } from './routes/admin.settings.banners'
+import { Route as ApiPublicHeroBannerIdRouteImport } from './routes/api/public/hero-banner.$id'
 import { Route as ApiPublicBannerImageIdRouteImport } from './routes/api/public/banner-image.$id'
 import { Route as ApiPublicAdminUploadDriveRouteImport } from './routes/api/public/admin/upload-drive'
 
@@ -204,6 +205,11 @@ const AdminSettingsBannersRoute = AdminSettingsBannersRouteImport.update({
   path: '/banners',
   getParentRoute: () => AdminSettingsRoute,
 } as any)
+const ApiPublicHeroBannerIdRoute = ApiPublicHeroBannerIdRouteImport.update({
+  id: '/api/public/hero-banner/$id',
+  path: '/api/public/hero-banner/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicBannerImageIdRoute = ApiPublicBannerImageIdRouteImport.update({
   id: '/api/public/banner-image/$id',
   path: '/api/public/banner-image/$id',
@@ -251,6 +257,7 @@ export interface FileRoutesByFullPath {
   '/admin/settings/': typeof AdminSettingsIndexRoute
   '/api/public/admin/upload-drive': typeof ApiPublicAdminUploadDriveRoute
   '/api/public/banner-image/$id': typeof ApiPublicBannerImageIdRoute
+  '/api/public/hero-banner/$id': typeof ApiPublicHeroBannerIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -285,6 +292,7 @@ export interface FileRoutesByTo {
   '/admin/settings': typeof AdminSettingsIndexRoute
   '/api/public/admin/upload-drive': typeof ApiPublicAdminUploadDriveRoute
   '/api/public/banner-image/$id': typeof ApiPublicBannerImageIdRoute
+  '/api/public/hero-banner/$id': typeof ApiPublicHeroBannerIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -322,6 +330,7 @@ export interface FileRoutesById {
   '/admin/settings/': typeof AdminSettingsIndexRoute
   '/api/public/admin/upload-drive': typeof ApiPublicAdminUploadDriveRoute
   '/api/public/banner-image/$id': typeof ApiPublicBannerImageIdRoute
+  '/api/public/hero-banner/$id': typeof ApiPublicHeroBannerIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -360,6 +369,7 @@ export interface FileRouteTypes {
     | '/admin/settings/'
     | '/api/public/admin/upload-drive'
     | '/api/public/banner-image/$id'
+    | '/api/public/hero-banner/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -394,6 +404,7 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/api/public/admin/upload-drive'
     | '/api/public/banner-image/$id'
+    | '/api/public/hero-banner/$id'
   id:
     | '__root__'
     | '/'
@@ -430,6 +441,7 @@ export interface FileRouteTypes {
     | '/admin/settings/'
     | '/api/public/admin/upload-drive'
     | '/api/public/banner-image/$id'
+    | '/api/public/hero-banner/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -442,6 +454,7 @@ export interface RootRouteChildren {
   ApiPublicDownloadRoute: typeof ApiPublicDownloadRoute
   ApiPublicAdminUploadDriveRoute: typeof ApiPublicAdminUploadDriveRoute
   ApiPublicBannerImageIdRoute: typeof ApiPublicBannerImageIdRoute
+  ApiPublicHeroBannerIdRoute: typeof ApiPublicHeroBannerIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -670,6 +683,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSettingsBannersRouteImport
       parentRoute: typeof AdminSettingsRoute
     }
+    '/api/public/hero-banner/$id': {
+      id: '/api/public/hero-banner/$id'
+      path: '/api/public/hero-banner/$id'
+      fullPath: '/api/public/hero-banner/$id'
+      preLoaderRoute: typeof ApiPublicHeroBannerIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/banner-image/$id': {
       id: '/api/public/banner-image/$id'
       path: '/api/public/banner-image/$id'
@@ -765,6 +785,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicDownloadRoute: ApiPublicDownloadRoute,
   ApiPublicAdminUploadDriveRoute: ApiPublicAdminUploadDriveRoute,
   ApiPublicBannerImageIdRoute: ApiPublicBannerImageIdRoute,
+  ApiPublicHeroBannerIdRoute: ApiPublicHeroBannerIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

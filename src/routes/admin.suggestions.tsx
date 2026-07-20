@@ -311,13 +311,14 @@ function SuggestionForm({
               className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Cover Image (SEO-optimized)</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">Cover Image (4:3 ratio — 800×600 recommended)</label>
             <input type="file" accept="image/*" onChange={handleCoverChange} className="text-xs" />
-            {cover && <img src={cover} alt="" className="mt-2 w-20 h-20 object-cover rounded border" />}
+            {cover && <img src={cover} alt="" className="mt-2 w-32 aspect-[4/3] object-cover rounded border" />}
           </div>
           <div>
             <label className="block text-xs font-semibold text-slate-600 mb-1">PDF File</label>
             <input type="file" accept="application/pdf" onChange={handlePdfUpload} className="text-xs" disabled={uploadingPdf} />
+
             {uploadingPdf && <div className="text-xs text-slate-500 mt-1 flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> Uploading to Drive...</div>}
             {pdfMeta.drive_file_id && (
               <div className="text-xs text-emerald-600 mt-1">✓ {pdfMeta.original_filename} ({pdfMeta.file_size_kb} KB)</div>

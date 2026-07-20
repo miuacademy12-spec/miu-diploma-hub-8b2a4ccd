@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
-import { createHmac } from "node:crypto";
 
 const CATEGORIES = ["short_suggestions", "materials", "books", "live_classes"] as const;
 type Category = typeof CATEGORIES[number];
@@ -171,6 +170,7 @@ export const getDownloadUrl = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error || !row || !row.is_active || !row.drive_file_id) throw new Error("File unavailable");
 
+    const { createHmac } = await import("node:crypto");
     const secret = process.env.DOWNLOAD_URL_SIGNING_SECRET!;
     const exp = Math.floor(Date.now() / 1000) + 300; // 5 minutes
     const filename = (row.original_filename || row.title || "download") as string;

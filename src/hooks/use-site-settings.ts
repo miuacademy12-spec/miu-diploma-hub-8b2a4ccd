@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
+export type SeoEntry = { title: string; description: string; keywords: string };
+export type SeoMap = Record<string, SeoEntry>;
+
 export type SiteSettings = {
+  // Header / brand
   logo_url: string;
   brand_name: string;
   brand_subtitle: string;
@@ -9,12 +13,27 @@ export type SiteSettings = {
   email: string;
   cta_label: string;
   cta_url: string;
+  // Footer
   about: string;
   address: string;
   facebook: string;
   instagram: string;
   youtube: string;
+  // General
+  site_name: string;
+  tagline: string;
+  copyright: string;
+  // Theme
+  primary_color: string;   // hex
+  accent_color: string;    // hex
+  brand_color: string;     // hex (dark)
+  font_family: string;
+  radius: string;          // e.g. "0.75rem"
+  // SEO per page
+  seo: SeoMap;
 };
+
+export const SEO_PAGES = ["home", "program", "books", "teachers", "live-class", "contact"] as const;
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   logo_url: "",
@@ -29,9 +48,21 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   facebook: "",
   instagram: "",
   youtube: "",
+  site_name: "MIU — Diploma",
+  tagline: "Learn · Grow · Succeed",
+  copyright: `© ${new Date().getFullYear()} MIU. All rights reserved.`,
+  primary_color: "#3b6bff",
+  accent_color: "#6d28d9",
+  brand_color: "#0f1f4a",
+  font_family: "Hind Siliguri",
+  radius: "0.75rem",
+  seo: SEO_PAGES.reduce((acc, p) => {
+    acc[p] = { title: `${p} — MIU Diploma`, description: `${p} page for MIU — diploma engineering online academy.`, keywords: "diploma, engineering, bd" };
+    return acc;
+  }, {} as SeoMap),
 };
 
-const CACHE_KEY = "site_settings_cache_v1";
+const CACHE_KEY = "site_settings_cache_v2";
 const EVENT = "site-settings-updated";
 
 function readCache(): SiteSettings {
@@ -49,24 +80,44 @@ function writeCache(s: SiteSettings) {
 }
 
 export async function fetchSiteSettings(): Promise<SiteSettings> {
-  const { data } = await supabase.from("site_settings").select("key,value").in("key", ["header", "footer"]);
-  const header = (data?.find((r: any) => r.key === "header")?.value as any) || {};
-  const footer = (data?.find((r: any) => r.key === "footer")?.value as any) || {};
+  const { data } = await supabase.from("site_settings").select("key,value").in("key", ["header", "footer", "general", "theme", "seo"]);
+  const map: Record<string, any> = {};
+  (data ?? []).forEach((r: any) => { map[r.key] = r.value || {}; });
+  const header = map.header || {};
+  const footer = map.footer || {};
+  const general = map.general || {};
+  const theme = map.theme || {};
+  const seo = map.seo || {};
   return {
     ...DEFAULT_SITE_SETTINGS,
     logo_url: header.logo_url || "",
     brand_name: header.brand_name || DEFAULT_SITE_SETTINGS.brand_name,
     brand_subtitle: header.brand_subtitle || DEFAULT_SITE_SETTINGS.brand_subtitle,
-    phone: header.phone || footer.phone || "",
-    email: header.email || footer.email || DEFAULT_SITE_SETTINGS.email,
+    phone: header.phone || footer.phone || general.phone || "",
+    email: header.email || footer.email || general.email || DEFAULT_SITE_SETTINGS.email,
     cta_label: header.cta_label || DEFAULT_SITE_SETTINGS.cta_label,
     cta_url: header.cta_url || DEFAULT_SITE_SETTINGS.cta_url,
     about: footer.about || DEFAULT_SITE_SETTINGS.about,
-    address: footer.address || "",
+    address: footer.address || general.address || "",
     facebook: footer.facebook || "",
     instagram: footer.instagram || "",
     youtube: footer.youtube || "",
+    site_name: general.site_name || DEFAULT_SITE_SETTINGS.site_name,
+    tagline: general.tagline || DEFAULT_SITE_SETTINGS.tagline,
+    copyright: general.copyright || DEFAULT_SITE_SETTINGS.copyright,
+    primary_color: theme.primary_color || DEFAULT_SITE_SETTINGS.primary_color,
+    accent_color: theme.accent_color || DEFAULT_SITE_SETTINGS.accent_color,
+    brand_color: theme.brand_color || DEFAULT_SITE_SETTINGS.brand_color,
+    font_family: theme.font_family || DEFAULT_SITE_SETTINGS.font_family,
+    radius: theme.radius || DEFAULT_SITE_SETTINGS.radius,
+    seo: { ...DEFAULT_SITE_SETTINGS.seo, ...seo },
   };
+}
+
+export async function saveSiteSettingsSection(key: "header" | "footer" | "general" | "theme" | "seo", value: any) {
+  const { error } = await supabase.from("site_settings").upsert({ key, value } as any, { onConflict: "key" });
+  if (error) throw error;
+  notifySiteSettingsUpdated();
 }
 
 export function notifySiteSettingsUpdated() {

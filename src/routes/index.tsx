@@ -73,49 +73,116 @@ const testimonials = [
 
 function AvatarSketch({ gender, palette }: { gender: string; palette: string[] }) {
   const [c1, c2] = palette;
-  const id = `g-${c1.slice(1)}-${c2.slice(1)}`;
+  const uid = `${c1.slice(1)}-${c2.slice(1)}-${gender}`;
+  const bgId = `bg-${uid}`;
+  const faceId = `face-${uid}`;
+  const hairId = `hair-${uid}`;
+  const shirtId = `shirt-${uid}`;
+  const shadowId = `sh-${uid}`;
+
+  const skinLight = "#F6D2B3";
+  const skinBase = "#E8B892";
+  const skinShade = "#C99270";
+  const hairDark = gender === "f" ? "#2A1B4A" : "#1B1B2E";
+  const hairHi = gender === "f" ? "#4B2F7A" : "#3A3A55";
+
   return (
-    <svg viewBox="0 0 64 64" className="w-full h-full">
+    <svg viewBox="0 0 80 80" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={c1} />
+        <radialGradient id={bgId} cx="35%" cy="30%" r="80%">
+          <stop offset="0%" stopColor={c1} stopOpacity="0.95" />
           <stop offset="100%" stopColor={c2} />
+        </radialGradient>
+        <linearGradient id={faceId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={skinLight} />
+          <stop offset="60%" stopColor={skinBase} />
+          <stop offset="100%" stopColor={skinShade} />
         </linearGradient>
+        <linearGradient id={hairId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={hairHi} />
+          <stop offset="100%" stopColor={hairDark} />
+        </linearGradient>
+        <linearGradient id={shirtId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#E5E7EB" stopOpacity="0.9" />
+        </linearGradient>
+        <radialGradient id={shadowId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#000" stopOpacity="0.25" />
+          <stop offset="100%" stopColor="#000" stopOpacity="0" />
+        </radialGradient>
       </defs>
-      <circle cx="32" cy="32" r="32" fill={`url(#${id})`} />
+
+      {/* background */}
+      <circle cx="40" cy="40" r="40" fill={`url(#${bgId})`} />
+      <circle cx="40" cy="40" r="40" fill={`url(#${shadowId})`} />
+
       {gender === "f" ? (
         <g>
-          {/* hair back */}
-          <path d="M14 34 Q14 16 32 16 Q50 16 50 34 L50 46 Q50 40 46 40 L18 40 Q14 40 14 46 Z" fill="#1F1147" opacity="0.95" />
+          {/* long hair back */}
+          <path d="M14 44 Q12 22 26 16 Q40 10 54 18 Q68 26 66 46 L64 62 Q60 54 56 54 L24 54 Q20 54 16 62 Z" fill={`url(#${hairId})`} />
+          {/* neck */}
+          <path d="M34 46 L34 54 Q40 58 46 54 L46 46 Z" fill={skinShade} />
+          {/* shirt */}
+          <path d="M14 78 Q18 58 32 56 Q40 60 48 56 Q62 58 66 78 Z" fill={`url(#${shirtId})`} />
+          <path d="M14 78 Q18 58 32 56 Q40 60 48 56 Q62 58 66 78 Z" fill={c1} opacity="0.35" />
           {/* face */}
-          <circle cx="32" cy="30" r="12" fill="#FBCFA8" />
-          {/* hair front bangs */}
-          <path d="M20 26 Q26 18 32 20 Q40 18 44 26 Q40 22 32 24 Q24 22 20 26 Z" fill="#1F1147" />
+          <ellipse cx="40" cy="36" rx="14" ry="16" fill={`url(#${faceId})`} />
+          {/* cheek blush */}
+          <ellipse cx="30" cy="41" rx="2.4" ry="1.6" fill="#F08A9B" opacity="0.55" />
+          <ellipse cx="50" cy="41" rx="2.4" ry="1.6" fill="#F08A9B" opacity="0.55" />
+          {/* front bangs */}
+          <path d="M26 30 Q28 20 40 22 Q52 20 54 30 Q48 26 40 28 Q32 26 26 30 Z" fill={`url(#${hairId})`} />
+          <path d="M25 32 Q30 40 27 46 Q23 42 25 32 Z" fill={hairDark} />
+          <path d="M55 32 Q50 40 53 46 Q57 42 55 32 Z" fill={hairDark} />
+          {/* eyebrows */}
+          <path d="M32 32 Q35 30.5 38 32" stroke={hairDark} strokeWidth="1.1" fill="none" strokeLinecap="round" />
+          <path d="M42 32 Q45 30.5 48 32" stroke={hairDark} strokeWidth="1.1" fill="none" strokeLinecap="round" />
           {/* eyes */}
-          <circle cx="28" cy="31" r="1.4" fill="#1F1147" />
-          <circle cx="36" cy="31" r="1.4" fill="#1F1147" />
-          {/* smile */}
-          <path d="M28 36 Q32 39 36 36" stroke="#B23A6B" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+          <ellipse cx="35" cy="36" rx="1.6" ry="2" fill="#FFF" />
+          <ellipse cx="45" cy="36" rx="1.6" ry="2" fill="#FFF" />
+          <circle cx="35" cy="36.4" r="1.2" fill="#3B2A5A" />
+          <circle cx="45" cy="36.4" r="1.2" fill="#3B2A5A" />
+          <circle cx="35.4" cy="35.8" r="0.35" fill="#FFF" />
+          <circle cx="45.4" cy="35.8" r="0.35" fill="#FFF" />
+          {/* nose */}
+          <path d="M40 38 Q39.4 41 40.6 42.4" stroke={skinShade} strokeWidth="0.7" fill="none" strokeLinecap="round" />
+          {/* lips */}
+          <path d="M36 45 Q40 47.5 44 45 Q40 46.4 36 45 Z" fill="#C94A6A" />
+          <path d="M36 45 Q40 44 44 45" stroke="#8E2D48" strokeWidth="0.5" fill="none" />
           {/* earrings */}
-          <circle cx="20.5" cy="33" r="1.2" fill="#FFD54A" />
-          <circle cx="43.5" cy="33" r="1.2" fill="#FFD54A" />
-          {/* shoulders/top */}
-          <path d="M12 60 Q20 46 32 46 Q44 46 52 60 Z" fill="#FFFFFF" opacity="0.9" />
+          <circle cx="26" cy="40" r="1.1" fill="#FFD54A" />
+          <circle cx="54" cy="40" r="1.1" fill="#FFD54A" />
         </g>
       ) : (
         <g>
-          {/* hair */}
-          <path d="M18 26 Q20 14 32 14 Q44 14 46 26 Q42 22 32 22 Q22 22 18 26 Z" fill="#22223B" />
+          {/* neck */}
+          <path d="M34 46 L34 54 Q40 58 46 54 L46 46 Z" fill={skinShade} />
+          {/* shirt */}
+          <path d="M14 78 Q18 58 32 56 Q40 60 48 56 Q62 58 66 78 Z" fill={`url(#${shirtId})`} />
+          <path d="M28 56 L40 66 L52 56 L50 78 L30 78 Z" fill={c1} opacity="0.75" />
+          <path d="M28 56 L40 62 L52 56" stroke="#FFF" strokeWidth="0.8" fill="none" />
           {/* face */}
-          <circle cx="32" cy="30" r="12" fill="#F2C29B" />
+          <ellipse cx="40" cy="36" rx="13.5" ry="15.5" fill={`url(#${faceId})`} />
+          {/* hair - short side-swept */}
+          <path d="M26 30 Q26 16 40 14 Q54 14 54 30 Q52 22 44 22 Q36 20 32 24 Q28 26 26 30 Z" fill={`url(#${hairId})`} />
+          <path d="M26 30 Q30 24 40 24 Q50 24 54 30 Q48 26 40 27 Q32 26 26 30 Z" fill={hairDark} opacity="0.55" />
+          {/* eyebrows */}
+          <path d="M32 32 Q35 30.5 38 32" stroke={hairDark} strokeWidth="1.2" fill="none" strokeLinecap="round" />
+          <path d="M42 32 Q45 30.5 48 32" stroke={hairDark} strokeWidth="1.2" fill="none" strokeLinecap="round" />
           {/* eyes */}
-          <circle cx="28" cy="30" r="1.4" fill="#22223B" />
-          <circle cx="36" cy="30" r="1.4" fill="#22223B" />
-          {/* smile */}
-          <path d="M28 35 Q32 38 36 35" stroke="#8B3A2B" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-          {/* shirt collar */}
-          <path d="M12 60 Q20 46 32 46 Q44 46 52 60 Z" fill="#FFFFFF" opacity="0.9" />
-          <path d="M28 46 L32 52 L36 46 Z" fill={c1} />
+          <ellipse cx="35" cy="36" rx="1.6" ry="1.9" fill="#FFF" />
+          <ellipse cx="45" cy="36" rx="1.6" ry="1.9" fill="#FFF" />
+          <circle cx="35" cy="36.3" r="1.15" fill="#2C1F1A" />
+          <circle cx="45" cy="36.3" r="1.15" fill="#2C1F1A" />
+          <circle cx="35.4" cy="35.8" r="0.32" fill="#FFF" />
+          <circle cx="45.4" cy="35.8" r="0.32" fill="#FFF" />
+          {/* nose */}
+          <path d="M40 38 Q39.2 41.2 40.8 42.4" stroke={skinShade} strokeWidth="0.7" fill="none" strokeLinecap="round" />
+          {/* mouth */}
+          <path d="M36 45.5 Q40 47.5 44 45.5" stroke="#7A3220" strokeWidth="1" fill="none" strokeLinecap="round" />
+          {/* cheek */}
+          <ellipse cx="30" cy="41" rx="2" ry="1.3" fill="#E88B72" opacity="0.4" />
+          <ellipse cx="50" cy="41" rx="2" ry="1.3" fill="#E88B72" opacity="0.4" />
         </g>
       )}
     </svg>

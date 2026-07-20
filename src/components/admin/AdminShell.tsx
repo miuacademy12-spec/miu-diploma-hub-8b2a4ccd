@@ -127,7 +127,11 @@ export function AdminShell() {
       {/* Sidebar — mobile drawer */}
       {mobileOpen && (
         <div className="md:hidden fixed inset-0 z-40 bg-black/50" onClick={() => setMobileOpen(false)}>
-          <div className="w-[260px] h-full bg-[#0f1f4a] text-white p-4 overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="w-[260px] h-full text-white p-4 overflow-y-auto"
+            style={{ background: "linear-gradient(180deg, oklch(0.6 0.22 258) 0%, oklch(0.36 0.18 268) 100%)" }}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="font-display font-bold mb-4">MIU Admin</div>
             {NAV.flatMap((g) => g.items).map((item) => {
               const Icon = item.icon;

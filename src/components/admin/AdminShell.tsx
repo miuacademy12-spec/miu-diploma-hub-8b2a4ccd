@@ -153,14 +153,14 @@ export function AdminShell() {
           <button className="md:hidden p-2" onClick={() => setMobileOpen(true)}><Menu className="w-5 h-5" /></button>
           <div className="flex-1 max-w-md relative">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input placeholder="খুঁজুন..." className="w-full h-10 pl-9 pr-3 rounded-xl bg-slate-100 border border-transparent focus:border-[#3b6bff] focus:bg-white outline-none text-sm" />
+            <input placeholder="খুঁজুন..." className="w-full h-10 pl-9 pr-3 rounded-xl bg-slate-100 border border-transparent focus:bg-white outline-none text-sm" style={{ borderColor: "transparent" }} onFocus={(e) => e.currentTarget.style.borderColor = "oklch(0.6 0.22 258)"} onBlur={(e) => e.currentTarget.style.borderColor = "transparent"} />
           </div>
           <button className="relative w-10 h-10 grid place-items-center rounded-xl hover:bg-slate-100">
             <Bell className="w-5 h-5 text-slate-700" />
-            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#ff4757]" />
+            <span className="absolute top-2 right-2 w-2 h-2 rounded-full" style={{ background: "oklch(0.6 0.22 258)" }} />
           </button>
           <div className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-xl hover:bg-slate-100 cursor-pointer">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#3b6bff] to-[#132a63] grid place-items-center text-white text-sm font-bold">A</div>
+            <div className="w-8 h-8 rounded-full grid place-items-center text-white text-sm font-bold" style={{ background: "linear-gradient(135deg, oklch(0.6 0.22 258), oklch(0.36 0.18 268))" }}>A</div>
             <div className="hidden sm:block leading-tight">
               <div className="text-sm font-semibold text-slate-800">Admin</div>
               <div className="text-[10px] text-slate-500">Super Admin</div>

@@ -27,6 +27,15 @@ async function ensureAdmin(supabase: any, userId: string) {
   if (!data) throw new Error("Forbidden: admin only");
 }
 
+const heroBannerInput = z.object({
+  id: z.string().uuid().optional(),
+  title: z.string().trim().nullable().optional(),
+  image_url: z.string().trim().min(1),
+  mobile_image_url: z.string().trim().nullable().optional(),
+  sort_order: z.number().int().min(0).optional(),
+  is_active: z.boolean().optional(),
+});
+
 async function getCategoryFolderId(category: Category): Promise<string> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: existing } = await supabaseAdmin.from("drive_folders").select("folder_id").eq("category", category).maybeSingle();
@@ -71,6 +80,88 @@ export const adminUploadDriveFile = createServerFn({ method: "POST" })
       file_size_kb: Math.round(uploaded.size / 1024),
       drive_mime_type: data.file.type || "application/octet-stream",
     };
+  });
+
+export const adminListHeroBanners = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await ensureAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin
+      .from("hero_banners")
+      .select("id,title,image_url,mobile_image_url,sort_order,is_active" as any)
+      .order("sort_order", { ascending: true })
+      .order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return data ?? [];
+  });
+
+export const adminSaveHeroBanner = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => heroBannerInput.parse(input))
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const payload = {
+      title: data.title || null,
+      image_url: data.image_url,
+      mobile_image_url: data.mobile_image_url || null,
+      sort_order: data.sort_order ?? 0,
+      is_active: data.is_active ?? true,
+    };
+
+    const query = data.id
+      ? supabaseAdmin.from("hero_banners").update(payload).eq("id", data.id).select("id").single()
+      : supabaseAdmin.from("hero_banners").insert(payload).select("id").single();
+
+    const { data: saved, error } = await query;
+    if (error) throw new Error(error.message);
+    return saved;
+  });
+
+export const adminToggleHeroBanner = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({
+    id: z.string().uuid(),
+    is_active: z.boolean(),
+  }).parse(input))
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin
+      .from("hero_banners")
+      .update({ is_active: data.is_active })
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const adminDeleteHeroBanner = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("hero_banners").delete().eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const adminReorderHeroBanners = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({
+    first: z.object({ id: z.string().uuid(), sort_order: z.number().int() }),
+    second: z.object({ id: z.string().uuid(), sort_order: z.number().int() }),
+  }).parse(input))
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const [{ error: firstError }, { error: secondError }] = await Promise.all([
+      supabaseAdmin.from("hero_banners").update({ sort_order: data.first.sort_order }).eq("id", data.first.id),
+      supabaseAdmin.from("hero_banners").update({ sort_order: data.second.sort_order }).eq("id", data.second.id),
+    ]);
+    if (firstError || secondError) throw new Error(firstError?.message ?? secondError?.message ?? "Reorder failed");
+    return { ok: true };
   });
 
 // Student-facing: mint a short-lived signed download URL (requires login)

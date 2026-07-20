@@ -1,8 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
-import { adminUploadDriveFile } from "@/lib/drive.functions";
+import {
+  adminDeleteHeroBanner,
+  adminListHeroBanners,
+  adminReorderHeroBanners,
+  adminSaveHeroBanner,
+  adminToggleHeroBanner,
+  adminUploadDriveFile,
+} from "@/lib/drive.functions";
 import { Card, BtnPrimary } from "@/components/admin/AdminShell";
 import {
   Loader2, UploadCloud, Trash2, GripVertical, Plus, Image as ImageIcon,
@@ -32,16 +38,22 @@ function BannersSettings() {
   const fileRefDesktop = useRef<HTMLInputElement>(null);
   const fileRefMobile = useRef<HTMLInputElement>(null);
   const uploadFn = useServerFn(adminUploadDriveFile);
+  const listBannersFn = useServerFn(adminListHeroBanners);
+  const saveBannerFn = useServerFn(adminSaveHeroBanner);
+  const toggleBannerFn = useServerFn(adminToggleHeroBanner);
+  const deleteBannerFn = useServerFn(adminDeleteHeroBanner);
+  const reorderBannerFn = useServerFn(adminReorderHeroBanners);
 
   async function load() {
     setLoading(true);
-    const { data, error } = await supabase
-      .from("hero_banners")
-      .select("id,title,image_url,mobile_image_url,sort_order,is_active" as any)
-      .order("sort_order", { ascending: true });
-    if (error) toast.error(error.message);
-    else setRows((data ?? []) as any);
-    setLoading(false);
+    try {
+      const data = await listBannersFn();
+      setRows((data ?? []) as any);
+    } catch (err: any) {
+      toast.error(err?.message ?? "Banner load failed");
+    } finally {
+      setLoading(false);
+    }
   }
   useEffect(() => { load(); }, []);
 
@@ -78,21 +90,15 @@ function BannersSettings() {
     setSaving(true);
     try {
       const payload: any = {
+        id: editing.id,
         title: editing.title || null,
         image_url: editing.image_url,
         mobile_image_url: editing.mobile_image_url || null,
         sort_order: Number(editing.sort_order ?? rows.length + 1),
         is_active: editing.is_active ?? true,
       };
-      if (editing.id) {
-        const { error } = await supabase.from("hero_banners").update(payload).eq("id", editing.id);
-        if (error) throw error;
-        toast.success("Updated");
-      } else {
-        const { error } = await supabase.from("hero_banners").insert(payload);
-        if (error) throw error;
-        toast.success("Banner added");
-      }
+      await saveBannerFn({ data: payload });
+      toast.success(editing.id ? "Updated" : "Banner added");
       setEditing(null);
       await load();
     } catch (err: any) {
@@ -103,13 +109,22 @@ function BannersSettings() {
   }
 
   async function toggleActive(row: Banner) {
-    const { error } = await supabase.from("hero_banners").update({ is_active: !row.is_active }).eq("id", row.id);
-    if (error) toast.error(error.message); else load();
+    try {
+      await toggleBannerFn({ data: { id: row.id, is_active: !row.is_active } });
+      await load();
+    } catch (err: any) {
+      toast.error(err?.message ?? "Status update failed");
+    }
   }
   async function remove(row: Banner) {
     if (!confirm("Delete this banner?")) return;
-    const { error } = await supabase.from("hero_banners").delete().eq("id", row.id);
-    if (error) toast.error(error.message); else { toast.success("Deleted"); load(); }
+    try {
+      await deleteBannerFn({ data: { id: row.id } });
+      toast.success("Deleted");
+      await load();
+    } catch (err: any) {
+      toast.error(err?.message ?? "Delete failed");
+    }
   }
   async function move(row: Banner, dir: -1 | 1) {
     const sorted = [...rows].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
@@ -117,9 +132,12 @@ function BannersSettings() {
     const swap = sorted[idx + dir];
     if (!swap) return;
     const a = row.sort_order ?? 0, b = swap.sort_order ?? 0;
-    await supabase.from("hero_banners").update({ sort_order: b }).eq("id", row.id);
-    await supabase.from("hero_banners").update({ sort_order: a }).eq("id", swap.id);
-    load();
+    try {
+      await reorderBannerFn({ data: { first: { id: row.id, sort_order: b }, second: { id: swap.id, sort_order: a } } });
+      await load();
+    } catch (err: any) {
+      toast.error(err?.message ?? "Reorder failed");
+    }
   }
 
   return (

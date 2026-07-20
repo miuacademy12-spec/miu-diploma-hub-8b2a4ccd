@@ -382,7 +382,7 @@ function BooksSection() {
               params={{ semester: String(c.semester) }}
               className="text-left group bg-white rounded-3xl border border-border shadow-soft hover:shadow-elegant hover:-translate-y-2 transition-all duration-500 overflow-hidden block"
             >
-              <div className="relative aspect-[3/4] overflow-hidden">
+              <div className="relative aspect-[4/3] overflow-hidden">
                 <img
                   src={c.cover}
                   alt={`${c.label} সাজেশন`}

@@ -205,7 +205,7 @@ function BannersSettings() {
                       <Monitor className="w-3 h-3" /> Desktop
                     </div>
                   </div>
-                  <div className="relative w-24 aspect-[4/5] bg-slate-100 border-l border-slate-200">
+                  <div className="relative w-32 aspect-video bg-slate-100 border-l border-slate-200">
                     {r.mobile_image_url ? (
                       <img src={r.mobile_image_url} alt="" className="w-full h-full object-cover" />
                     ) : (

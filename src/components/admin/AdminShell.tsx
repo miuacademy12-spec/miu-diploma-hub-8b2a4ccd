@@ -60,7 +60,7 @@ export function AdminShell() {
         <div className="h-16 flex items-center justify-between px-4 border-b border-white/10">
           <Link to="/admin" className="flex items-center gap-2 overflow-hidden">
             <div className="w-9 h-9 rounded-xl bg-white grid place-items-center shrink-0">
-              <span className="font-display font-black text-[#0f1f4a]">M</span>
+              <span className="font-display font-black" style={{ color: "oklch(0.48 0.2 263)" }}>M</span>
             </div>
             {!collapsed && (
               <div className="leading-tight">

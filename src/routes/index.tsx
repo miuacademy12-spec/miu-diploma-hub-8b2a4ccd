@@ -384,7 +384,7 @@ function BooksSection() {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-brand">আমাদের একাডেমিক <span className="text-brand-accent">Short Suggestion সমূহ</span></h2>
           <p className="mt-3 text-muted-foreground">প্রতিটি পর্বের গুরুত্বপূর্ণ প্রশ্ন-উত্তর ও শর্ট সাজেশন PDF আকারে ডাউনলোড করো — <span className="font-semibold text-brand">রেজিস্ট্রেশন বাধ্যতামূলক</span></p>
         </div>
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {display.map((b, i) => (
             <button
               key={b.id}

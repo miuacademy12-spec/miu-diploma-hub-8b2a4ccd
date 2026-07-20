@@ -192,7 +192,7 @@ export function PageHeader({
             ))}
           </div>
         )}
-        <h1 className="text-2xl md:text-3xl font-display font-bold text-[#0f1f4a]">{title}</h1>
+        <h1 className="text-2xl md:text-3xl font-display font-bold" style={{ color: "oklch(0.36 0.18 268)" }}>{title}</h1>
         {subtitle && <p className="text-sm text-slate-500 mt-1">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -200,16 +200,16 @@ export function PageHeader({
   );
 }
 
-export function BtnPrimary({ children, icon: Icon = Plus }: { children: ReactNode; icon?: any }) {
+export function BtnPrimary({ children, icon: Icon = Plus, onClick, type = "button", disabled }: { children: ReactNode; icon?: any; onClick?: () => void; type?: "button" | "submit"; disabled?: boolean }) {
   return (
-    <button className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-gradient-to-r from-[#3b6bff] to-[#132a63] text-white text-sm font-semibold shadow-lg shadow-[#3b6bff]/30 hover:brightness-110 transition">
+    <button type={type} onClick={onClick} disabled={disabled} className="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-white text-sm font-semibold shadow-lg hover:brightness-110 transition disabled:opacity-60" style={{ background: "linear-gradient(135deg, oklch(0.6 0.22 258), oklch(0.36 0.18 268))", boxShadow: "0 10px 24px -8px oklch(0.48 0.2 263 / 0.5)" }}>
       <Icon className="w-4 h-4" /> {children}
     </button>
   );
 }
-export function BtnGhost({ children, icon: Icon = Download }: { children: ReactNode; icon?: any }) {
+export function BtnGhost({ children, icon: Icon = Download, onClick }: { children: ReactNode; icon?: any; onClick?: () => void }) {
   return (
-    <button className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+    <button onClick={onClick} className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
       <Icon className="w-4 h-4" /> {children}
     </button>
   );

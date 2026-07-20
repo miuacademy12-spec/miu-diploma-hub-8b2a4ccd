@@ -114,6 +114,24 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
     else { toast.success("Deleted"); load(); }
   }
 
+  const [filterState, setFilterState] = useState<Record<string, string>>({});
+  const [q, setQ] = useState("");
+
+  const filteredRows = useMemo(() => {
+    let out = rows;
+    if (filters) {
+      filters.forEach((f) => {
+        const v = filterState[f.key];
+        if (v) out = out.filter((r) => String(r[f.key] ?? "") === String(v));
+      });
+    }
+    if (q && searchKeys?.length) {
+      const s = q.toLowerCase();
+      out = out.filter((r) => searchKeys.some((k) => String(r[k] ?? "").toLowerCase().includes(s)));
+    }
+    return out;
+  }, [rows, filterState, q, filters, searchKeys]);
+
   return (
     <div>
       <PageHeader
@@ -122,6 +140,33 @@ export function CrudManager({ table, title, subtitle, breadcrumb, fields, listCo
         breadcrumb={breadcrumb}
         actions={<button onClick={openNew} className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-gradient-to-r from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)] text-white text-sm font-semibold shadow-lg shadow-[oklch(0.6_0.22_258)]/30 hover:brightness-110"><Plus className="w-4 h-4" /> নতুন যুক্ত করুন</button>}
       />
+
+      {stats && stats.length > 0 && (
+        <StatCards items={stats.map((s) => ({ label: s.label, value: s.compute(rows), icon: s.icon, grad: s.grad, glow: s.glow, sub: s.sub }))} />
+      )}
+
+      {(filters?.length || searchKeys?.length) && (
+        <Card className="p-4 md:p-5 mb-4 space-y-4">
+          {searchKeys?.length ? (
+            <div className="relative max-w-md">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="খুঁজুন..."
+                className="w-full h-10 pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 outline-none text-sm focus:border-purple-400" />
+            </div>
+          ) : null}
+          {filters?.map((f) => (
+            <div key={f.key}>
+              <SectionLabel icon={Layers}>{f.label}</SectionLabel>
+              <PillTabs
+                value={filterState[f.key] ?? ""}
+                onChange={(v) => setFilterState({ ...filterState, [f.key]: String(v) })}
+                options={f.options.map((o) => ({ value: String(o.value), label: o.label }))}
+              />
+            </div>
+          ))}
+        </Card>
+      )}
+
 
       <Card>
         {loading ? (

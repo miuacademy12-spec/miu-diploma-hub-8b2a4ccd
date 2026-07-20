@@ -90,11 +90,9 @@ function FooterS() {
       </div>
 
       <div className="mt-6 flex justify-end">
-        <BtnPrimary onClick={save} disabled={saving}>
-          {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
-          Save
-        </BtnPrimary>
+        <BtnPrimary onClick={save} disabled={saving} icon={saving ? Loader2 : Check}>Save</BtnPrimary>
       </div>
     </Card>
   );
 }
+

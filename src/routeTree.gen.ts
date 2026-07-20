@@ -38,6 +38,7 @@ import { Route as AdminSettingsHeaderRouteImport } from './routes/admin.settings
 import { Route as AdminSettingsFooterRouteImport } from './routes/admin.settings.footer'
 import { Route as AdminSettingsBannersRouteImport } from './routes/admin.settings.banners'
 import { Route as ApiPublicBannerImageIdRouteImport } from './routes/api/public/banner-image.$id'
+import { Route as ApiPublicAdminUploadDriveRouteImport } from './routes/api/public/admin/upload-drive'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -184,6 +185,12 @@ const ApiPublicBannerImageIdRoute = ApiPublicBannerImageIdRouteImport.update({
   path: '/api/public/banner-image/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAdminUploadDriveRoute =
+  ApiPublicAdminUploadDriveRouteImport.update({
+    id: '/api/public/admin/upload-drive',
+    path: '/api/public/admin/upload-drive',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -214,6 +221,7 @@ export interface FileRoutesByFullPath {
   '/admin/settings/theme': typeof AdminSettingsThemeRoute
   '/api/public/download': typeof ApiPublicDownloadRoute
   '/admin/settings/': typeof AdminSettingsIndexRoute
+  '/api/public/admin/upload-drive': typeof ApiPublicAdminUploadDriveRoute
   '/api/public/banner-image/$id': typeof ApiPublicBannerImageIdRoute
 }
 export interface FileRoutesByTo {
@@ -243,6 +251,7 @@ export interface FileRoutesByTo {
   '/admin/settings/theme': typeof AdminSettingsThemeRoute
   '/api/public/download': typeof ApiPublicDownloadRoute
   '/admin/settings': typeof AdminSettingsIndexRoute
+  '/api/public/admin/upload-drive': typeof ApiPublicAdminUploadDriveRoute
   '/api/public/banner-image/$id': typeof ApiPublicBannerImageIdRoute
 }
 export interface FileRoutesById {
@@ -275,6 +284,7 @@ export interface FileRoutesById {
   '/admin/settings/theme': typeof AdminSettingsThemeRoute
   '/api/public/download': typeof ApiPublicDownloadRoute
   '/admin/settings/': typeof AdminSettingsIndexRoute
+  '/api/public/admin/upload-drive': typeof ApiPublicAdminUploadDriveRoute
   '/api/public/banner-image/$id': typeof ApiPublicBannerImageIdRoute
 }
 export interface FileRouteTypes {
@@ -308,6 +318,7 @@ export interface FileRouteTypes {
     | '/admin/settings/theme'
     | '/api/public/download'
     | '/admin/settings/'
+    | '/api/public/admin/upload-drive'
     | '/api/public/banner-image/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -337,6 +348,7 @@ export interface FileRouteTypes {
     | '/admin/settings/theme'
     | '/api/public/download'
     | '/admin/settings'
+    | '/api/public/admin/upload-drive'
     | '/api/public/banner-image/$id'
   id:
     | '__root__'
@@ -368,6 +380,7 @@ export interface FileRouteTypes {
     | '/admin/settings/theme'
     | '/api/public/download'
     | '/admin/settings/'
+    | '/api/public/admin/upload-drive'
     | '/api/public/banner-image/$id'
   fileRoutesById: FileRoutesById
 }
@@ -377,6 +390,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   SemesterSemesterRoute: typeof SemesterSemesterRoute
   ApiPublicDownloadRoute: typeof ApiPublicDownloadRoute
+  ApiPublicAdminUploadDriveRoute: typeof ApiPublicAdminUploadDriveRoute
   ApiPublicBannerImageIdRoute: typeof ApiPublicBannerImageIdRoute
 }
 
@@ -585,6 +599,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBannerImageIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/admin/upload-drive': {
+      id: '/api/public/admin/upload-drive'
+      path: '/api/public/admin/upload-drive'
+      fullPath: '/api/public/admin/upload-drive'
+      preLoaderRoute: typeof ApiPublicAdminUploadDriveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -658,6 +679,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   SemesterSemesterRoute: SemesterSemesterRoute,
   ApiPublicDownloadRoute: ApiPublicDownloadRoute,
+  ApiPublicAdminUploadDriveRoute: ApiPublicAdminUploadDriveRoute,
   ApiPublicBannerImageIdRoute: ApiPublicBannerImageIdRoute,
 }
 export const routeTree = rootRouteImport

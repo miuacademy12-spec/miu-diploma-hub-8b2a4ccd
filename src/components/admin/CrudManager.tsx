@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { useServerFn } from "@tanstack/react-start";
-import { adminUploadDriveFile } from "@/lib/drive.functions";
 import { Card, PageHeader, StatusPill } from "./AdminShell";
 import { Loader2, Edit3, Trash2, Plus, X, Save, UploadCloud, FileCheck2 } from "lucide-react";
 import { toast } from "sonner";
@@ -207,7 +205,6 @@ function DriveUploadField({ value, filename, sizeKb, category, accept, onUploade
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
-  const uploadFn = useServerFn(adminUploadDriveFile);
 
   async function handleFile(file: File) {
     setUploading(true);
@@ -215,7 +212,19 @@ function DriveUploadField({ value, filename, sizeKb, category, accept, onUploade
       const fd = new FormData();
       fd.append("category", category);
       fd.append("file", file);
-      const res: any = await uploadFn({ data: fd });
+
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      const token = sessionData.session?.access_token;
+      if (sessionError || !token) throw new Error("Admin session পাওয়া যায়নি। আবার login করুন।");
+
+      const uploadResponse = await fetch("/api/public/admin/upload-drive", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: fd,
+      });
+      const res: any = await uploadResponse.json().catch(() => ({}));
+      if (!uploadResponse.ok) throw new Error(res?.error ?? "Upload failed");
+
       onUploaded(res);
       toast.success("Google Drive-এ আপলোড সম্পন্ন");
     } catch (err: any) {

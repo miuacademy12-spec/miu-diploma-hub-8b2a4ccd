@@ -7,9 +7,9 @@ import {
   adminReorderHeroBanners,
   adminSaveHeroBanner,
   adminToggleHeroBanner,
-  adminUploadDriveFile,
 } from "@/lib/drive.functions";
 import { Card, BtnPrimary } from "@/components/admin/AdminShell";
+import { supabase } from "@/integrations/supabase/client";
 import {
   Loader2, UploadCloud, Trash2, GripVertical, Plus, Image as ImageIcon,
   Info, Monitor, Smartphone, X, Save, Eye, EyeOff, ArrowUp, ArrowDown,
@@ -37,7 +37,6 @@ function BannersSettings() {
   const [uploading, setUploading] = useState<UploadTarget | null>(null);
   const fileRefDesktop = useRef<HTMLInputElement>(null);
   const fileRefMobile = useRef<HTMLInputElement>(null);
-  const uploadFn = useServerFn(adminUploadDriveFile);
   const listBannersFn = useServerFn(adminListHeroBanners);
   const saveBannerFn = useServerFn(adminSaveHeroBanner);
   const toggleBannerFn = useServerFn(adminToggleHeroBanner);
@@ -68,7 +67,19 @@ function BannersSettings() {
       const fd = new FormData();
       fd.append("category", "banners");
       fd.append("file", file);
-      const res: any = await uploadFn({ data: fd });
+
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      const token = sessionData.session?.access_token;
+      if (sessionError || !token) throw new Error("Admin session পাওয়া যায়নি। আবার login করুন।");
+
+      const uploadResponse = await fetch("/api/public/admin/upload-drive", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: fd,
+      });
+      const res: any = await uploadResponse.json().catch(() => ({}));
+      if (!uploadResponse.ok) throw new Error(res?.error ?? "Upload failed");
+
       const url = `/api/public/banner-image/${res.drive_file_id}`;
       setEditing((e) => ({
         ...(e ?? {}),

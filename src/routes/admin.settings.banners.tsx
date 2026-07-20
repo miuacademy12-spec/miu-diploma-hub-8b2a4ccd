@@ -130,7 +130,7 @@ function BannersSettings() {
 
   async function handleSave() {
     if (!editing) return;
-    if (!editing.image_url) { toast.error("Desktop banner image আপলোড করুন"); return; }
+    if (!editing.image_url) { toast.error("Desktop banner image select করুন"); return; }
     setSaving(true);
     try {
       const payload: any = {

@@ -97,6 +97,7 @@ const initialForm = {
 
 function AuthPage() {
   const navigate = useNavigate();
+  const site = useSiteSettings();
   const search = Route.useSearch();
   const [mode, setMode] = useState<"signin" | "signup">(search.mode as any);
   const [loading, setLoading] = useState(false);
@@ -409,6 +410,7 @@ function SelectBox({ value, onChange, placeholder, options, labels }: { value: s
 }
 
 function BrandPanel({ mode }: { mode: "signin" | "signup" }) {
+  const site = useSiteSettings();
   const features = mode === "signin"
     ? [
         { icon: BookOpen, title: "সম্পূর্ণ Academic Materials", desc: "প্রতিটি পর্বের বই ও suggestion" },
@@ -432,12 +434,14 @@ function BrandPanel({ mode }: { mode: "signin" | "signup" }) {
 
       <div className="relative">
         <Link to="/" className="flex items-center gap-3 mb-10 group cursor-pointer w-fit">
-          <div className="h-12 w-12 rounded-2xl grid place-items-center shadow-xl transition group-hover:scale-105" style={{ background: "linear-gradient(135deg,#fff,#e0e7ff)" }}>
-            <GraduationCap className="h-6 w-6 text-blue-700" />
+          <div className="h-12 w-12 rounded-2xl grid place-items-center shadow-xl transition group-hover:scale-105 overflow-hidden" style={{ background: site.logo_url ? "#fff" : "linear-gradient(135deg,#fff,#e0e7ff)" }}>
+            {site.logo_url
+              ? <img src={site.logo_url} alt={site.brand_name} className="w-full h-full object-cover" />
+              : <GraduationCap className="h-6 w-6 text-blue-700" />}
           </div>
           <div>
-            <div className="text-2xl font-black tracking-tight group-hover:text-cyan-200 transition">MIU</div>
-            <div className="text-xs text-white/70 -mt-0.5">Learn · Grow · Succeed</div>
+            <div className="text-2xl font-black tracking-tight group-hover:text-cyan-200 transition">{site.brand_name}</div>
+            <div className="text-xs text-white/70 -mt-0.5">{site.brand_subtitle}</div>
           </div>
         </Link>
 

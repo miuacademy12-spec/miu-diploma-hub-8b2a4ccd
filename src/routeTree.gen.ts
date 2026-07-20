@@ -36,6 +36,7 @@ import { Route as AdminSettingsThemeRouteImport } from './routes/admin.settings.
 import { Route as AdminSettingsSeoRouteImport } from './routes/admin.settings.seo'
 import { Route as AdminSettingsHeaderRouteImport } from './routes/admin.settings.header'
 import { Route as AdminSettingsFooterRouteImport } from './routes/admin.settings.footer'
+import { Route as AdminSettingsBannersRouteImport } from './routes/admin.settings.banners'
 import { Route as ApiPublicBannerImageIdRouteImport } from './routes/api/public/banner-image.$id'
 
 const AuthRoute = AuthRouteImport.update({
@@ -173,6 +174,11 @@ const AdminSettingsFooterRoute = AdminSettingsFooterRouteImport.update({
   path: '/footer',
   getParentRoute: () => AdminSettingsRoute,
 } as any)
+const AdminSettingsBannersRoute = AdminSettingsBannersRouteImport.update({
+  id: '/banners',
+  path: '/banners',
+  getParentRoute: () => AdminSettingsRoute,
+} as any)
 const ApiPublicBannerImageIdRoute = ApiPublicBannerImageIdRouteImport.update({
   id: '/api/public/banner-image/$id',
   path: '/api/public/banner-image/$id',
@@ -201,6 +207,7 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AdminUsersRoute
   '/semester/$semester': typeof SemesterSemesterRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/settings/banners': typeof AdminSettingsBannersRoute
   '/admin/settings/footer': typeof AdminSettingsFooterRoute
   '/admin/settings/header': typeof AdminSettingsHeaderRoute
   '/admin/settings/seo': typeof AdminSettingsSeoRoute
@@ -229,6 +236,7 @@ export interface FileRoutesByTo {
   '/admin/users': typeof AdminUsersRoute
   '/semester/$semester': typeof SemesterSemesterRoute
   '/admin': typeof AdminIndexRoute
+  '/admin/settings/banners': typeof AdminSettingsBannersRoute
   '/admin/settings/footer': typeof AdminSettingsFooterRoute
   '/admin/settings/header': typeof AdminSettingsHeaderRoute
   '/admin/settings/seo': typeof AdminSettingsSeoRoute
@@ -260,6 +268,7 @@ export interface FileRoutesById {
   '/admin/users': typeof AdminUsersRoute
   '/semester/$semester': typeof SemesterSemesterRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/settings/banners': typeof AdminSettingsBannersRoute
   '/admin/settings/footer': typeof AdminSettingsFooterRoute
   '/admin/settings/header': typeof AdminSettingsHeaderRoute
   '/admin/settings/seo': typeof AdminSettingsSeoRoute
@@ -292,6 +301,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/semester/$semester'
     | '/admin/'
+    | '/admin/settings/banners'
     | '/admin/settings/footer'
     | '/admin/settings/header'
     | '/admin/settings/seo'
@@ -320,6 +330,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/semester/$semester'
     | '/admin'
+    | '/admin/settings/banners'
     | '/admin/settings/footer'
     | '/admin/settings/header'
     | '/admin/settings/seo'
@@ -350,6 +361,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/semester/$semester'
     | '/admin/'
+    | '/admin/settings/banners'
     | '/admin/settings/footer'
     | '/admin/settings/header'
     | '/admin/settings/seo'
@@ -559,6 +571,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSettingsFooterRouteImport
       parentRoute: typeof AdminSettingsRoute
     }
+    '/admin/settings/banners': {
+      id: '/admin/settings/banners'
+      path: '/banners'
+      fullPath: '/admin/settings/banners'
+      preLoaderRoute: typeof AdminSettingsBannersRouteImport
+      parentRoute: typeof AdminSettingsRoute
+    }
     '/api/public/banner-image/$id': {
       id: '/api/public/banner-image/$id'
       path: '/api/public/banner-image/$id'
@@ -570,6 +589,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminSettingsRouteChildren {
+  AdminSettingsBannersRoute: typeof AdminSettingsBannersRoute
   AdminSettingsFooterRoute: typeof AdminSettingsFooterRoute
   AdminSettingsHeaderRoute: typeof AdminSettingsHeaderRoute
   AdminSettingsSeoRoute: typeof AdminSettingsSeoRoute
@@ -578,6 +598,7 @@ interface AdminSettingsRouteChildren {
 }
 
 const AdminSettingsRouteChildren: AdminSettingsRouteChildren = {
+  AdminSettingsBannersRoute: AdminSettingsBannersRoute,
   AdminSettingsFooterRoute: AdminSettingsFooterRoute,
   AdminSettingsHeaderRoute: AdminSettingsHeaderRoute,
   AdminSettingsSeoRoute: AdminSettingsSeoRoute,

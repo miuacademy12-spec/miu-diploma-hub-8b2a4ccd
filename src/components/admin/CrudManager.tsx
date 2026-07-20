@@ -19,6 +19,21 @@ export type FieldDef = {
   accept?: string;
 };
 
+export type StatSpec = {
+  label: string;
+  compute: (rows: any[]) => string | number;
+  icon: any;
+  grad: string;
+  glow: string;
+  sub?: string;
+};
+
+export type FilterSpec = {
+  key: string;
+  label: string;
+  options: { value: string | number; label: string }[];
+};
+
 export type CrudProps = {
   table: string;
   title: string;
@@ -27,9 +42,13 @@ export type CrudProps = {
   fields: FieldDef[];
   listColumns: { key: string; label: string; render?: (row: any) => ReactNode }[];
   orderBy?: { column: string; ascending?: boolean };
+  stats?: StatSpec[];
+  filters?: FilterSpec[];
+  searchKeys?: string[];
 };
 
-export function CrudManager({ table, title, subtitle, breadcrumb, fields, listColumns, orderBy }: CrudProps) {
+export function CrudManager({ table, title, subtitle, breadcrumb, fields, listColumns, orderBy, stats, filters, searchKeys }: CrudProps) {
+
   const [rows, setRows] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<any | null>(null);

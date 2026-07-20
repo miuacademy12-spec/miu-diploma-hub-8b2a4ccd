@@ -286,7 +286,7 @@ export function DataTable<T extends Record<string, any>>({
         <div>Showing 1–{rows.length} of {rows.length}</div>
         <div className="flex gap-1">
           <button className="px-3 h-8 rounded-lg border border-slate-200 hover:bg-slate-50">Prev</button>
-          <button className="px-3 h-8 rounded-lg bg-[#0f1f4a] text-white">1</button>
+          <button className="px-3 h-8 rounded-lg text-white" style={{ background: "oklch(0.36 0.18 268)" }}>1</button>
           <button className="px-3 h-8 rounded-lg border border-slate-200 hover:bg-slate-50">2</button>
           <button className="px-3 h-8 rounded-lg border border-slate-200 hover:bg-slate-50">Next</button>
         </div>

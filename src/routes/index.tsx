@@ -226,17 +226,26 @@ function Header() {
 
 function HeroSlider() {
   const [i, setI] = useState(0);
-  const [slides, setSlides] = useState<{ image_url: string; title?: string | null; link_url?: string | null }[]>([]);
+  const [slides, setSlides] = useState<{ image_url: string; mobile_image_url?: string | null; title?: string | null; link_url?: string | null }[]>([]);
+  const [isDesktop, setIsDesktop] = useState(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     import("@/integrations/supabase/client").then(({ supabase }) => {
       supabase
         .from("hero_banners")
-        .select("image_url,title,link_url,sort_order,is_active")
+        .select("image_url,mobile_image_url,title,link_url,sort_order,is_active" as any)
         .eq("is_active", true)
         .order("sort_order", { ascending: true })
         .then(({ data }) => {
-          const rows = (data ?? []).filter((r: any) => r.image_url);
+          const rows = (data ?? []).filter((r: any) => r.image_url) as any[];
           if (rows.length) setSlides(rows);
           else setSlides([{ image_url: banner1 }, { image_url: banner2 }, { image_url: banner3 }]);
         });
@@ -249,18 +258,21 @@ function HeroSlider() {
     return () => clearInterval(t);
   }, [slides.length]);
 
+  const ratioClass = isDesktop ? "aspect-[21/9]" : "aspect-[4/5]";
+
   if (!slides.length) {
-    return <section className="relative w-full bg-brand aspect-[21/9]" />;
+    return <section className={`relative w-full bg-brand ${ratioClass}`} />;
   }
 
   const go = (n: number) => setI((n + slides.length) % slides.length);
 
   return (
     <section className="relative w-full bg-brand block leading-none">
-      <div className="relative w-full overflow-hidden aspect-[21/9]">
+      <div className={`relative w-full overflow-hidden ${ratioClass}`}>
         <div className="flex h-full transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
           {slides.map((s, idx) => {
-            const img = <img src={s.image_url} alt={s.title ?? `banner ${idx + 1}`} className="w-full h-full flex-shrink-0 object-cover block" />;
+            const src = !isDesktop && s.mobile_image_url ? s.mobile_image_url : s.image_url;
+            const img = <img src={src} alt={s.title ?? `banner ${idx + 1}`} className="w-full h-full flex-shrink-0 object-cover block" />;
             return s.link_url
               ? <a key={idx} href={s.link_url} className="w-full h-full flex-shrink-0 block">{img}</a>
               : <div key={idx} className="w-full h-full flex-shrink-0">{img}</div>;
@@ -285,6 +297,7 @@ function HeroSlider() {
     </section>
   );
 }
+
 
 
 function IntroSection() {

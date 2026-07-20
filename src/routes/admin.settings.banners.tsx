@@ -6,7 +6,7 @@ import { adminUploadDriveFile } from "@/lib/drive.functions";
 import { Card, BtnPrimary } from "@/components/admin/AdminShell";
 import {
   Loader2, UploadCloud, Trash2, GripVertical, Plus, Image as ImageIcon,
-  Info, Monitor, Smartphone, Tablet, X, Save, Eye, EyeOff, ArrowUp, ArrowDown,
+  Info, Monitor, Smartphone, X, Save, Eye, EyeOff, ArrowUp, ArrowDown,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -15,63 +15,72 @@ export const Route = createFileRoute("/admin/settings/banners")({ component: Ban
 type Banner = {
   id: string;
   title: string | null;
-  image_url: string | null;
+  image_url: string | null;         // Desktop image
+  mobile_image_url: string | null;  // Mobile / Tablet image
   sort_order: number | null;
   is_active: boolean | null;
 };
+
+type UploadTarget = "desktop" | "mobile";
 
 function BannersSettings() {
   const [rows, setRows] = useState<Banner[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Partial<Banner> | null>(null);
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState<UploadTarget | null>(null);
+  const fileRefDesktop = useRef<HTMLInputElement>(null);
+  const fileRefMobile = useRef<HTMLInputElement>(null);
   const uploadFn = useServerFn(adminUploadDriveFile);
 
   async function load() {
     setLoading(true);
     const { data, error } = await supabase
       .from("hero_banners")
-      .select("id,title,image_url,sort_order,is_active")
+      .select("id,title,image_url,mobile_image_url,sort_order,is_active" as any)
       .order("sort_order", { ascending: true });
     if (error) toast.error(error.message);
-    else setRows((data ?? []) as Banner[]);
+    else setRows((data ?? []) as any);
     setLoading(false);
   }
   useEffect(() => { load(); }, []);
 
   function openNew() {
-    setEditing({ title: "", image_url: "", sort_order: (rows.length + 1), is_active: true });
+    setEditing({ title: "", image_url: "", mobile_image_url: "", sort_order: (rows.length + 1), is_active: true });
   }
 
-  async function handleFile(file: File) {
+  async function handleFile(file: File, target: UploadTarget) {
     if (!file.type.startsWith("image/")) { toast.error("শুধু image file support করে"); return; }
-    setUploading(true);
+    setUploading(target);
     try {
       const fd = new FormData();
       fd.append("category", "banners");
       fd.append("file", file);
       const res: any = await uploadFn({ data: fd });
       const url = `/api/public/banner-image/${res.drive_file_id}`;
-      setEditing((e) => ({ ...(e ?? {}), image_url: url }));
-      toast.success("Image uploaded");
+      setEditing((e) => ({
+        ...(e ?? {}),
+        ...(target === "desktop" ? { image_url: url } : { mobile_image_url: url }),
+      }));
+      toast.success(`${target === "desktop" ? "Desktop" : "Mobile"} image uploaded`);
     } catch (err: any) {
       toast.error(err?.message ?? "Upload failed");
     } finally {
-      setUploading(false);
-      if (fileRef.current) fileRef.current.value = "";
+      setUploading(null);
+      if (fileRefDesktop.current) fileRefDesktop.current.value = "";
+      if (fileRefMobile.current) fileRefMobile.current.value = "";
     }
   }
 
   async function handleSave() {
     if (!editing) return;
-    if (!editing.image_url) { toast.error("Image আপলোড করুন"); return; }
+    if (!editing.image_url) { toast.error("Desktop banner image আপলোড করুন"); return; }
     setSaving(true);
     try {
-      const payload = {
+      const payload: any = {
         title: editing.title || null,
         image_url: editing.image_url,
+        mobile_image_url: editing.mobile_image_url || null,
         sort_order: Number(editing.sort_order ?? rows.length + 1),
         is_active: editing.is_active ?? true,
       };
@@ -124,14 +133,14 @@ function BannersSettings() {
           <div className="min-w-0">
             <div className="font-bold text-slate-900 mb-1">Hero Banner গাইড</div>
             <p className="text-xs text-slate-600 mb-3">
-              High quality image আপলোড করুন — banner-এর উপর কোনো লেখা render হবে না। Title শুধু internal reference-এর জন্য।
-              সর্বোত্তম resolution: Desktop <b>1920 × 820 px</b>, Mobile <b>1080 × 608 px</b> (16:9).
+              দুই ধরনের image আপলোড করুন — <b>Desktop</b> (wide) এবং <b>Mobile / Tablet</b> (portrait/square)।
+              Desktop ভিজিটর desktop image দেখবে, mobile ও tablet ভিজিটর একই mobile image দেখবে।
+              Banner-এর উপর কোনো লেখা render হবে না।
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {[
-                { i: Monitor, t: "Desktop", s: "1920 × 820 px" },
-                { i: Tablet, t: "Tablet", s: "1280 × 720 px" },
-                { i: Smartphone, t: "Mobile", s: "1080 × 608 px" },
+                { i: Monitor, t: "Desktop", s: "1920 × 820 px (≈ 21:9)" },
+                { i: Smartphone, t: "Mobile & Tablet", s: "1080 × 1350 px (≈ 4:5)" },
               ].map((x, k) => (
                 <div key={k} className="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center gap-2">
                   <x.i className="h-4 w-4 text-[oklch(0.48_0.2_263)] shrink-0" />
@@ -151,7 +160,7 @@ function BannersSettings() {
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200">
           <div>
             <div className="font-display font-bold text-[oklch(0.36_0.18_268)]">Hero Banners</div>
-            <div className="text-xs text-slate-500">{rows.length} banner • drag order using arrows</div>
+            <div className="text-xs text-slate-500">{rows.length} banner • reorder using arrows</div>
           </div>
           <BtnPrimary onClick={openNew} icon={Plus}>নতুন Banner</BtnPrimary>
         </div>
@@ -167,22 +176,35 @@ function BannersSettings() {
           <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
             {rows.map((r, idx) => (
               <div key={r.id} className="group rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-lg transition">
-                <div className="relative aspect-[21/9] bg-slate-100">
-                  {r.image_url ? (
-                    <img src={r.image_url} alt={r.title ?? ""} className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full grid place-items-center text-slate-400"><ImageIcon className="w-8 h-8" /></div>
-                  )}
-                  {!r.is_active && (
-                    <div className="absolute inset-0 bg-black/40 grid place-items-center text-white text-xs font-semibold">Inactive</div>
-                  )}
-                  <div className="absolute top-2 left-2 bg-white/90 backdrop-blur px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 flex items-center gap-1">
-                    <GripVertical className="w-3 h-3" /> #{r.sort_order ?? idx + 1}
+                <div className="grid grid-cols-[1fr_auto]">
+                  <div className="relative aspect-[21/9] bg-slate-100">
+                    {r.image_url ? (
+                      <img src={r.image_url} alt={r.title ?? ""} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full grid place-items-center text-slate-400"><ImageIcon className="w-8 h-8" /></div>
+                    )}
+                    <div className="absolute top-2 left-2 bg-white/90 backdrop-blur px-2 py-1 rounded-lg text-[10px] font-bold text-slate-700 inline-flex items-center gap-1">
+                      <Monitor className="w-3 h-3" /> Desktop
+                    </div>
+                  </div>
+                  <div className="relative w-24 aspect-[4/5] bg-slate-100 border-l border-slate-200">
+                    {r.mobile_image_url ? (
+                      <img src={r.mobile_image_url} alt="" className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full grid place-items-center text-slate-300 text-[10px] text-center p-1">Mobile<br />missing</div>
+                    )}
+                    <div className="absolute top-1 left-1 bg-white/90 backdrop-blur px-1.5 py-0.5 rounded text-[9px] font-bold text-slate-700 inline-flex items-center gap-1">
+                      <Smartphone className="w-2.5 h-2.5" />
+                    </div>
                   </div>
                 </div>
+                {!r.is_active && (
+                  <div className="px-3 py-1 bg-slate-900/5 text-[10px] font-semibold text-slate-500 uppercase tracking-wide">Inactive</div>
+                )}
                 <div className="p-3 flex items-center gap-2">
                   <div className="flex-1 min-w-0">
                     <div className="text-sm font-semibold text-slate-800 truncate">{r.title || <span className="text-slate-400 font-normal">Untitled</span>}</div>
+                    <div className="text-[11px] text-slate-500">#{r.sort_order ?? idx + 1}</div>
                   </div>
                   <button onClick={() => move(r, -1)} disabled={idx === 0} className="w-8 h-8 grid place-items-center rounded-lg hover:bg-slate-100 text-slate-500 disabled:opacity-30" title="Move up"><ArrowUp className="w-4 h-4" /></button>
                   <button onClick={() => move(r, 1)} disabled={idx === rows.length - 1} className="w-8 h-8 grid place-items-center rounded-lg hover:bg-slate-100 text-slate-500 disabled:opacity-30" title="Move down"><ArrowDown className="w-4 h-4" /></button>
@@ -201,35 +223,38 @@ function BannersSettings() {
       {/* Editor modal */}
       {editing && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm grid place-items-center p-4" onClick={() => !saving && !uploading && setEditing(null)}>
-          <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <h3 className="font-display font-bold text-[oklch(0.36_0.18_268)] text-lg">{editing.id ? "Edit" : "নতুন"} Hero Banner</h3>
               <button onClick={() => setEditing(null)} className="p-1 hover:bg-slate-100 rounded-lg"><X className="w-5 h-5" /></button>
             </div>
-            <div className="px-6 py-5 overflow-y-auto space-y-4">
-              {/* Image uploader */}
-              <div>
-                <label className="text-xs font-semibold text-slate-700">Banner Image <span className="text-red-500">*</span></label>
-                <div className="mt-1 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/60 overflow-hidden">
-                  {editing.image_url ? (
-                    <div className="relative">
-                      <img src={editing.image_url} alt="" className="w-full aspect-[21/9] object-cover" />
-                      <button onClick={() => fileRef.current?.click()} disabled={uploading}
-                        className="absolute bottom-3 right-3 inline-flex items-center gap-2 h-9 px-3 rounded-lg bg-white/95 text-sm font-semibold text-slate-700 shadow hover:bg-white">
-                        {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <UploadCloud className="w-4 h-4" />} Replace
-                      </button>
-                    </div>
-                  ) : (
-                    <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading}
-                      className="w-full flex flex-col items-center gap-2 py-10 text-slate-600 hover:text-[oklch(0.6_0.22_258)]">
-                      {uploading ? <Loader2 className="w-7 h-7 animate-spin" /> : <UploadCloud className="w-8 h-8" />}
-                      <div className="text-sm font-semibold">{uploading ? "আপলোড হচ্ছে…" : "উচ্চ মানের image আপলোড করুন"}</div>
-                      <div className="text-[11px] text-slate-400">JPG / PNG / WebP — 1920×820 px recommended</div>
-                    </button>
-                  )}
-                  <input ref={fileRef} type="file" accept="image/*" className="hidden"
-                    onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
-                </div>
+            <div className="px-6 py-5 overflow-y-auto space-y-5">
+              {/* Two uploaders */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <UploadPanel
+                  label="Desktop Banner"
+                  hint="1920 × 820 px (≈ 21:9)"
+                  icon={Monitor}
+                  required
+                  ratioClass="aspect-[21/9]"
+                  url={editing.image_url || ""}
+                  uploading={uploading === "desktop"}
+                  onPick={() => fileRefDesktop.current?.click()}
+                />
+                <input ref={fileRefDesktop} type="file" accept="image/*" className="hidden"
+                  onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f, "desktop"); }} />
+
+                <UploadPanel
+                  label="Mobile / Tablet Banner"
+                  hint="1080 × 1350 px (≈ 4:5)"
+                  icon={Smartphone}
+                  ratioClass="aspect-[4/5]"
+                  url={editing.mobile_image_url || ""}
+                  uploading={uploading === "mobile"}
+                  onPick={() => fileRefMobile.current?.click()}
+                />
+                <input ref={fileRefMobile} type="file" accept="image/*" className="hidden"
+                  onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f, "mobile"); }} />
               </div>
 
               {/* Title */}
@@ -258,8 +283,8 @@ function BannersSettings() {
               </div>
             </div>
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-2 bg-slate-50">
-              <button onClick={() => setEditing(null)} disabled={saving || uploading} className="h-10 px-4 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-white">Cancel</button>
-              <button onClick={handleSave} disabled={saving || uploading || !editing.image_url}
+              <button onClick={() => setEditing(null)} disabled={saving || !!uploading} className="h-10 px-4 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-white">Cancel</button>
+              <button onClick={handleSave} disabled={saving || !!uploading || !editing.image_url}
                 className="h-10 px-5 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2 disabled:opacity-60"
                 style={{ background: "linear-gradient(135deg, oklch(0.6 0.22 258), oklch(0.36 0.18 268))" }}>
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save
@@ -268,6 +293,40 @@ function BannersSettings() {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function UploadPanel({
+  label, hint, icon: Icon, ratioClass, url, uploading, onPick, required,
+}: {
+  label: string; hint: string; icon: any; ratioClass: string;
+  url: string; uploading: boolean; onPick: () => void; required?: boolean;
+}) {
+  return (
+    <div>
+      <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+        <Icon className="w-3.5 h-3.5 text-[oklch(0.48_0.2_263)]" /> {label}
+        {required && <span className="text-red-500">*</span>}
+      </label>
+      <div className="mt-1 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/60 overflow-hidden">
+        {url ? (
+          <div className="relative">
+            <img src={url} alt="" className={`w-full ${ratioClass} object-cover`} />
+            <button onClick={onPick} disabled={uploading}
+              className="absolute bottom-2 right-2 inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-white/95 text-xs font-semibold text-slate-700 shadow hover:bg-white">
+              {uploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <UploadCloud className="w-3.5 h-3.5" />} Replace
+            </button>
+          </div>
+        ) : (
+          <button type="button" onClick={onPick} disabled={uploading}
+            className={`w-full ${ratioClass} flex flex-col items-center justify-center gap-2 text-slate-600 hover:text-[oklch(0.6_0.22_258)]`}>
+            {uploading ? <Loader2 className="w-6 h-6 animate-spin" /> : <UploadCloud className="w-7 h-7" />}
+            <div className="text-xs font-semibold">{uploading ? "আপলোড হচ্ছে…" : "Image আপলোড করুন"}</div>
+            <div className="text-[10px] text-slate-400">{hint}</div>
+          </button>
+        )}
+      </div>
     </div>
   );
 }

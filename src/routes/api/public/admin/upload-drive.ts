@@ -2,11 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
-const CATEGORIES = ["short_suggestions", "materials", "books", "live_classes"] as const;
+const CATEGORIES = ["short_suggestions", "suggestions", "materials", "books", "live_classes"] as const;
 type Category = typeof CATEGORIES[number];
 
 const CATEGORY_FOLDER_NAMES: Record<Category, string> = {
   short_suggestions: "MIU - Short Suggestions",
+  suggestions: "MIU - Suggestions",
   materials: "MIU - Materials",
   books: "MIU - Books",
   live_classes: "MIU - Live Classes",

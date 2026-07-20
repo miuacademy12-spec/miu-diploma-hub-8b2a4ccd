@@ -176,7 +176,7 @@ function StudentPanel({ userId }: { userId: string }) {
           {tab === "materials" && <MaterialsTab />}
           {tab === "classes" && <ClassesTab />}
           {tab === "notices" && <NoticesTab />}
-          {tab === "profile" && <ProfileTab profile={profile} onSaved={(p) => setProfile(p)} userId={userId} />}
+          {tab === "profile" && <ProfileTab profile={profile} onSaved={(p: any) => setProfile(p)} userId={userId} />}
         </main>
       </div>
       <Outlet />

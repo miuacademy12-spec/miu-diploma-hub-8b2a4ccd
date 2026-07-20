@@ -60,7 +60,13 @@ const testimonials = [
   { name: "ফারহান ইসলাম", role: "Diploma in Computer, ৫ম পর্ব", quote: "MIU-এর ক্লাস আর শিটে সেমিস্টার প্রিপারেশন সম্পূর্ণ বদলে গেছে।" },
   { name: "আরাফাত আল লিওন", role: "Diploma in Electrical, ৪র্থ পর্ব", quote: "স্যারদের পড়ানোর ধরন এতো সুন্দর যে কঠিন টপিকও সহজ লাগে।" },
   { name: "মোঃ তায়েম ইসলাম", role: "Diploma in Civil, ৩য় পর্ব", quote: "মডেল টেস্ট আর প্র্যাকটিস শিট আমার CGPA বাড়াতে সাহায্য করেছে।" },
+  { name: "সাদিয়া আক্তার", role: "Diploma in Electronics, ২য় পর্ব", quote: "লাইভ ক্লাসে সরাসরি প্রশ্ন করা যায়, তাই কোন কনফিউশন থাকে না।" },
+  { name: "রিফাত মাহমুদ", role: "Diploma in Mechanical, ৬ষ্ঠ পর্ব", quote: "শর্ট সাজেশনগুলো সেমিস্টারের আগে জীবন বাঁচিয়ে দেয়।" },
+  { name: "নুসরাত জাহান", role: "Diploma in Computer, ৩য় পর্ব", quote: "MIU-তে ভর্তি হওয়ার পর প্রথমবার বোর্ডে A+ পেয়েছি।" },
+  { name: "তৌফিক হাসান", role: "Diploma in Power, ৭ম পর্ব", quote: "প্রতিটি সাবজেক্টের জন্য এক্সপার্ট শিক্ষক, দারুন এক্সপেরিয়েন্স।" },
+  { name: "মেহেদী হাসান", role: "Diploma in Civil, ১ম পর্ব", quote: "নতুন ছাত্র হিসেবে MIU আমাকে সঠিক দিশা দেখিয়েছে।" },
 ];
+
 
 function Header() {
   const [open, setOpen] = useState(false);

@@ -3,7 +3,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 import { createHmac } from "node:crypto";
 
-const CATEGORIES = ["short_suggestions", "materials", "books", "live_classes", "banners"] as const;
+const CATEGORIES = ["short_suggestions", "materials", "books", "live_classes"] as const;
 type Category = typeof CATEGORIES[number];
 
 const CATEGORY_FOLDER_NAMES: Record<Category, string> = {
@@ -11,15 +11,6 @@ const CATEGORY_FOLDER_NAMES: Record<Category, string> = {
   materials: "MIU - Materials",
   books: "MIU - Books",
   live_classes: "MIU - Live Classes",
-  banners: "MIU - Hero Banners",
-};
-
-const TABLE_FOR_CATEGORY: Record<Category, string> = {
-  short_suggestions: "short_suggestions",
-  materials: "materials",
-  books: "short_suggestions",
-  live_classes: "live_classes",
-  banners: "hero_banners",
 };
 
 async function ensureAdmin(supabase: any, userId: string) {

@@ -25,7 +25,6 @@ import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminProgramsRouteImport } from './routes/admin.programs'
 import { Route as AdminNoticesRouteImport } from './routes/admin.notices'
 import { Route as AdminMediaRouteImport } from './routes/admin.media'
-import { Route as AdminMaterialsRouteImport } from './routes/admin.materials'
 import { Route as AdminLiveClassesRouteImport } from './routes/admin.live-classes'
 import { Route as AdminFeaturesRouteImport } from './routes/admin.features'
 import { Route as AdminExamsRouteImport } from './routes/admin.exams'
@@ -123,11 +122,6 @@ const AdminNoticesRoute = AdminNoticesRouteImport.update({
 const AdminMediaRoute = AdminMediaRouteImport.update({
   id: '/media',
   path: '/media',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminMaterialsRoute = AdminMaterialsRouteImport.update({
-  id: '/materials',
-  path: '/materials',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminLiveClassesRoute = AdminLiveClassesRouteImport.update({
@@ -235,7 +229,6 @@ export interface FileRoutesByFullPath {
   '/admin/exams': typeof AdminExamsRoute
   '/admin/features': typeof AdminFeaturesRoute
   '/admin/live-classes': typeof AdminLiveClassesRoute
-  '/admin/materials': typeof AdminMaterialsRoute
   '/admin/media': typeof AdminMediaRoute
   '/admin/notices': typeof AdminNoticesRoute
   '/admin/programs': typeof AdminProgramsRoute
@@ -271,7 +264,6 @@ export interface FileRoutesByTo {
   '/admin/exams': typeof AdminExamsRoute
   '/admin/features': typeof AdminFeaturesRoute
   '/admin/live-classes': typeof AdminLiveClassesRoute
-  '/admin/materials': typeof AdminMaterialsRoute
   '/admin/media': typeof AdminMediaRoute
   '/admin/notices': typeof AdminNoticesRoute
   '/admin/programs': typeof AdminProgramsRoute
@@ -308,7 +300,6 @@ export interface FileRoutesById {
   '/admin/exams': typeof AdminExamsRoute
   '/admin/features': typeof AdminFeaturesRoute
   '/admin/live-classes': typeof AdminLiveClassesRoute
-  '/admin/materials': typeof AdminMaterialsRoute
   '/admin/media': typeof AdminMediaRoute
   '/admin/notices': typeof AdminNoticesRoute
   '/admin/programs': typeof AdminProgramsRoute
@@ -347,7 +338,6 @@ export interface FileRouteTypes {
     | '/admin/exams'
     | '/admin/features'
     | '/admin/live-classes'
-    | '/admin/materials'
     | '/admin/media'
     | '/admin/notices'
     | '/admin/programs'
@@ -383,7 +373,6 @@ export interface FileRouteTypes {
     | '/admin/exams'
     | '/admin/features'
     | '/admin/live-classes'
-    | '/admin/materials'
     | '/admin/media'
     | '/admin/notices'
     | '/admin/programs'
@@ -419,7 +408,6 @@ export interface FileRouteTypes {
     | '/admin/exams'
     | '/admin/features'
     | '/admin/live-classes'
-    | '/admin/materials'
     | '/admin/media'
     | '/admin/notices'
     | '/admin/programs'
@@ -569,13 +557,6 @@ declare module '@tanstack/react-router' {
       path: '/media'
       fullPath: '/admin/media'
       preLoaderRoute: typeof AdminMediaRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/materials': {
-      id: '/admin/materials'
-      path: '/materials'
-      fullPath: '/admin/materials'
-      preLoaderRoute: typeof AdminMaterialsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/live-classes': {
@@ -738,7 +719,6 @@ interface AdminRouteChildren {
   AdminExamsRoute: typeof AdminExamsRoute
   AdminFeaturesRoute: typeof AdminFeaturesRoute
   AdminLiveClassesRoute: typeof AdminLiveClassesRoute
-  AdminMaterialsRoute: typeof AdminMaterialsRoute
   AdminMediaRoute: typeof AdminMediaRoute
   AdminNoticesRoute: typeof AdminNoticesRoute
   AdminProgramsRoute: typeof AdminProgramsRoute
@@ -760,7 +740,6 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminExamsRoute: AdminExamsRoute,
   AdminFeaturesRoute: AdminFeaturesRoute,
   AdminLiveClassesRoute: AdminLiveClassesRoute,
-  AdminMaterialsRoute: AdminMaterialsRoute,
   AdminMediaRoute: AdminMediaRoute,
   AdminNoticesRoute: AdminNoticesRoute,
   AdminProgramsRoute: AdminProgramsRoute,

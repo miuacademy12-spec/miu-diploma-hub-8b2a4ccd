@@ -23,7 +23,7 @@ const SEM_LABEL: Record<number, string> = {
 };
 
 type Dept = { id: string; code: string; name_bn: string; name_en: string };
-type Subject = { id: string; subject_code: string; name_bn: string; name_en: string; semester: number };
+type Subject = { id: string; department_id: string; subject_code: string; name_bn: string; name_en: string; semester: number };
 
 function SuggestionsAdmin() {
   const listDept = useServerFn(listDepartments);
@@ -221,10 +221,9 @@ function SuggestionForm({
   const [sortOrder, setSortOrder] = useState<number>(value.sort_order ?? 0);
 
   useEffect(() => {
-    if (!deptId) { setSubjects([]); return; }
     void (async () => {
       try {
-        const r = (await listSubjFn({ data: { department_id: deptId, semester } })) as any;
+        const r = (await listSubjFn({ data: { department_id: deptId || undefined, semester } as any })) as any;
         setSubjects(r ?? []);
       } catch (e: any) {
         toast.error(e?.message ?? "Subject load failed");
@@ -272,7 +271,7 @@ function SuggestionForm({
       if (!token) throw new Error("Admin session missing — আবার login করুন");
 
       const fd = new FormData();
-      fd.append("category", "suggestions");
+      fd.append("category", "short_suggestions");
       fd.append("file", file);
 
       const res = await new Promise<any>((resolve, reject) => {
@@ -313,6 +312,7 @@ function SuggestionForm({
   async function handleSave() {
     if (!title.trim()) { toast.error("Title দিন"); return; }
     if (!deptId) { toast.error("ডিপার্টমেন্ট বাছাই করুন"); return; }
+    if (!pdfMeta.drive_file_id) { toast.error("প্রথমে PDF upload করুন"); return; }
     setSaving(true);
     try {
       await saveFn({
@@ -403,10 +403,10 @@ function SuggestionForm({
           {/* Basic */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-slate-600 mb-1">Title *</label>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">সাজেশনের Title *</label>
               <input value={title} onChange={(e) => setTitle(e.target.value)}
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none"
-                placeholder="e.g. Electrical Circuits-1 Final Suggestion" />
+                placeholder="যেমন: Electrical Circuits-1 Final Suggestion" />
             </div>
 
             <div className="md:col-span-2">
@@ -438,12 +438,10 @@ function SuggestionForm({
                   placeholder="e.g. 66811 or Basic Electronics" />
               </div>
               <div className="max-h-48 overflow-y-auto border rounded-xl divide-y bg-slate-50/30">
-                {!deptId ? (
-                  <div className="p-3 text-xs text-slate-500 text-center">আগে ডিপার্টমেন্ট বাছাই করুন।</div>
-                ) : filteredSubjects.length === 0 ? (
-                  <div className="p-3 text-xs text-slate-500 text-center">এই পর্ব ও ডিপার্টমেন্টে কোনো সাবজেক্ট নেই — Subjects Master থেকে যোগ করুন।</div>
+                {filteredSubjects.length === 0 ? (
+                  <div className="p-3 text-xs text-slate-500 text-center">এই পর্বে matching subject নেই — Subjects Master থেকে যোগ করুন।</div>
                 ) : filteredSubjects.map((s) => (
-                  <button key={s.id} type="button" onClick={() => setSubjectId(s.id)}
+                  <button key={s.id} type="button" onClick={() => { setSubjectId(s.id); setDeptId(s.department_id); }}
                     className={`w-full text-left p-2.5 text-sm hover:bg-white flex items-center gap-2 transition ${subjectId === s.id ? "bg-purple-100/70" : ""}`}>
                     <span className="text-xs font-mono px-2 py-0.5 rounded bg-white border text-slate-600 shrink-0">{s.subject_code}</span>
                     <span className="font-medium">{s.name_bn}</span>

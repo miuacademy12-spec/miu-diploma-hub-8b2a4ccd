@@ -17,6 +17,7 @@ export type SiteSettings = {
   about: string;
   address: string;
   facebook: string;
+  facebook_group: string;
   instagram: string;
   youtube: string;
   // General
@@ -46,6 +47,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   about: "MIU – Diploma Line এর প্রফেশনাল একাডেমিক প্ল্যাটফর্ম",
   address: "",
   facebook: "",
+  facebook_group: "",
   instagram: "",
   youtube: "",
   site_name: "MIU — Diploma",
@@ -100,6 +102,7 @@ export async function fetchSiteSettings(): Promise<SiteSettings> {
     about: footer.about || DEFAULT_SITE_SETTINGS.about,
     address: footer.address || general.address || "",
     facebook: footer.facebook || "",
+    facebook_group: footer.facebook_group || "",
     instagram: footer.instagram || "",
     youtube: footer.youtube || "",
     site_name: general.site_name || DEFAULT_SITE_SETTINGS.site_name,

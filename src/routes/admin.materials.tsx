@@ -195,7 +195,7 @@ function MaterialsAdmin() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="font-semibold text-slate-800">{row.title}</div>
-                      <div className="text-xs text-slate-500">{row.subjects?.name_bn ?? row.subject ?? "Subject নেই"}{row.subjects?.subject_code ? ` · ${row.subjects.subject_code}` : ""}</div>
+                      <div className="text-xs text-slate-500">{row.subjects?.name_bn ?? row.subject ?? "সাবজেক্ট নেই"}{row.subjects?.subject_code ? ` · ${row.subjects.subject_code}` : ""}</div>
                     </td>
                     <td className="px-4 py-3 text-slate-600">{row.departments?.name_bn ?? "—"}</td>
                     <td className="px-4 py-3">{row.semester_num ? SEM_LABEL[row.semester_num] : row.semester ?? "—"}</td>
@@ -330,7 +330,7 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
         xhr.onload = () => {
           const body = JSON.parse(xhr.responseText || "{}");
           if (xhr.status >= 200 && xhr.status < 300) resolve(body);
-          else reject(new Error(body.error || `Upload failed (${xhr.status})`));
+          else reject(new Error(body.error || `আপলোড ব্যর্থ হয়েছে (${xhr.status})`));
         };
         xhr.onerror = () => reject(new Error("Network error"));
         xhr.send(formData);

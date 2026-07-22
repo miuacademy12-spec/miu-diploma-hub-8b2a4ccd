@@ -83,14 +83,14 @@ function SuggestionsAdmin() {
     <div>
       <PageHeader
         title="সাজেশন"
-        subtitle="Subject-wise PDF সাজেশন। পর্ব ও ডিপার্টমেন্ট বেছে নিয়ে drag-drop এ Drive-এ সরাসরি upload করুন।"
+        subtitle="সাবজেক্টভিত্তিক PDF সাজেশন। পর্ব ও ডিপার্টমেন্ট বেছে নিয়ে drag-drop এ Drive-এ সরাসরি আপলোড করুন।"
         breadcrumb={["Admin", "Content", "Suggestions"]}
         actions={<BtnPrimary icon={Plus} onClick={() => setEditing({})}>নতুন সাজেশন</BtnPrimary>}
       />
 
       <StatCards items={[
         { label: "মোট সাজেশন", value: stats.total.toLocaleString("bn-BD"), icon: BookOpen, grad: "from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)]", glow: "99,102,241", sub: "বর্তমান ফিল্টার অনুযায়ী" },
-        { label: "Live সাজেশন", value: stats.live.toLocaleString("bn-BD"), icon: CheckCircle2, grad: "from-emerald-400 to-teal-600", glow: "16,185,129", sub: "publish করা" },
+        { label: "লাইভ সাজেশন", value: stats.live.toLocaleString("bn-BD"), icon: CheckCircle2, grad: "from-emerald-400 to-teal-600", glow: "16,185,129", sub: "প্রকাশিত" },
         { label: "PDF যুক্ত", value: stats.withPdf.toLocaleString("bn-BD"), icon: FileText, grad: "from-amber-400 to-orange-500", glow: "245,158,11", sub: "Drive-এ সংরক্ষিত" },
         { label: "ডিপার্টমেন্ট", value: depts.length, icon: FolderTree, grad: "from-fuchsia-400 to-pink-600", glow: "217,70,239", sub: "সিস্টেমে যুক্ত" },
       ]} />
@@ -287,8 +287,8 @@ function SuggestionForm({
           try {
             const json = JSON.parse(xhr.responseText || "{}");
             if (xhr.status >= 200 && xhr.status < 300) resolve(json);
-            else reject(new Error(json.error || `Upload failed (${xhr.status})`));
-          } catch { reject(new Error(`Upload failed (${xhr.status})`)); }
+            else reject(new Error(json.error || `আপলোড ব্যর্থ হয়েছে (${xhr.status})`));
+          } catch { reject(new Error(`আপলোড ব্যর্থ হয়েছে (${xhr.status})`)); }
         };
         xhr.onerror = () => reject(new Error("Network error"));
         xhr.send(fd);

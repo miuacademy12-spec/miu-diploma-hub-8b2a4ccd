@@ -231,9 +231,26 @@ function Header() {
 }
 
 
+const BANNER_CACHE_KEY = "hero_banners_cache_v1";
+
+function readBannerCache(): any[] | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(BANNER_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length ? parsed : null;
+  } catch { return null; }
+}
+
+function writeBannerCache(slides: any[]) {
+  if (typeof window === "undefined") return;
+  try { localStorage.setItem(BANNER_CACHE_KEY, JSON.stringify(slides)); } catch {}
+}
+
 function HeroSlider() {
   const [i, setI] = useState(0);
-  const [slides, setSlides] = useState<{ id?: string; image_url: string; mobile_image_url?: string | null; title?: string | null; link_url?: string | null }[]>([]);
+  const [slides, setSlides] = useState<{ id?: string; image_url: string; mobile_image_url?: string | null; title?: string | null; link_url?: string | null }[]>(() => readBannerCache() ?? []);
   const [isDesktop, setIsDesktop] = useState(true);
 
   useEffect(() => {
@@ -248,21 +265,22 @@ function HeroSlider() {
     import("@/integrations/supabase/client").then(({ supabase }) => {
       supabase
         .from("hero_banners")
-        // Fetch image bytes directly (host-agnostic — works on Vercel/CF/any hosting).
         .select("id,title,link_url,sort_order,is_active,updated_at,image_url,mobile_image_url" as any)
         .eq("is_active", true)
         .order("sort_order", { ascending: true })
         .then(({ data }) => {
           const rows = (data ?? []) as any[];
           if (rows.length) {
-            setSlides(rows.map((r) => ({
+            const mapped = rows.map((r) => ({
               id: r.id,
               title: r.title,
               link_url: r.link_url,
               image_url: r.image_url || "",
               mobile_image_url: r.mobile_image_url || null,
-            })).filter(s => s.image_url || s.mobile_image_url));
-          } else {
+            })).filter(s => s.image_url || s.mobile_image_url);
+            setSlides(mapped);
+            writeBannerCache(mapped);
+          } else if (!readBannerCache()) {
             setSlides([{ image_url: banner1 }, { image_url: banner2 }, { image_url: banner3 }]);
           }
         });

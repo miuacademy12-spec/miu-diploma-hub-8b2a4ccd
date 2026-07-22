@@ -23,7 +23,7 @@ const SEM_LABEL: Record<number, string> = {
 };
 
 type Dept = { id: string; code: string; name_bn: string; name_en: string };
-type Subject = { id: string; subject_code: string; name_bn: string; name_en: string; semester: number };
+type Subject = { id: string; department_id: string; subject_code: string; name_bn: string; name_en: string; semester: number };
 
 function SuggestionsAdmin() {
   const listDept = useServerFn(listDepartments);
@@ -47,7 +47,7 @@ function SuggestionsAdmin() {
         setDepts(d ?? []);
         if (!d?.length) setDeptLoadErr("কোনো ডিপার্টমেন্ট পাওয়া যায়নি — Subjects Master থেকে যোগ করুন।");
       } catch (e: any) {
-        setDeptLoadErr(e?.message ?? "Department load ব্যর্থ");
+        setDeptLoadErr(e?.message ?? "ডিপার্টমেন্ট লোড করা যায়নি");
       }
     })();
   }, []);
@@ -58,7 +58,7 @@ function SuggestionsAdmin() {
       const r = (await listSugg({ data: { semester: filterSem || undefined, department_id: filterDept || undefined } as any })) as any;
       setRows(r ?? []);
     } catch (e: any) {
-      toast.error(e?.message ?? "Load failed");
+      toast.error(e?.message ?? "সাজেশন লোড করা যায়নি");
     } finally { setLoading(false); }
   }
   useEffect(() => { void refresh(); }, [filterSem, filterDept]);
@@ -67,9 +67,9 @@ function SuggestionsAdmin() {
     if (!confirm("এই সাজেশনটি delete করতে চান?")) return;
     try {
       await delSugg({ data: { id } });
-      toast.success("Deleted");
+      toast.success("সাজেশন ডিলিট হয়েছে");
       void refresh();
-    } catch (e: any) { toast.error(e?.message ?? "Delete failed"); }
+    } catch (e: any) { toast.error(e?.message ?? "ডিলিট ব্যর্থ হয়েছে"); }
   }
 
   const stats = useMemo(() => {
@@ -83,16 +83,16 @@ function SuggestionsAdmin() {
     <div>
       <PageHeader
         title="সাজেশন"
-        subtitle="Subject-wise PDF সাজেশন। পর্ব ও ডিপার্টমেন্ট বেছে নিয়ে drag-drop এ Drive-এ সরাসরি upload করুন।"
+        subtitle="সাবজেক্টভিত্তিক PDF সাজেশন। পর্ব ও ডিপার্টমেন্ট বেছে নিয়ে drag-drop এ Drive-এ সরাসরি আপলোড করুন।"
         breadcrumb={["Admin", "Content", "Suggestions"]}
         actions={<BtnPrimary icon={Plus} onClick={() => setEditing({})}>নতুন সাজেশন</BtnPrimary>}
       />
 
       <StatCards items={[
-        { label: "মোট সাজেশন", value: stats.total.toLocaleString("bn-BD"), icon: BookOpen, grad: "from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)]", glow: "99,102,241", sub: "current filter অনুযায়ী" },
-        { label: "Live সাজেশন", value: stats.live.toLocaleString("bn-BD"), icon: CheckCircle2, grad: "from-emerald-400 to-teal-600", glow: "16,185,129", sub: "publish করা" },
+        { label: "মোট সাজেশন", value: stats.total.toLocaleString("bn-BD"), icon: BookOpen, grad: "from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)]", glow: "99,102,241", sub: "বর্তমান ফিল্টার অনুযায়ী" },
+        { label: "লাইভ সাজেশন", value: stats.live.toLocaleString("bn-BD"), icon: CheckCircle2, grad: "from-emerald-400 to-teal-600", glow: "16,185,129", sub: "প্রকাশিত" },
         { label: "PDF যুক্ত", value: stats.withPdf.toLocaleString("bn-BD"), icon: FileText, grad: "from-amber-400 to-orange-500", glow: "245,158,11", sub: "Drive-এ সংরক্ষিত" },
-        { label: "ডিপার্টমেন্ট", value: depts.length, icon: FolderTree, grad: "from-fuchsia-400 to-pink-600", glow: "217,70,239", sub: "system-wide" },
+        { label: "ডিপার্টমেন্ট", value: depts.length, icon: FolderTree, grad: "from-fuchsia-400 to-pink-600", glow: "217,70,239", sub: "সিস্টেমে যুক্ত" },
       ]} />
 
       <Card className="p-4 md:p-5 mb-4 space-y-4">
@@ -132,13 +132,13 @@ function SuggestionsAdmin() {
             <table className="w-full text-sm">
               <thead className="text-left text-xs uppercase tracking-wider text-slate-500 bg-slate-50">
                 <tr>
-                  <th className="px-4 py-3">Cover</th>
-                  <th className="px-4 py-3">Subject</th>
-                  <th className="px-4 py-3">Dept</th>
+                  <th className="px-4 py-3">কভার</th>
+                  <th className="px-4 py-3">সাবজেক্ট</th>
+                  <th className="px-4 py-3">ডিপার্টমেন্ট</th>
                   <th className="px-4 py-3">পর্ব</th>
                   <th className="px-4 py-3">PDF</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
+                  <th className="px-4 py-3">স্ট্যাটাস</th>
+                  <th className="px-4 py-3 text-right">অ্যাকশন</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -162,7 +162,7 @@ function SuggestionsAdmin() {
                     </td>
                     <td className="px-4 py-3">
                       <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${r.is_active && r.is_published ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
-                        {r.is_active && r.is_published ? "Live" : "Draft"}
+                        {r.is_active && r.is_published ? "লাইভ" : "ড্রাফট"}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -221,26 +221,27 @@ function SuggestionForm({
   const [sortOrder, setSortOrder] = useState<number>(value.sort_order ?? 0);
 
   useEffect(() => {
-    if (!deptId) { setSubjects([]); return; }
     void (async () => {
       try {
-        const r = (await listSubjFn({ data: { department_id: deptId, semester } })) as any;
+        const r = (await listSubjFn({ data: {} as any })) as any;
         setSubjects(r ?? []);
       } catch (e: any) {
-        toast.error(e?.message ?? "Subject load failed");
+        toast.error(e?.message ?? "সাবজেক্ট লোড করা যায়নি");
       }
     })();
-  }, [deptId, semester]);
+  }, []);
 
   const filteredSubjects = useMemo(() => {
     const q = subjectSearch.trim().toLowerCase();
-    if (!q) return subjects;
-    return subjects.filter((s) =>
-      s.name_bn.toLowerCase().includes(q) ||
-      s.name_en.toLowerCase().includes(q) ||
-      s.subject_code.toLowerCase().includes(q)
-    );
-  }, [subjects, subjectSearch]);
+    return subjects.filter((s) => {
+      const matchesSearch = !q ||
+        s.name_bn.toLowerCase().includes(q) ||
+        s.name_en.toLowerCase().includes(q) ||
+        s.subject_code.toLowerCase().includes(q);
+      const matchesContext = q ? true : (!deptId || s.department_id === deptId) && s.semester === semester;
+      return matchesSearch && matchesContext;
+    });
+  }, [subjects, subjectSearch, deptId, semester]);
 
   async function handleCoverChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]; if (!file) return;
@@ -269,10 +270,10 @@ function SuggestionForm({
     try {
       const { data: sess } = await supabase.auth.getSession();
       const token = sess.session?.access_token;
-      if (!token) throw new Error("Admin session missing — আবার login করুন");
+      if (!token) throw new Error("Admin session নেই — আবার login করুন");
 
       const fd = new FormData();
-      fd.append("category", "suggestions");
+      fd.append("category", "short_suggestions");
       fd.append("file", file);
 
       const res = await new Promise<any>((resolve, reject) => {
@@ -286,8 +287,8 @@ function SuggestionForm({
           try {
             const json = JSON.parse(xhr.responseText || "{}");
             if (xhr.status >= 200 && xhr.status < 300) resolve(json);
-            else reject(new Error(json.error || `Upload failed (${xhr.status})`));
-          } catch { reject(new Error(`Upload failed (${xhr.status})`)); }
+            else reject(new Error(json.error || `আপলোড ব্যর্থ হয়েছে (${xhr.status})`));
+          } catch { reject(new Error(`আপলোড ব্যর্থ হয়েছে (${xhr.status})`)); }
         };
         xhr.onerror = () => reject(new Error("Network error"));
         xhr.send(fd);
@@ -296,7 +297,7 @@ function SuggestionForm({
       setPdfMeta(res);
       toast.success("Google Drive-এ upload সম্পন্ন");
     } catch (err: any) {
-      toast.error(err?.message ?? "Upload failed");
+      toast.error(err?.message ?? "আপলোড ব্যর্থ হয়েছে");
     } finally {
       setUploadingPdf(false);
       setUploadProgress(0);
@@ -311,8 +312,9 @@ function SuggestionForm({
   }
 
   async function handleSave() {
-    if (!title.trim()) { toast.error("Title দিন"); return; }
+    if (!title.trim()) { toast.error("টাইটেল দিন"); return; }
     if (!deptId) { toast.error("ডিপার্টমেন্ট বাছাই করুন"); return; }
+    if (!pdfMeta.drive_file_id) { toast.error("প্রথমে PDF upload করুন"); return; }
     setSaving(true);
     try {
       await saveFn({
@@ -325,10 +327,10 @@ function SuggestionForm({
           sort_order: sortOrder, is_active: isActive, is_published: isPublished,
         },
       });
-      toast.success(value.id ? "Updated" : "Created");
+      toast.success(value.id ? "সাজেশন আপডেট হয়েছে" : "সাজেশন তৈরি হয়েছে");
       onSaved();
     } catch (e: any) {
-      toast.error(e?.message ?? "Save failed");
+      toast.error(e?.message ?? "সেভ ব্যর্থ হয়েছে");
     } finally { setSaving(false); }
   }
 
@@ -382,7 +384,7 @@ function SuggestionForm({
                     type="button"
                     onClick={(e) => { e.stopPropagation(); pdfInputRef.current?.click(); }}
                     className="text-xs font-semibold text-purple-700 bg-white border border-purple-200 px-3 py-1.5 rounded-lg hover:bg-purple-50"
-                  >Replace</button>
+                  >পরিবর্তন করুন</button>
                 </div>
               ) : (
                 <div className="text-center py-6">
@@ -403,10 +405,10 @@ function SuggestionForm({
           {/* Basic */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-slate-600 mb-1">Title *</label>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">সাজেশনের টাইটেল *</label>
               <input value={title} onChange={(e) => setTitle(e.target.value)}
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none"
-                placeholder="e.g. Electrical Circuits-1 Final Suggestion" />
+                placeholder="যেমন: ইলেকট্রিক্যাল সার্কিটস-১ ফাইনাল সাজেশন" />
             </div>
 
             <div className="md:col-span-2">
@@ -430,48 +432,46 @@ function SuggestionForm({
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-slate-600 mb-1">Subject (নাম বা code দিয়ে সার্চ)</label>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">সাবজেক্ট (নাম বা কোড দিয়ে সার্চ)</label>
               <div className="relative mb-2">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input value={subjectSearch} onChange={(e) => setSubjectSearch(e.target.value)}
                   className="w-full h-10 pl-9 pr-3 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none"
-                  placeholder="e.g. 66811 or Basic Electronics" />
+                  placeholder="যেমন: 66811 / বেসিক ইলেকট্রনিক্স" />
               </div>
               <div className="max-h-48 overflow-y-auto border rounded-xl divide-y bg-slate-50/30">
-                {!deptId ? (
-                  <div className="p-3 text-xs text-slate-500 text-center">আগে ডিপার্টমেন্ট বাছাই করুন।</div>
-                ) : filteredSubjects.length === 0 ? (
-                  <div className="p-3 text-xs text-slate-500 text-center">এই পর্ব ও ডিপার্টমেন্টে কোনো সাবজেক্ট নেই — Subjects Master থেকে যোগ করুন।</div>
+                {filteredSubjects.length === 0 ? (
+                  <div className="p-3 text-xs text-slate-500 text-center">এই পর্বে matching subject নেই — Subjects Master থেকে যোগ করুন।</div>
                 ) : filteredSubjects.map((s) => (
-                  <button key={s.id} type="button" onClick={() => setSubjectId(s.id)}
+                  <button key={s.id} type="button" onClick={() => { setSubjectId(s.id); setDeptId(s.department_id); setSemester(s.semester); }}
                     className={`w-full text-left p-2.5 text-sm hover:bg-white flex items-center gap-2 transition ${subjectId === s.id ? "bg-purple-100/70" : ""}`}>
                     <span className="text-xs font-mono px-2 py-0.5 rounded bg-white border text-slate-600 shrink-0">{s.subject_code}</span>
                     <span className="font-medium">{s.name_bn}</span>
-                    {subjectId === s.id && <span className="ml-auto text-purple-600 text-xs font-semibold inline-flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> selected</span>}
+                    {subjectId === s.id && <span className="ml-auto text-purple-600 text-xs font-semibold inline-flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> নির্বাচিত</span>}
                   </button>
                 ))}
               </div>
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-slate-600 mb-1">Description</label>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">বিবরণ</label>
               <textarea value={desc} onChange={(e) => setDesc(e.target.value)} rows={2}
                 className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none" />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">Cover Image (4:3, auto crop)</label>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">কভার ইমেজ — ৪:৩ ratio, 800×600 recommended</label>
               <input type="file" accept="image/*" onChange={handleCoverChange} className="text-xs" />
               {cover && <img src={cover} alt="" className="mt-2 w-32 aspect-[4/3] object-cover rounded border" />}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">Sort Order</label>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">সাজানোর ক্রম</label>
               <input type="number" value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))}
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm" />
               <div className="flex items-center gap-4 mt-3">
-                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} /> Active</label>
-                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} /> Published</label>
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} /> সক্রিয়</label>
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} /> প্রকাশিত</label>
               </div>
             </div>
           </div>
@@ -479,7 +479,7 @@ function SuggestionForm({
 
         <div className="p-5 border-t flex justify-end gap-2 sticky bottom-0 bg-white rounded-b-2xl">
           <button onClick={onClose} className="h-10 px-4 rounded-xl bg-white border border-slate-200 text-sm font-semibold hover:bg-slate-50">বাতিল</button>
-          <BtnPrimary icon={Upload} onClick={handleSave} disabled={saving}>{saving ? "Saving..." : "সংরক্ষণ করুন"}</BtnPrimary>
+          <BtnPrimary icon={Upload} onClick={handleSave} disabled={saving}>{saving ? "সংরক্ষণ হচ্ছে..." : "সংরক্ষণ করুন"}</BtnPrimary>
         </div>
       </div>
     </div>

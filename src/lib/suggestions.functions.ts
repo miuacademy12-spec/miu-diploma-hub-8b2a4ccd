@@ -35,7 +35,7 @@ export const listDepartments = createServerFn({ method: "GET" }).handler(async (
 
 export const listSubjects = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => z.object({
-    department_id: z.string().uuid(),
+    department_id: z.string().uuid().optional(),
     semester: z.number().int().min(1).max(8).optional(),
   }).parse(input))
   .handler(async ({ data }) => {
@@ -53,8 +53,9 @@ export const listSubjects = createServerFn({ method: "POST" })
         },
       },
     });
-    let q = client.from("subjects").select("id, subject_code, name_bn, name_en, semester, sort_order")
-      .eq("department_id", data.department_id).eq("is_active", true);
+    let q = client.from("subjects").select("id, department_id, subject_code, name_bn, name_en, semester, sort_order")
+      .eq("is_active", true);
+    if (data.department_id) q = q.eq("department_id", data.department_id);
     if (data.semester) q = q.eq("semester", data.semester);
     const { data: rows, error } = await q.order("semester").order("sort_order");
     if (error) throw new Error(error.message);
@@ -189,6 +190,107 @@ export const adminDeleteSuggestion = createServerFn({ method: "POST" })
     await ensureAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await (supabaseAdmin as any).from("short_suggestions").delete().eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+/* ---------------- Admin: materials ---------------- */
+
+const materialInput = z.object({
+  id: z.string().uuid().optional(),
+  title: z.string().trim().min(1),
+  description: z.string().trim().nullable().optional(),
+  semester_num: z.number().int().min(1).max(8),
+  department_id: z.string().uuid(),
+  subject_id: z.string().uuid().nullable().optional(),
+  subject: z.string().trim().nullable().optional(),
+  cover_image_url: z.string().trim().nullable().optional(),
+  drive_file_id: z.string().trim().nullable().optional(),
+  original_filename: z.string().trim().nullable().optional(),
+  drive_mime_type: z.string().trim().nullable().optional(),
+  file_size_kb: z.number().int().nullable().optional(),
+  file_type: z.string().trim().nullable().optional(),
+  sort_order: z.number().int().optional(),
+  is_active: z.boolean().optional(),
+  is_published: z.boolean().optional(),
+  login_required: z.boolean().optional(),
+});
+
+export const adminListMaterials = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({
+    semester: z.number().int().min(1).max(8).optional(),
+    department_id: z.string().uuid().optional(),
+    file_type: z.string().trim().optional(),
+  }).parse(input))
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    let q = (supabaseAdmin as any).from("materials").select(
+      "id, title, description, semester, semester_num, subject, department_id, subject_id, cover_image_url, drive_file_id, original_filename, drive_mime_type, file_size_kb, file_type, sort_order, is_active, is_published, login_required, departments(name_bn, code), subjects(name_bn, subject_code)"
+    );
+    if (data.semester) q = q.eq("semester_num", data.semester);
+    if (data.department_id) q = q.eq("department_id", data.department_id);
+    if (data.file_type) q = q.eq("file_type", data.file_type);
+    const { data: rows, error } = await q.order("semester_num", { ascending: true, nullsFirst: false }).order("sort_order");
+    if (error) throw new Error(error.message);
+    return rows ?? [];
+  });
+
+export const adminSaveMaterial = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => materialInput.parse(input))
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    let subjectName = data.subject ?? null;
+    if (data.subject_id && !subjectName) {
+      const { data: subjectRow } = await (supabaseAdmin as any)
+        .from("subjects")
+        .select("name_bn")
+        .eq("id", data.subject_id)
+        .maybeSingle();
+      subjectName = subjectRow?.name_bn ?? null;
+    }
+    const semesterLabel: Record<number, string> = {
+      1: "১ম পর্ব", 2: "২য় পর্ব", 3: "৩য় পর্ব", 4: "৪র্থ পর্ব",
+      5: "৫ম পর্ব", 6: "৬ষ্ঠ পর্ব", 7: "৭ম পর্ব", 8: "৮ম পর্ব",
+    };
+    const payload: any = {
+      title: data.title,
+      description: data.description ?? null,
+      semester_num: data.semester_num,
+      semester: semesterLabel[data.semester_num] ?? `${data.semester_num}`,
+      department_id: data.department_id,
+      subject_id: data.subject_id ?? null,
+      subject: subjectName,
+      cover_image_url: data.cover_image_url ?? null,
+      drive_file_id: data.drive_file_id ?? null,
+      original_filename: data.original_filename ?? null,
+      drive_mime_type: data.drive_mime_type ?? null,
+      file_size_kb: data.file_size_kb ?? null,
+      file_type: data.file_type ?? "notes",
+      sort_order: data.sort_order ?? 0,
+      is_active: data.is_active ?? true,
+      is_published: data.is_published ?? true,
+      is_public: !(data.login_required ?? true),
+      login_required: data.login_required ?? true,
+    };
+    const q = data.id
+      ? (supabaseAdmin as any).from("materials").update(payload).eq("id", data.id).select("id").single()
+      : (supabaseAdmin as any).from("materials").insert(payload).select("id").single();
+    const { data: saved, error } = await q;
+    if (error) throw new Error(error.message);
+    return saved;
+  });
+
+export const adminDeleteMaterial = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await (supabaseAdmin as any).from("materials").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });

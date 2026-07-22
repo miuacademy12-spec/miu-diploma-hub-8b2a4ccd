@@ -80,6 +80,7 @@ const signUpSchema = signInSchema.extend({
   polytechnic_type: z.enum(["সরকারি", "বেসরকারি"], { message: "পলিটেকনিকের ধরন সিলেক্ট করুন" }),
   polytechnic_name: z.string().trim().min(2, "পলিটেকনিকের নাম দিন").max(150),
   roll_number: z.string().trim().min(1, "রোল নম্বর দিন").max(30),
+  board_roll: z.string().trim().min(1, "বোর্ড রোল নম্বর দিন").max(30),
   current_semester: z.string().min(1, "বর্তমান পর্ব সিলেক্ট করুন"),
 });
 
@@ -92,6 +93,7 @@ const initialForm = {
   polytechnic_type: "",
   polytechnic_name: "",
   roll_number: "",
+  board_roll: "",
   current_semester: "",
 };
 
@@ -175,7 +177,6 @@ function AuthPage() {
           email: parsed.data.email,
           password: parsed.data.password,
           options: {
-            emailRedirectTo: window.location.origin,
             data: {
               full_name: parsed.data.full_name,
               phone: parsed.data.phone,
@@ -183,6 +184,7 @@ function AuthPage() {
               polytechnic_type: parsed.data.polytechnic_type,
               polytechnic_name: parsed.data.polytechnic_name,
               roll_number: parsed.data.roll_number,
+              board_roll: parsed.data.board_roll,
               current_semester: parsed.data.current_semester,
             },
           },
@@ -325,6 +327,9 @@ function AuthPage() {
                       </div>
                       <Field icon={<Hash className="h-4 w-4" />} label="রোল নম্বর" required>
                         <input type="text" value={form.roll_number} onChange={(e) => update("roll_number", e.target.value)} className={inputCls} placeholder="আপনার রোল নম্বর" />
+                      </Field>
+                      <Field icon={<Hash className="h-4 w-4" />} label="বোর্ড রোল নম্বর" required hint="বাধ্যতামূলক">
+                        <input type="text" value={form.board_roll} onChange={(e) => update("board_roll", e.target.value)} className={inputCls} placeholder="বোর্ড রোল নম্বর" />
                       </Field>
                       <Field icon={<Mail className="h-4 w-4" />} label="ইমেইল" required>
                         <input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} className={inputCls} placeholder="you@example.com" required />

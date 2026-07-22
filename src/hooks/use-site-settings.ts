@@ -41,7 +41,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   brand_subtitle: "Learn · Grow · Succeed",
   phone: "",
   email: "miuacademy12@gmail.com",
-  cta_label: "শুরু করুন",
+  cta_label: "রেজিস্ট্রেশন করুন",
   cta_url: "/auth",
   about: "MIU – Diploma Line এর প্রফেশনাল একাডেমিক প্ল্যাটফর্ম",
   address: "",

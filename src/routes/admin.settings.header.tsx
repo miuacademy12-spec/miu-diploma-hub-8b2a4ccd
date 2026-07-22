@@ -131,7 +131,7 @@ function HeaderS() {
         </div>
         <div>
           <label className={labelCls}>CTA Button Text</label>
-          <input value={form.cta_label} onChange={(e) => setForm({ ...form, cta_label: e.target.value })} className={inputCls} placeholder="শুরু করুন" />
+          <input value={form.cta_label} onChange={(e) => setForm({ ...form, cta_label: e.target.value })} className={inputCls} placeholder="রেজিস্ট্রেশন করুন" />
         </div>
         <div>
           <label className={labelCls}>CTA Link</label>

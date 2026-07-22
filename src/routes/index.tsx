@@ -231,9 +231,26 @@ function Header() {
 }
 
 
+const BANNER_CACHE_KEY = "hero_banners_cache_v1";
+
+function readBannerCache(): any[] | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(BANNER_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length ? parsed : null;
+  } catch { return null; }
+}
+
+function writeBannerCache(slides: any[]) {
+  if (typeof window === "undefined") return;
+  try { localStorage.setItem(BANNER_CACHE_KEY, JSON.stringify(slides)); } catch {}
+}
+
 function HeroSlider() {
   const [i, setI] = useState(0);
-  const [slides, setSlides] = useState<{ id?: string; image_url: string; mobile_image_url?: string | null; title?: string | null; link_url?: string | null }[]>([]);
+  const [slides, setSlides] = useState<{ id?: string; image_url: string; mobile_image_url?: string | null; title?: string | null; link_url?: string | null }[]>(() => readBannerCache() ?? []);
   const [isDesktop, setIsDesktop] = useState(true);
 
   useEffect(() => {
@@ -248,21 +265,22 @@ function HeroSlider() {
     import("@/integrations/supabase/client").then(({ supabase }) => {
       supabase
         .from("hero_banners")
-        // Fetch image bytes directly (host-agnostic — works on Vercel/CF/any hosting).
         .select("id,title,link_url,sort_order,is_active,updated_at,image_url,mobile_image_url" as any)
         .eq("is_active", true)
         .order("sort_order", { ascending: true })
         .then(({ data }) => {
           const rows = (data ?? []) as any[];
           if (rows.length) {
-            setSlides(rows.map((r) => ({
+            const mapped = rows.map((r) => ({
               id: r.id,
               title: r.title,
               link_url: r.link_url,
               image_url: r.image_url || "",
               mobile_image_url: r.mobile_image_url || null,
-            })).filter(s => s.image_url || s.mobile_image_url));
-          } else {
+            })).filter(s => s.image_url || s.mobile_image_url);
+            setSlides(mapped);
+            writeBannerCache(mapped);
+          } else if (!readBannerCache()) {
             setSlides([{ image_url: banner1 }, { image_url: banner2 }, { image_url: banner3 }]);
           }
         });
@@ -337,7 +355,7 @@ function IntroSection() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link to="/auth" search={{ mode: "signup" } as any} className="inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-7 py-3 font-semibold shadow-elegant hover:opacity-95 transition">
-            শুরু করো <ArrowRight className="w-4 h-4" />
+            রেজিস্ট্রেশন করুন <ArrowRight className="w-4 h-4" />
           </Link>
           <a href="#free" className="inline-flex items-center gap-2 rounded-full border-2 border-brand/20 bg-white text-brand px-7 py-3 font-semibold hover:border-brand-accent transition">
             ফ্রি ক্লাস দেখো
@@ -577,8 +595,21 @@ function AISection() {
 }
 
 function FreeClassSection() {
-  const classes = ["ডিপ্লোমা ১ম", "ডিপ্লোমা ৩য়", "ডিপ্লোমা ৫ম", "ডিপ্লোমা ৭ম"];
-  const [active, setActive] = useState(0);
+  type FC = { id: string; title: string; subject: string | null; thumbnail_url: string | null; video_url: string | null };
+  const [rows, setRows] = useState<FC[]>([]);
+  useEffect(() => {
+    import("@/integrations/supabase/client").then(({ supabase }) => {
+      supabase
+        .from("live_classes")
+        .select("id,title,subject,thumbnail_url,video_url,is_published,is_free,sort_order,scheduled_at" as any)
+        .eq("is_published", true)
+        .eq("is_free", true)
+        .order("scheduled_at", { ascending: false })
+        .limit(12)
+        .then(({ data }) => setRows(((data ?? []) as any[]).map(r => ({ id: r.id, title: r.title, subject: r.subject, thumbnail_url: r.thumbnail_url, video_url: r.video_url }))));
+    });
+  }, []);
+
   return (
     <section id="free" className="py-20 bg-brand-soft/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -587,23 +618,21 @@ function FreeClassSection() {
           <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold text-brand">আমাদের সকল <span className="text-brand-accent">ফ্রি ক্লাসসমূহ</span></h2>
           <p className="mt-3 text-muted-foreground">ক্লাসের কোয়ালিটি সম্পর্কে ধারণা পেতে সম্পূর্ণ ফ্রিতে দেখে নিতে পারো কিছু ক্লাস</p>
         </div>
-        <div className="mt-8 flex flex-wrap justify-center gap-2">
-          {classes.map((c, i) => (
-            <button key={c} onClick={() => setActive(i)} className={`px-5 py-2 rounded-full text-sm font-semibold transition ${active === i ? "bg-gradient-brand text-brand-foreground shadow-soft" : "bg-white text-brand border border-border hover:border-brand-accent"}`}>{c}</button>
-          ))}
-        </div>
         <div className="mt-10 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-          {freeClasses.map((f, i) => (
-            <a key={i} href="#" className="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-elegant hover:-translate-y-1 transition border border-border">
-              <div className="relative aspect-video bg-gradient-brand grid place-items-center">
-                <div className="w-14 h-14 rounded-full bg-white/95 grid place-items-center group-hover:scale-110 transition">
-                  <Play className="w-6 h-6 text-brand-accent fill-brand-accent ml-0.5" />
-                </div>
-                <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded">LIVE</div>
+          {(rows.length ? rows : freeClasses.map((f, i) => ({ id: String(i), title: f.title, subject: f.sub, thumbnail_url: null, video_url: null }))).map((f) => (
+            <a key={f.id} href={f.video_url || "#"} target={f.video_url ? "_blank" : undefined} rel="noreferrer" className="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-elegant hover:-translate-y-1 transition border border-border">
+              <div className="relative aspect-video bg-gradient-brand grid place-items-center overflow-hidden">
+                {f.thumbnail_url ? (
+                  <img src={f.thumbnail_url} alt={f.title} loading="lazy" className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-14 h-14 rounded-full bg-white/95 grid place-items-center group-hover:scale-110 transition">
+                    <Play className="w-6 h-6 text-brand-accent fill-brand-accent ml-0.5" />
+                  </div>
+                )}
               </div>
               <div className="p-4">
                 <div className="font-semibold text-brand leading-snug line-clamp-2">{f.title}</div>
-                <div className="mt-2 text-xs text-muted-foreground"><span className="text-brand-accent font-semibold">{f.sub}</span> · {f.teacher}</div>
+                {f.subject && <div className="mt-2 text-xs text-muted-foreground"><span className="text-brand-accent font-semibold">{f.subject}</span></div>}
               </div>
             </a>
           ))}
@@ -725,6 +754,7 @@ function BrandIcon({ type }: { type: "yt" | "fb" | "ig" | "fbg" }) {
 }
 
 function JoinUsSection() {
+  const site = useSiteSettings();
   const fallback = { yt: "/icons/yt.png", fb: "/icons/fb.png", ig: "/icons/igm.png", fbg: "/icons/fb-group.svg" };
   const [icons, setIcons] = useState<{ yt: string; fb: string; ig: string; fbg: string }>(fallback);
 
@@ -744,10 +774,10 @@ function JoinUsSection() {
   }, []);
 
   const items = [
-    { label: "ইউটিউব চ্যানেল", cta: "ভিডিও দেখো", href: "#", icon: icons.yt },
-    { label: "ফেসবুক গ্রুপ", cta: "যুক্ত হও", href: "#", icon: icons.fbg },
-    { label: "ইনস্টাগ্রাম", cta: "ফলো করো", href: "#", icon: icons.ig },
-    { label: "ফেসবুক পেজ", cta: "যুক্ত হও", href: "#", icon: icons.fb },
+    { label: "ইউটিউব চ্যানেল", cta: "ভিডিও দেখো", href: site.youtube || "#", icon: icons.yt },
+    { label: "ফেসবুক গ্রুপ", cta: "যুক্ত হও", href: (site as any).facebook_group || site.facebook || "#", icon: icons.fbg },
+    { label: "ইনস্টাগ্রাম", cta: "ফলো করো", href: site.instagram || "#", icon: icons.ig },
+    { label: "ফেসবুক পেজ", cta: "যুক্ত হও", href: site.facebook || "#", icon: icons.fb },
   ];
   return (
     <section className="py-16 bg-background">

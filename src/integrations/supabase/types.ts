@@ -656,6 +656,7 @@ export type Database = {
           address: string | null
           avatar_url: string | null
           bio: string | null
+          board_roll: string | null
           created_at: string
           current_semester: string | null
           department: string | null
@@ -676,6 +677,7 @@ export type Database = {
           address?: string | null
           avatar_url?: string | null
           bio?: string | null
+          board_roll?: string | null
           created_at?: string
           current_semester?: string | null
           department?: string | null
@@ -696,6 +698,7 @@ export type Database = {
           address?: string | null
           avatar_url?: string | null
           bio?: string | null
+          board_roll?: string | null
           created_at?: string
           current_semester?: string | null
           department?: string | null

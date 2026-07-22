@@ -15,6 +15,7 @@ function FooterS() {
     email: DEFAULT_SITE_SETTINGS.email,
     phone: "",
     facebook: "",
+    facebook_group: "",
     youtube: "",
     instagram: "",
   });
@@ -26,7 +27,7 @@ function FooterS() {
       const s = await fetchSiteSettings();
       setForm({
         about: s.about, address: s.address, email: s.email, phone: s.phone,
-        facebook: s.facebook, youtube: s.youtube, instagram: s.instagram,
+        facebook: s.facebook, facebook_group: s.facebook_group, youtube: s.youtube, instagram: s.instagram,
       });
       setLoading(false);
     })();
@@ -73,9 +74,10 @@ function FooterS() {
         </div>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-3">
+      <div className="grid md:grid-cols-2 gap-3">
         {([
-          { i: Facebook, l: "Facebook", k: "facebook" as const, ph: "https://facebook.com/..." },
+          { i: Facebook, l: "Facebook Page", k: "facebook" as const, ph: "https://facebook.com/yourpage" },
+          { i: Facebook, l: "Facebook Group", k: "facebook_group" as const, ph: "https://facebook.com/groups/..." },
           { i: Youtube, l: "YouTube", k: "youtube" as const, ph: "https://youtube.com/@..." },
           { i: Instagram, l: "Instagram", k: "instagram" as const, ph: "https://instagram.com/..." },
         ]).map((s) => {
@@ -88,6 +90,7 @@ function FooterS() {
           );
         })}
       </div>
+      <p className="mt-3 text-xs text-slate-500">এই social link গুলো home page-এর "যুক্ত হও আমাদের সাথে" section এবং footer-এ দেখা যাবে।</p>
 
       <div className="mt-6 flex justify-end">
         <BtnPrimary onClick={save} disabled={saving} icon={saving ? Loader2 : Check}>Save</BtnPrimary>

@@ -754,6 +754,7 @@ function BrandIcon({ type }: { type: "yt" | "fb" | "ig" | "fbg" }) {
 }
 
 function JoinUsSection() {
+  const site = useSiteSettings();
   const fallback = { yt: "/icons/yt.png", fb: "/icons/fb.png", ig: "/icons/igm.png", fbg: "/icons/fb-group.svg" };
   const [icons, setIcons] = useState<{ yt: string; fb: string; ig: string; fbg: string }>(fallback);
 
@@ -773,10 +774,10 @@ function JoinUsSection() {
   }, []);
 
   const items = [
-    { label: "ইউটিউব চ্যানেল", cta: "ভিডিও দেখো", href: "#", icon: icons.yt },
-    { label: "ফেসবুক গ্রুপ", cta: "যুক্ত হও", href: "#", icon: icons.fbg },
-    { label: "ইনস্টাগ্রাম", cta: "ফলো করো", href: "#", icon: icons.ig },
-    { label: "ফেসবুক পেজ", cta: "যুক্ত হও", href: "#", icon: icons.fb },
+    { label: "ইউটিউব চ্যানেল", cta: "ভিডিও দেখো", href: site.youtube || "#", icon: icons.yt },
+    { label: "ফেসবুক গ্রুপ", cta: "যুক্ত হও", href: (site as any).facebook_group || site.facebook || "#", icon: icons.fbg },
+    { label: "ইনস্টাগ্রাম", cta: "ফলো করো", href: site.instagram || "#", icon: icons.ig },
+    { label: "ফেসবুক পেজ", cta: "যুক্ত হও", href: site.facebook || "#", icon: icons.fb },
   ];
   return (
     <section className="py-16 bg-background">

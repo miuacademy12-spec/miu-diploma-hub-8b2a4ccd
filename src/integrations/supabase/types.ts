@@ -490,6 +490,7 @@ export type Database = {
         Row: {
           cover_image_url: string | null
           created_at: string
+          department_id: string | null
           description: string | null
           drive_file_id: string | null
           drive_mime_type: string | null
@@ -499,17 +500,21 @@ export type Database = {
           id: string
           is_active: boolean
           is_public: boolean
+          is_published: boolean
           login_required: boolean
           original_filename: string | null
           semester: string | null
+          semester_num: number | null
           sort_order: number
           subject: string | null
+          subject_id: string | null
           title: string
           updated_at: string
         }
         Insert: {
           cover_image_url?: string | null
           created_at?: string
+          department_id?: string | null
           description?: string | null
           drive_file_id?: string | null
           drive_mime_type?: string | null
@@ -519,17 +524,21 @@ export type Database = {
           id?: string
           is_active?: boolean
           is_public?: boolean
+          is_published?: boolean
           login_required?: boolean
           original_filename?: string | null
           semester?: string | null
+          semester_num?: number | null
           sort_order?: number
           subject?: string | null
+          subject_id?: string | null
           title: string
           updated_at?: string
         }
         Update: {
           cover_image_url?: string | null
           created_at?: string
+          department_id?: string | null
           description?: string | null
           drive_file_id?: string | null
           drive_mime_type?: string | null
@@ -539,15 +548,33 @@ export type Database = {
           id?: string
           is_active?: boolean
           is_public?: boolean
+          is_published?: boolean
           login_required?: boolean
           original_filename?: string | null
           semester?: string | null
+          semester_num?: number | null
           sort_order?: number
           subject?: string | null
+          subject_id?: string | null
           title?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "materials_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "materials_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       media_library: {
         Row: {

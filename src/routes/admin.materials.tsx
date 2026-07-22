@@ -125,10 +125,10 @@ function MaterialsAdmin() {
       />
 
       <StatCards items={[
-        { label: "মোট ম্যাটেরিয়াল", value: stats.total.toLocaleString("bn-BD"), icon: FolderOpen, grad: "from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)]", glow: "99,102,241", sub: "current filter অনুযায়ী" },
-        { label: "Published", value: stats.published.toLocaleString("bn-BD"), icon: CheckCircle2, grad: "from-emerald-400 to-teal-600", glow: "16,185,129", sub: "student dashboard-এ visible" },
+        { label: "মোট ম্যাটেরিয়াল", value: stats.total.toLocaleString("bn-BD"), icon: FolderOpen, grad: "from-[oklch(0.6_0.22_258)] to-[oklch(0.36_0.18_268)]", glow: "99,102,241", sub: "বর্তমান ফিল্টার অনুযায়ী" },
+        { label: "প্রকাশিত", value: stats.published.toLocaleString("bn-BD"), icon: CheckCircle2, grad: "from-emerald-400 to-teal-600", glow: "16,185,129", sub: "স্টুডেন্ট ড্যাশবোর্ডে দেখা যাবে" },
         { label: "Drive ফাইল", value: stats.withDrive.toLocaleString("bn-BD"), icon: FileText, grad: "from-amber-400 to-orange-500", glow: "245,158,11", sub: "Google Drive-এ save" },
-        { label: "Login Lock", value: stats.loginLocked.toLocaleString("bn-BD"), icon: BookOpen, grad: "from-fuchsia-400 to-pink-600", glow: "217,70,239", sub: "রেজিস্ট্রেশন required" },
+        { label: "লগইন লক", value: stats.loginLocked.toLocaleString("bn-BD"), icon: BookOpen, grad: "from-fuchsia-400 to-pink-600", glow: "217,70,239", sub: "রেজিস্ট্রেশন প্রয়োজন" },
       ]} />
 
       <Card className="p-4 md:p-5 mb-4 space-y-4">
@@ -142,7 +142,7 @@ function MaterialsAdmin() {
             <p className="text-xs leading-5 text-indigo-800">প্রথমে পর্ব ও ডিপার্টমেন্ট বাছাই করুন, subject code দিয়ে subject select করুন, তারপর PDF/Doc drag-drop করে Drive-এ upload করুন।</p>
           </div>
           <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
-            <div className="text-sm font-bold text-emerald-900 mb-1">Storage policy</div>
+            <div className="text-sm font-bold text-emerald-900 mb-1">স্টোরেজ নিয়ম</div>
             <p className="text-xs leading-5 text-emerald-800">ফাইল Google Drive-এ save হবে; cover image database-এ optimized WebP হিসেবে save হবে যাতে page দ্রুত load হয়।</p>
           </div>
         </div>
@@ -175,14 +175,14 @@ function MaterialsAdmin() {
             <table className="w-full text-sm">
               <thead className="text-left text-xs uppercase tracking-wider text-slate-500 bg-slate-50">
                 <tr>
-                  <th className="px-4 py-3">Cover</th>
+                  <th className="px-4 py-3">কভার</th>
                   <th className="px-4 py-3">ম্যাটেরিয়াল</th>
                   <th className="px-4 py-3">ডিপার্টমেন্ট</th>
                   <th className="px-4 py-3">পর্ব</th>
                   <th className="px-4 py-3">টাইপ</th>
                   <th className="px-4 py-3">ফাইল</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
+                  <th className="px-4 py-3">স্ট্যাটাস</th>
+                  <th className="px-4 py-3 text-right">অ্যাকশন</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -206,7 +206,7 @@ function MaterialsAdmin() {
                         : <span className="text-xs text-red-500">ফাইল নেই</span>}
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${row.is_active && row.is_published ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>{row.is_active && row.is_published ? "Live" : "Draft"}</span>
+                      <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${row.is_active && row.is_published ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>{row.is_active && row.is_published ? "লাইভ" : "ড্রাফট"}</span>
                     </td>
                     <td className="px-4 py-3 text-right">
                       <button onClick={() => setEditing(row)} className="w-8 h-8 grid place-items-center rounded-lg hover:bg-slate-100 text-slate-600 inline-flex"><Edit3 className="w-4 h-4" /></button>
@@ -270,23 +270,25 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
   useEffect(() => {
     void (async () => {
       try {
-        const result = (await listSubjFn({ data: { department_id: deptId || undefined, semester } as any })) as Subject[];
+        const result = (await listSubjFn({ data: {} as any })) as Subject[];
         setSubjects(result ?? []);
       } catch (error: any) {
         toast.error(error?.message ?? "সাবজেক্ট লোড করা যায়নি");
       }
     })();
-  }, [deptId, semester]);
+  }, []);
 
   const filteredSubjects = useMemo(() => {
     const q = subjectSearch.trim().toLowerCase();
-    if (!q) return subjects;
-    return subjects.filter((subject) =>
-      subject.subject_code.toLowerCase().includes(q) ||
-      subject.name_bn.toLowerCase().includes(q) ||
-      subject.name_en.toLowerCase().includes(q)
-    );
-  }, [subjects, subjectSearch]);
+    return subjects.filter((subject) => {
+      const matchesSearch = !q ||
+        subject.subject_code.toLowerCase().includes(q) ||
+        subject.name_bn.toLowerCase().includes(q) ||
+        subject.name_en.toLowerCase().includes(q);
+      const matchesContext = q ? true : (!deptId || subject.department_id === deptId) && subject.semester === semester;
+      return matchesSearch && matchesContext;
+    });
+  }, [subjects, subjectSearch, deptId, semester]);
 
   async function handleCoverChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -415,7 +417,7 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
                     <div className="text-sm font-bold text-slate-800 truncate">{fileMeta.original_filename}</div>
                     <div className="text-xs text-slate-500">Drive ID: <span className="font-mono">{String(fileMeta.drive_file_id).slice(0, 14)}…</span>{fileMeta.file_size_kb ? ` • ${(fileMeta.file_size_kb / 1024).toFixed(2)} MB` : ""}</div>
                   </div>
-                  <button type="button" onClick={(event) => { event.stopPropagation(); fileRef.current?.click(); }} className="text-xs font-semibold text-purple-700 bg-white border border-purple-200 px-3 py-1.5 rounded-lg hover:bg-purple-50">Replace</button>
+                  <button type="button" onClick={(event) => { event.stopPropagation(); fileRef.current?.click(); }} className="text-xs font-semibold text-purple-700 bg-white border border-purple-200 px-3 py-1.5 rounded-lg hover:bg-purple-50">পরিবর্তন করুন</button>
                 </div>
               ) : (
                 <div className="text-center py-6">
@@ -430,8 +432,8 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-slate-600 mb-1">ম্যাটেরিয়াল Title *</label>
-              <input value={title} onChange={(event) => setTitle(event.target.value)} className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none" placeholder="যেমন: Basic Electricity Full Note" />
+              <label className="block text-xs font-semibold text-slate-600 mb-1">ম্যাটেরিয়াল টাইটেল *</label>
+              <input value={title} onChange={(event) => setTitle(event.target.value)} className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none" placeholder="যেমন: বেসিক ইলেকট্রিসিটি পূর্ণাঙ্গ নোট" />
             </div>
             <div className="md:col-span-2">
               <SectionLabel>ম্যাটেরিয়াল টাইপ</SectionLabel>
@@ -446,7 +448,7 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
               <PillTabs value={deptId} onChange={(v) => { setDeptId(String(v)); setSubjectId(""); }} options={depts.map((dept) => ({ value: dept.id, label: `${dept.name_bn} (${dept.code})` }))} allowAll={false} />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-slate-600 mb-1">Subject Code / Subject Search</label>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">সাবজেক্ট কোড / সাবজেক্ট সার্চ</label>
               <div className="relative mb-2">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input value={subjectSearch} onChange={(event) => setSubjectSearch(event.target.value)} className="w-full h-10 pl-9 pr-3 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none" placeholder="যেমন: 66811 / Basic Electronics" />
@@ -455,10 +457,10 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
                 {filteredSubjects.length === 0 ? (
                   <div className="p-3 text-xs text-slate-500 text-center">এই পর্বে matching subject নেই — Subjects Master থেকে যোগ করুন।</div>
                 ) : filteredSubjects.map((subject) => (
-                  <button key={subject.id} type="button" onClick={() => { setSubjectId(subject.id); setDeptId(subject.department_id); }} className={`w-full text-left p-2.5 text-sm hover:bg-white flex items-center gap-2 transition ${subjectId === subject.id ? "bg-purple-100/70" : ""}`}>
+                  <button key={subject.id} type="button" onClick={() => { setSubjectId(subject.id); setDeptId(subject.department_id); setSemester(subject.semester); }} className={`w-full text-left p-2.5 text-sm hover:bg-white flex items-center gap-2 transition ${subjectId === subject.id ? "bg-purple-100/70" : ""}`}>
                     <span className="text-xs font-mono px-2 py-0.5 rounded bg-white border text-slate-600 shrink-0">{subject.subject_code}</span>
                     <span className="font-medium">{subject.name_bn}</span>
-                    {subjectId === subject.id && <span className="ml-auto text-purple-600 text-xs font-semibold inline-flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> selected</span>}
+                    {subjectId === subject.id && <span className="ml-auto text-purple-600 text-xs font-semibold inline-flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> নির্বাচিত</span>}
                   </button>
                 ))}
               </div>
@@ -468,17 +470,17 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
               <textarea value={description} onChange={(event) => setDescription(event.target.value)} rows={2} className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none" placeholder="এই ম্যাটেরিয়ালটি কী কাজে লাগবে তা লিখুন" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">Cover Image — 4:3 ratio (800×600 recommended)</label>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">কভার ইমেজ — ৪:৩ ratio, 800×600 recommended</label>
               <input type="file" accept="image/*" onChange={handleCoverChange} className="text-xs" />
               {cover && <img src={cover} alt="" className="mt-2 w-40 aspect-[4/3] object-cover rounded border" />}
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">Sort Order</label>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">সাজানোর ক্রম</label>
               <input type="number" value={sortOrder} onChange={(event) => setSortOrder(Number(event.target.value))} className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm" />
               <div className="space-y-2 mt-3 text-sm">
-                <label className="flex items-center gap-2"><input type="checkbox" checked={isActive} onChange={(event) => setIsActive(event.target.checked)} /> Active</label>
-                <label className="flex items-center gap-2"><input type="checkbox" checked={isPublished} onChange={(event) => setIsPublished(event.target.checked)} /> Published</label>
-                <label className="flex items-center gap-2"><input type="checkbox" checked={loginRequired} onChange={(event) => setLoginRequired(event.target.checked)} /> ডাউনলোডে login required</label>
+                <label className="flex items-center gap-2"><input type="checkbox" checked={isActive} onChange={(event) => setIsActive(event.target.checked)} /> সক্রিয়</label>
+                <label className="flex items-center gap-2"><input type="checkbox" checked={isPublished} onChange={(event) => setIsPublished(event.target.checked)} /> প্রকাশিত</label>
+                <label className="flex items-center gap-2"><input type="checkbox" checked={loginRequired} onChange={(event) => setLoginRequired(event.target.checked)} /> ডাউনলোডে লগইন প্রয়োজন</label>
               </div>
             </div>
           </div>

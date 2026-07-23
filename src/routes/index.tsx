@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import {
   Phone, ChevronLeft, ChevronRight, Video, FileText, BookOpen, GraduationCap,
   Facebook, Youtube, Instagram, Send, Sparkles, Play, Star, ArrowRight, Menu, X
@@ -37,16 +38,7 @@ const suggestions = [
 ];
 
 
-const teachers = [
-  { name: "ইঞ্জিঃ রাকিবুল হাসান", inst: "BUET", exp: "১০+ বছরের অভিজ্ঞতা", sub: "Mechanical" },
-  { name: "মোঃ শাদমান আবরার", inst: "RUET", exp: "৭ বছরের অভিজ্ঞতা", sub: "Electrical" },
-  { name: "ফারিহা নাজনিন", inst: "CUET", exp: "৫ বছরের অভিজ্ঞতা", sub: "Civil" },
-  { name: "অভিক চক্রবর্তী", inst: "BUET", exp: "৬ বছরের অভিজ্ঞতা", sub: "Computer" },
-  { name: "তানভীর আহমেদ", inst: "KUET", exp: "৪ বছরের অভিজ্ঞতা", sub: "Electronics" },
-  { name: "সাবিহা নাহার", inst: "DUET", exp: "৮ বছরের অভিজ্ঞতা", sub: "Physics" },
-  { name: "আজিজ ইবনে ফাহাদ", inst: "BUET", exp: "৯ বছরের অভিজ্ঞতা", sub: "Mathematics" },
-  { name: "তাসমিয়া হাসান", inst: "DU", exp: "৫ বছরের অভিজ্ঞতা", sub: "English" },
-];
+type Teacher = { id: string; name: string; subject: string | null; designation: string | null; bio: string | null; photo_url: string | null; facebook_url: string | null; youtube_url: string | null; sort_order: number; };
 
 const freeClasses = [
   { title: "Engineering Drawing - ১ম পর্ব ওয়ানশট", sub: "Civil", teacher: "ফারিহা নাজনিন" },
@@ -504,7 +496,17 @@ function ProgramSection() {
 }
 
 function TeachersSection() {
-  const loop = [...teachers, ...teachers];
+  const [teachers, setTeachers] = useState<Teacher[]>([]);
+
+  useEffect(() => {
+    supabase
+      .from("teachers")
+      .select("id, name, subject, designation, bio, photo_url, facebook_url, youtube_url, sort_order")
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true })
+      .then(({ data }) => { if (data?.length) setTeachers(data); });
+  }, []);
+
   const palette = [
     ["oklch(0.62 0.22 25)", "oklch(0.45 0.22 15)"],
     ["oklch(0.68 0.18 60)", "oklch(0.5 0.2 40)"],
@@ -515,6 +517,10 @@ function TeachersSection() {
     ["oklch(0.62 0.22 340)", "oklch(0.42 0.22 355)"],
     ["oklch(0.72 0.18 100)", "oklch(0.5 0.18 120)"],
   ];
+
+  // Duplicate list for seamless infinite marquee
+  const loop = teachers.length > 0 ? [...teachers, ...teachers] : [];
+
   return (
     <section id="teachers" className="py-20 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -523,34 +529,53 @@ function TeachersSection() {
             <h2 className="text-3xl sm:text-4xl font-extrabold text-brand">প্রতিটি বিষয়ের <span className="text-brand-accent">একাধিক অভিজ্ঞ শিক্ষক</span></h2>
             <p className="mt-2 text-muted-foreground">BUET, RUET, CUET, KUET, DUET থেকে গ্রাজুয়েট অভিজ্ঞ ইঞ্জিনিয়াররা</p>
           </div>
-          <a href="#" className="text-brand-accent font-semibold hover:underline">সবাইকে দেখো →</a>
+          <a href="#teachers" className="text-brand-accent font-semibold hover:underline">সবাইকে দেখো →</a>
         </div>
       </div>
-      <div className="mt-10 relative group">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-background to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-background to-transparent z-10" />
-        <div className="flex gap-3 sm:gap-5 w-max animate-marquee group-hover:[animation-play-state:paused]">
-          {loop.map((t, i) => {
-            const [from, to] = palette[i % palette.length];
-            return (
-              <div key={i} className="w-40 sm:w-64 shrink-0 bg-white rounded-2xl border border-border overflow-hidden text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
-                <div
-                  className="w-full aspect-square grid place-items-center text-white font-display font-extrabold text-7xl"
-                  style={{ backgroundImage: `linear-gradient(135deg, ${from}, ${to})` }}
-                >
-                  {t.name.split(" ").pop()?.[0]}
+      {loop.length === 0 ? null : (
+        <div className="mt-10 relative group">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-background to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-background to-transparent z-10" />
+          <div className="flex gap-3 sm:gap-5 w-max animate-marquee group-hover:[animation-play-state:paused]">
+            {loop.map((t, i) => {
+              const [from, to] = palette[i % palette.length];
+              return (
+                <div key={`${t.id}-${i}`} className="w-40 sm:w-64 shrink-0 bg-white rounded-2xl border border-border overflow-hidden text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
+                  {t.photo_url ? (
+                    <img src={t.photo_url} alt={t.name} className="w-full aspect-square object-cover" />
+                  ) : (
+                    <div
+                      className="w-full aspect-square grid place-items-center text-white font-display font-extrabold text-7xl"
+                      style={{ backgroundImage: `linear-gradient(135deg, ${from}, ${to})` }}
+                    >
+                      {(t.name || "?").trim().split(/\s+/).pop()?.[0]?.toUpperCase()}
+                    </div>
+                  )}
+                  <div className="p-4">
+                    <div className="font-bold text-brand">{t.name}</div>
+                    {t.designation && (
+                      <div className="text-xs mt-1 inline-block bg-brand-soft text-brand-accent font-semibold px-2 py-0.5 rounded-full">{t.designation}</div>
+                    )}
+                    {t.subject && (
+                      <div className="mt-2 text-sm text-muted-foreground">{t.subject}</div>
+                    )}
+                    {(t.facebook_url || t.youtube_url) && (
+                      <div className="mt-2 flex justify-center gap-2">
+                        {t.facebook_url && (
+                          <a href={t.facebook_url} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700 text-xs font-semibold hover:underline">FB</a>
+                        )}
+                        {t.youtube_url && (
+                          <a href={t.youtube_url} target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 text-xs font-semibold hover:underline">YT</a>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
-                <div className="p-4">
-                  <div className="font-bold text-brand">{t.name}</div>
-                  <div className="text-xs mt-1 inline-block bg-brand-soft text-brand-accent font-semibold px-2 py-0.5 rounded-full">{t.inst}</div>
-                  <div className="mt-2 text-sm text-muted-foreground">{t.exp}</div>
-                  <div className="text-xs mt-1 text-brand/70">{t.sub}</div>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

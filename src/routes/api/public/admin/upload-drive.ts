@@ -1,6 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
 
 const CATEGORIES = ["short_suggestions", "suggestions", "materials", "books", "live_classes"] as const;
 type Category = typeof CATEGORIES[number];
@@ -20,50 +18,17 @@ function json(data: unknown, init?: ResponseInit) {
   });
 }
 
-function createSupabaseFetch(supabaseKey: string): typeof fetch {
-  return (input, init) => {
-    const headers = new Headers(
-      typeof Request !== "undefined" && input instanceof Request ? input.headers : undefined,
-    );
-    if (init?.headers) new Headers(init.headers).forEach((value, key) => headers.set(key, value));
-    if (
-      (supabaseKey.startsWith("sb_publishable_") || supabaseKey.startsWith("sb_secret_")) &&
-      headers.get("Authorization") === `Bearer ${supabaseKey}`
-    ) {
-      headers.delete("Authorization");
-    }
-    headers.set("apikey", supabaseKey);
-    return fetch(input, { ...init, headers });
-  };
-}
-
-function getAuthedSupabase(request: Request) {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) throw new Error("Supabase server configuration missing");
-
+async function ensureAdmin(request: Request) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const authHeader = request.headers.get("authorization") ?? "";
   if (!authHeader.startsWith("Bearer ")) throw new Error("Unauthorized");
   const token = authHeader.replace("Bearer ", "").trim();
   if (!token || token.split(".").length !== 3) throw new Error("Unauthorized");
 
-  return createClient<Database>(url, key, {
-    global: {
-      fetch: createSupabaseFetch(key),
-      headers: { Authorization: `Bearer ${token}` },
-    },
-    auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
-  });
-}
-
-async function ensureAdmin(request: Request) {
-  const supabase = getAuthedSupabase(request);
-  const authHeader = request.headers.get("authorization") ?? "";
-  const token = authHeader.replace("Bearer ", "").trim();
-  const { data: userData, error: userError } = await supabase.auth.getUser(token);
+  const { data: userData, error: userError } = await supabaseAdmin.auth.getUser(token);
   if (userError || !userData?.user?.id) throw new Error("Unauthorized");
 
-  const { data: isAdmin, error: roleError } = await supabase.rpc("has_role", {
+  const { data: isAdmin, error: roleError } = await supabaseAdmin.rpc("has_role", {
     _user_id: userData.user.id,
     _role: "admin",
   });

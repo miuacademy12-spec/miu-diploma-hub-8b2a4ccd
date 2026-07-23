@@ -55,15 +55,26 @@ export const adminUploadDriveFile = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     await ensureAdmin(context.supabase, context.userId);
-    const folderId = await getCategoryFolderId(data.category);
-    const { uploadToDrive } = await import("./drive.server");
+    const { uploadToDrive, uploadToSupabaseFallback } = await import("./drive.server");
     const bytes = new Uint8Array(await data.file.arrayBuffer());
-    const uploaded = await uploadToDrive({
-      folderId,
-      name: data.file.name,
-      mimeType: data.file.type || "application/octet-stream",
-      data: bytes,
-    });
+    let uploaded;
+    try {
+      const folderId = await getCategoryFolderId(data.category);
+      uploaded = await uploadToDrive({
+        folderId,
+        name: data.file.name,
+        mimeType: data.file.type || "application/octet-stream",
+        data: bytes,
+      });
+    } catch (driveError: any) {
+      console.warn(`[Drive upload failed, falling back to Supabase] ${driveError.message}`);
+      uploaded = await uploadToSupabaseFallback({
+        bucket: data.category,
+        name: data.file.name,
+        mimeType: data.file.type || "application/octet-stream",
+        data: bytes,
+      });
+    }
     return {
       drive_file_id: uploaded.id,
       original_filename: uploaded.name,

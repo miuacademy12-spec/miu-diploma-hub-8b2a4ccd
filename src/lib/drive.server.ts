@@ -124,13 +124,15 @@ export async function streamDriveFile(fileId: string): Promise<Response> {
 export async function deleteDriveFile(fileId: string): Promise<void> {
   if (fileId.startsWith("sp:")) {
     const path = fileId.replace("sp:", "");
-    const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-    const deleteUrl = `${supabaseUrl}/storage/v1/object/${path}`;
-    await fetch(deleteUrl, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${supabaseKey}`, apikey: supabaseKey ?? "" },
-    });
+    const parts = path.split("/");
+    const bucket = parts[0];
+    const filename = parts.slice(1).join("/");
+    
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.storage.from(bucket).remove([filename]);
+    if (error) {
+      console.warn(`[Supabase Storage] Failed to delete file ${path}: ${error.message}`);
+    }
     return;
   }
   await driveFetch(`/drive/v3/files/${fileId}`, { method: "DELETE" });

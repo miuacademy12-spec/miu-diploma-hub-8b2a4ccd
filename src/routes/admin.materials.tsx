@@ -465,12 +465,14 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <h4 className="text-xs md:text-sm font-bold text-slate-900 truncate">{fileMeta.original_filename}</h4>
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">✓ Drive Saved</span>
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                          {fileMeta.drive_file_id?.startsWith("sp:") ? "✓ Cloud Saved" : "✓ Drive Saved"}
+                        </span>
                       </div>
                       <div className="text-[11px] text-slate-500 mt-0.5 flex flex-wrap items-center gap-2 font-mono">
                         <span>সাইজ: {fileMeta.file_size_kb ? `${(fileMeta.file_size_kb / 1024).toFixed(2)} MB` : "—"}</span>
                         <span>•</span>
-                        <span>ID: {String(fileMeta.drive_file_id).slice(0, 16)}…</span>
+                        <span>ID: {String(fileMeta.drive_file_id).replace("sp:", "").slice(0, 16)}…</span>
                       </div>
                     </div>
                   </div>

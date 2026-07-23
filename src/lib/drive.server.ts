@@ -204,5 +204,56 @@ export async function getDriveFilesList(): Promise<{
   }
 }
 
+export async function uploadToSupabaseFallback(opts: {
+  bucket: string;
+  name: string;
+  mimeType: string;
+  data: Uint8Array;
+}): Promise<{ id: string; name: string; size: number }> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  
+  // Ensure the bucket name is valid for Supabase Storage (lowercase, alphanumeric, hyphens)
+  const bucketName = opts.bucket.toLowerCase().replace(/[^a-z0-9-]/g, "-");
+  
+  // Ensure bucket exists
+  try {
+    const { data: buckets } = await supabaseAdmin.storage.listBuckets();
+    const bucketExists = buckets?.some(b => b.name === bucketName);
+    
+    if (!bucketExists) {
+      const { error: createError } = await supabaseAdmin.storage.createBucket(bucketName, {
+        public: true,
+        fileSizeLimit: 52428800 // 50MB
+      });
+      if (createError) {
+        throw new Error(`Failed to create fallback storage bucket: ${createError.message}`);
+      }
+    }
+  } catch (err: any) {
+    console.warn(`[Supabase Storage] Error checking/creating bucket: ${err?.message}`);
+  }
+
+  // Generate a unique file name to avoid collisions
+  const sanitizedOriginalName = opts.name.replace(/[^a-zA-Z0-9.-]/g, "_");
+  const uniqueName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}-${sanitizedOriginalName}`;
+  
+  const { data, error } = await supabaseAdmin.storage
+    .from(bucketName)
+    .upload(uniqueName, opts.data, {
+      contentType: opts.mimeType,
+      upsert: true
+    });
+
+  if (error) {
+    throw new Error(`Fallback upload to Supabase Storage failed: ${error.message}`);
+  }
+
+  return {
+    id: `sp:${bucketName}/${uniqueName}`,
+    name: opts.name,
+    size: opts.data.length
+  };
+}
+
 
 

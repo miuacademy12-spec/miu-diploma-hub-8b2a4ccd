@@ -10,21 +10,8 @@ async function ensureAdmin(supabase: any, userId: string) {
 /* ---------------- Public reads ---------------- */
 
 export const listDepartments = createServerFn({ method: "GET" }).handler(async () => {
-  const { createClient } = await import("@supabase/supabase-js");
-  const url = process.env.SUPABASE_URL!;
-  const key = process.env.SUPABASE_PUBLISHABLE_KEY!;
-  const client = createClient(url, key, {
-    auth: { persistSession: false },
-    global: {
-      fetch: (input, init) => {
-        const h = new Headers(init?.headers);
-        if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
-        h.set("apikey", key);
-        return fetch(input, { ...init, headers: h });
-      },
-    },
-  });
-  const { data, error } = await client
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
     .from("departments")
     .select("id, code, name_bn, name_en, sort_order")
     .eq("is_active", true)
@@ -39,21 +26,8 @@ export const listSubjects = createServerFn({ method: "POST" })
     semester: z.number().int().min(1).max(8).optional(),
   }).parse(input))
   .handler(async ({ data }) => {
-    const { createClient } = await import("@supabase/supabase-js");
-    const url = process.env.SUPABASE_URL!;
-    const key = process.env.SUPABASE_PUBLISHABLE_KEY!;
-    const client = createClient(url, key, {
-      auth: { persistSession: false },
-      global: {
-        fetch: (input, init) => {
-          const h = new Headers(init?.headers);
-          if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
-          h.set("apikey", key);
-          return fetch(input, { ...init, headers: h });
-        },
-      },
-    });
-    let q = client.from("subjects").select("id, department_id, subject_code, name_bn, name_en, semester, sort_order")
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    let q = (supabaseAdmin as any).from("subjects").select("id, department_id, subject_code, name_bn, name_en, semester, sort_order")
       .eq("is_active", true);
     if (data.department_id) q = q.eq("department_id", data.department_id);
     if (data.semester) q = q.eq("semester", data.semester);
@@ -83,28 +57,14 @@ export const getMyProfile = createServerFn({ method: "GET" })
     return data;
   });
 
-/* Public list of suggestions filtered by semester + optional department */
 export const listSuggestions = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => z.object({
     semester: z.number().int().min(1).max(8),
     department_id: z.string().uuid().optional(),
   }).parse(input))
   .handler(async ({ data }) => {
-    const { createClient } = await import("@supabase/supabase-js");
-    const url = process.env.SUPABASE_URL!;
-    const key = process.env.SUPABASE_PUBLISHABLE_KEY!;
-    const client = createClient(url, key, {
-      auth: { persistSession: false },
-      global: {
-        fetch: (input, init) => {
-          const h = new Headers(init?.headers);
-          if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
-          h.set("apikey", key);
-          return fetch(input, { ...init, headers: h });
-        },
-      },
-    });
-    let q = (client as any).from("short_suggestions").select(
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    let q = (supabaseAdmin as any).from("short_suggestions").select(
       "id, title, description, cover_image_url, drive_file_id, semester_num, department_id, subject_id, subjects(id, name_bn, subject_code), sort_order"
     ).eq("is_active", true).eq("is_published", true).eq("semester_num", data.semester);
     if (data.department_id) q = q.eq("department_id", data.department_id);

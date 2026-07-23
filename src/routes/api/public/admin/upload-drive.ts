@@ -118,15 +118,28 @@ export const Route = createFileRoute("/api/public/admin/upload-drive")({
             return json({ error: "File must be less than 20MB" }, { status: 400 });
           }
 
-          const folderId = await getCategoryFolderId(category as Category);
-          const { uploadToDrive } = await import("@/lib/drive.server");
+          const { uploadToDrive, uploadToSupabaseFallback } = await import("@/lib/drive.server");
           const bytes = new Uint8Array(await file.arrayBuffer());
-          const uploaded = await uploadToDrive({
-            folderId,
-            name: file.name,
-            mimeType: file.type || "application/octet-stream",
-            data: bytes,
-          });
+          
+          let uploaded;
+          try {
+            const folderId = await getCategoryFolderId(category as Category);
+            uploaded = await uploadToDrive({
+              folderId,
+              name: file.name,
+              mimeType: file.type || "application/octet-stream",
+              data: bytes,
+            });
+          } catch (driveError: any) {
+            console.warn(`[Drive upload failed, falling back to Supabase] ${driveError.message}`);
+            // Fallback to Supabase Storage
+            uploaded = await uploadToSupabaseFallback({
+              bucket: category,
+              name: file.name,
+              mimeType: file.type || "application/octet-stream",
+              data: bytes,
+            });
+          }
 
           return json({
             drive_file_id: uploaded.id,

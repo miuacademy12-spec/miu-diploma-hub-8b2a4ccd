@@ -9,50 +9,46 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as SuggestionsSemesterRouteImport } from './routes/suggestions.$semester'
-import { Route as SemesterSemesterRouteImport } from './routes/semester.$semester'
-import { Route as AdminUsersRouteImport } from './routes/admin.users'
-import { Route as AdminTeachersRouteImport } from './routes/admin.teachers'
-import { Route as AdminSuggestionsRouteImport } from './routes/admin.suggestions'
-import { Route as AdminSubjectsRouteImport } from './routes/admin.subjects'
-import { Route as AdminStudentsRouteImport } from './routes/admin.students'
-import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
-import { Route as AdminProgramsRouteImport } from './routes/admin.programs'
-import { Route as AdminNoticesRouteImport } from './routes/admin.notices'
-import { Route as AdminMediaRouteImport } from './routes/admin.media'
-import { Route as AdminMaterialsRouteImport } from './routes/admin.materials'
-import { Route as AdminLiveClassesRouteImport } from './routes/admin.live-classes'
-import { Route as AdminFeaturesRouteImport } from './routes/admin.features'
-import { Route as AdminExamsRouteImport } from './routes/admin.exams'
-import { Route as AdminEnrollmentsRouteImport } from './routes/admin.enrollments'
-import { Route as AdminBooksRouteImport } from './routes/admin.books'
-import { Route as AdminBlogRouteImport } from './routes/admin.blog'
-import { Route as AdminBannersRouteImport } from './routes/admin.banners'
 import { Route as AdminAiRouteImport } from './routes/admin.ai'
+import { Route as AdminBannersRouteImport } from './routes/admin.banners'
+import { Route as AdminBlogRouteImport } from './routes/admin.blog'
+import { Route as AdminBooksRouteImport } from './routes/admin.books'
+import { Route as AdminDriveRouteImport } from './routes/admin.drive'
+import { Route as AdminEnrollmentsRouteImport } from './routes/admin.enrollments'
+import { Route as AdminExamsRouteImport } from './routes/admin.exams'
+import { Route as AdminFeaturesRouteImport } from './routes/admin.features'
+import { Route as AdminLiveClassesRouteImport } from './routes/admin.live-classes'
+import { Route as AdminMaterialsRouteImport } from './routes/admin.materials'
+import { Route as AdminMediaRouteImport } from './routes/admin.media'
+import { Route as AdminNoticesRouteImport } from './routes/admin.notices'
+import { Route as AdminProgramsRouteImport } from './routes/admin.programs'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminStudentsRouteImport } from './routes/admin.students'
+import { Route as AdminSubjectsRouteImport } from './routes/admin.subjects'
+import { Route as AdminSuggestionsRouteImport } from './routes/admin.suggestions'
+import { Route as AdminTeachersRouteImport } from './routes/admin.teachers'
+import { Route as AdminUsersRouteImport } from './routes/admin.users'
+import { Route as SemesterSemesterRouteImport } from './routes/semester.$semester'
+import { Route as SuggestionsSemesterRouteImport } from './routes/suggestions.$semester'
 import { Route as AdminSettingsIndexRouteImport } from './routes/admin.settings.index'
-import { Route as ApiPublicDownloadRouteImport } from './routes/api/public/download'
-import { Route as AdminSettingsThemeRouteImport } from './routes/admin.settings.theme'
-import { Route as AdminSettingsSeoRouteImport } from './routes/admin.settings.seo'
-import { Route as AdminSettingsHeaderRouteImport } from './routes/admin.settings.header'
-import { Route as AdminSettingsFooterRouteImport } from './routes/admin.settings.footer'
 import { Route as AdminSettingsBannersRouteImport } from './routes/admin.settings.banners'
-import { Route as ApiPublicHeroBannerIdRouteImport } from './routes/api/public/hero-banner.$id'
-import { Route as ApiPublicBannerImageIdRouteImport } from './routes/api/public/banner-image.$id'
+import { Route as AdminSettingsFooterRouteImport } from './routes/admin.settings.footer'
+import { Route as AdminSettingsHeaderRouteImport } from './routes/admin.settings.header'
+import { Route as AdminSettingsSeoRouteImport } from './routes/admin.settings.seo'
+import { Route as AdminSettingsThemeRouteImport } from './routes/admin.settings.theme'
+import { Route as ApiPublicDownloadRouteImport } from './routes/api/public/download'
 import { Route as ApiPublicAdminUploadDriveRouteImport } from './routes/api/public/admin/upload-drive'
+import { Route as ApiPublicBannerImageIdRouteImport } from './routes/api/public/banner-image.$id'
+import { Route as ApiPublicHeroBannerIdRouteImport } from './routes/api/public/hero-banner.$id'
 
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -60,9 +56,14 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -70,94 +71,9 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
-const SuggestionsSemesterRoute = SuggestionsSemesterRouteImport.update({
-  id: '/suggestions/$semester',
-  path: '/suggestions/$semester',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SemesterSemesterRoute = SemesterSemesterRouteImport.update({
-  id: '/semester/$semester',
-  path: '/semester/$semester',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminUsersRoute = AdminUsersRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminTeachersRoute = AdminTeachersRouteImport.update({
-  id: '/teachers',
-  path: '/teachers',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSuggestionsRoute = AdminSuggestionsRouteImport.update({
-  id: '/suggestions',
-  path: '/suggestions',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSubjectsRoute = AdminSubjectsRouteImport.update({
-  id: '/subjects',
-  path: '/subjects',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminStudentsRoute = AdminStudentsRouteImport.update({
-  id: '/students',
-  path: '/students',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSettingsRoute = AdminSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminProgramsRoute = AdminProgramsRouteImport.update({
-  id: '/programs',
-  path: '/programs',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminNoticesRoute = AdminNoticesRouteImport.update({
-  id: '/notices',
-  path: '/notices',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminMediaRoute = AdminMediaRouteImport.update({
-  id: '/media',
-  path: '/media',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminMaterialsRoute = AdminMaterialsRouteImport.update({
-  id: '/materials',
-  path: '/materials',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLiveClassesRoute = AdminLiveClassesRouteImport.update({
-  id: '/live-classes',
-  path: '/live-classes',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminFeaturesRoute = AdminFeaturesRouteImport.update({
-  id: '/features',
-  path: '/features',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminExamsRoute = AdminExamsRouteImport.update({
-  id: '/exams',
-  path: '/exams',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminEnrollmentsRoute = AdminEnrollmentsRouteImport.update({
-  id: '/enrollments',
-  path: '/enrollments',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminBooksRoute = AdminBooksRouteImport.update({
-  id: '/books',
-  path: '/books',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminBlogRoute = AdminBlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
+const AdminAiRoute = AdminAiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminBannersRoute = AdminBannersRouteImport.update({
@@ -165,39 +81,104 @@ const AdminBannersRoute = AdminBannersRouteImport.update({
   path: '/banners',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminAiRoute = AdminAiRouteImport.update({
-  id: '/ai',
-  path: '/ai',
+const AdminBlogRoute = AdminBlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => AdminRoute,
+} as any)
+const AdminBooksRoute = AdminBooksRouteImport.update({
+  id: '/books',
+  path: '/books',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDriveRoute = AdminDriveRouteImport.update({
+  id: '/drive',
+  path: '/drive',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEnrollmentsRoute = AdminEnrollmentsRouteImport.update({
+  id: '/enrollments',
+  path: '/enrollments',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminExamsRoute = AdminExamsRouteImport.update({
+  id: '/exams',
+  path: '/exams',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFeaturesRoute = AdminFeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLiveClassesRoute = AdminLiveClassesRouteImport.update({
+  id: '/live-classes',
+  path: '/live-classes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMaterialsRoute = AdminMaterialsRouteImport.update({
+  id: '/materials',
+  path: '/materials',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMediaRoute = AdminMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminNoticesRoute = AdminNoticesRouteImport.update({
+  id: '/notices',
+  path: '/notices',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProgramsRoute = AdminProgramsRouteImport.update({
+  id: '/programs',
+  path: '/programs',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStudentsRoute = AdminStudentsRouteImport.update({
+  id: '/students',
+  path: '/students',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSubjectsRoute = AdminSubjectsRouteImport.update({
+  id: '/subjects',
+  path: '/subjects',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSuggestionsRoute = AdminSuggestionsRouteImport.update({
+  id: '/suggestions',
+  path: '/suggestions',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTeachersRoute = AdminTeachersRouteImport.update({
+  id: '/teachers',
+  path: '/teachers',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const SemesterSemesterRoute = SemesterSemesterRouteImport.update({
+  id: '/semester/$semester',
+  path: '/semester/$semester',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuggestionsSemesterRoute = SuggestionsSemesterRouteImport.update({
+  id: '/suggestions/$semester',
+  path: '/suggestions/$semester',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminSettingsIndexRoute = AdminSettingsIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AdminSettingsRoute,
-} as any)
-const ApiPublicDownloadRoute = ApiPublicDownloadRouteImport.update({
-  id: '/api/public/download',
-  path: '/api/public/download',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminSettingsThemeRoute = AdminSettingsThemeRouteImport.update({
-  id: '/theme',
-  path: '/theme',
-  getParentRoute: () => AdminSettingsRoute,
-} as any)
-const AdminSettingsSeoRoute = AdminSettingsSeoRouteImport.update({
-  id: '/seo',
-  path: '/seo',
-  getParentRoute: () => AdminSettingsRoute,
-} as any)
-const AdminSettingsHeaderRoute = AdminSettingsHeaderRouteImport.update({
-  id: '/header',
-  path: '/header',
-  getParentRoute: () => AdminSettingsRoute,
-} as any)
-const AdminSettingsFooterRoute = AdminSettingsFooterRouteImport.update({
-  id: '/footer',
-  path: '/footer',
   getParentRoute: () => AdminSettingsRoute,
 } as any)
 const AdminSettingsBannersRoute = AdminSettingsBannersRouteImport.update({
@@ -205,14 +186,29 @@ const AdminSettingsBannersRoute = AdminSettingsBannersRouteImport.update({
   path: '/banners',
   getParentRoute: () => AdminSettingsRoute,
 } as any)
-const ApiPublicHeroBannerIdRoute = ApiPublicHeroBannerIdRouteImport.update({
-  id: '/api/public/hero-banner/$id',
-  path: '/api/public/hero-banner/$id',
-  getParentRoute: () => rootRouteImport,
+const AdminSettingsFooterRoute = AdminSettingsFooterRouteImport.update({
+  id: '/footer',
+  path: '/footer',
+  getParentRoute: () => AdminSettingsRoute,
 } as any)
-const ApiPublicBannerImageIdRoute = ApiPublicBannerImageIdRouteImport.update({
-  id: '/api/public/banner-image/$id',
-  path: '/api/public/banner-image/$id',
+const AdminSettingsHeaderRoute = AdminSettingsHeaderRouteImport.update({
+  id: '/header',
+  path: '/header',
+  getParentRoute: () => AdminSettingsRoute,
+} as any)
+const AdminSettingsSeoRoute = AdminSettingsSeoRouteImport.update({
+  id: '/seo',
+  path: '/seo',
+  getParentRoute: () => AdminSettingsRoute,
+} as any)
+const AdminSettingsThemeRoute = AdminSettingsThemeRouteImport.update({
+  id: '/theme',
+  path: '/theme',
+  getParentRoute: () => AdminSettingsRoute,
+} as any)
+const ApiPublicDownloadRoute = ApiPublicDownloadRouteImport.update({
+  id: '/api/public/download',
+  path: '/api/public/download',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicAdminUploadDriveRoute =
@@ -221,6 +217,16 @@ const ApiPublicAdminUploadDriveRoute =
     path: '/api/public/admin/upload-drive',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicBannerImageIdRoute = ApiPublicBannerImageIdRouteImport.update({
+  id: '/api/public/banner-image/$id',
+  path: '/api/public/banner-image/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHeroBannerIdRoute = ApiPublicHeroBannerIdRouteImport.update({
+  id: '/api/public/hero-banner/$id',
+  path: '/api/public/hero-banner/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -231,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/admin/banners': typeof AdminBannersRoute
   '/admin/blog': typeof AdminBlogRoute
   '/admin/books': typeof AdminBooksRoute
+  '/admin/drive': typeof AdminDriveRoute
   '/admin/enrollments': typeof AdminEnrollmentsRoute
   '/admin/exams': typeof AdminExamsRoute
   '/admin/features': typeof AdminFeaturesRoute
@@ -267,6 +274,7 @@ export interface FileRoutesByTo {
   '/admin/banners': typeof AdminBannersRoute
   '/admin/blog': typeof AdminBlogRoute
   '/admin/books': typeof AdminBooksRoute
+  '/admin/drive': typeof AdminDriveRoute
   '/admin/enrollments': typeof AdminEnrollmentsRoute
   '/admin/exams': typeof AdminExamsRoute
   '/admin/features': typeof AdminFeaturesRoute
@@ -304,6 +312,7 @@ export interface FileRoutesById {
   '/admin/banners': typeof AdminBannersRoute
   '/admin/blog': typeof AdminBlogRoute
   '/admin/books': typeof AdminBooksRoute
+  '/admin/drive': typeof AdminDriveRoute
   '/admin/enrollments': typeof AdminEnrollmentsRoute
   '/admin/exams': typeof AdminExamsRoute
   '/admin/features': typeof AdminFeaturesRoute
@@ -343,6 +352,7 @@ export interface FileRouteTypes {
     | '/admin/banners'
     | '/admin/blog'
     | '/admin/books'
+    | '/admin/drive'
     | '/admin/enrollments'
     | '/admin/exams'
     | '/admin/features'
@@ -379,6 +389,7 @@ export interface FileRouteTypes {
     | '/admin/banners'
     | '/admin/blog'
     | '/admin/books'
+    | '/admin/drive'
     | '/admin/enrollments'
     | '/admin/exams'
     | '/admin/features'
@@ -415,6 +426,7 @@ export interface FileRouteTypes {
     | '/admin/banners'
     | '/admin/blog'
     | '/admin/books'
+    | '/admin/drive'
     | '/admin/enrollments'
     | '/admin/exams'
     | '/admin/features'
@@ -459,18 +471,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -480,11 +485,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -494,130 +506,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/suggestions/$semester': {
-      id: '/suggestions/$semester'
-      path: '/suggestions/$semester'
-      fullPath: '/suggestions/$semester'
-      preLoaderRoute: typeof SuggestionsSemesterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/semester/$semester': {
-      id: '/semester/$semester'
-      path: '/semester/$semester'
-      fullPath: '/semester/$semester'
-      preLoaderRoute: typeof SemesterSemesterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/users': {
-      id: '/admin/users'
-      path: '/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof AdminUsersRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/teachers': {
-      id: '/admin/teachers'
-      path: '/teachers'
-      fullPath: '/admin/teachers'
-      preLoaderRoute: typeof AdminTeachersRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/suggestions': {
-      id: '/admin/suggestions'
-      path: '/suggestions'
-      fullPath: '/admin/suggestions'
-      preLoaderRoute: typeof AdminSuggestionsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/subjects': {
-      id: '/admin/subjects'
-      path: '/subjects'
-      fullPath: '/admin/subjects'
-      preLoaderRoute: typeof AdminSubjectsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/students': {
-      id: '/admin/students'
-      path: '/students'
-      fullPath: '/admin/students'
-      preLoaderRoute: typeof AdminStudentsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/settings': {
-      id: '/admin/settings'
-      path: '/settings'
-      fullPath: '/admin/settings'
-      preLoaderRoute: typeof AdminSettingsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/programs': {
-      id: '/admin/programs'
-      path: '/programs'
-      fullPath: '/admin/programs'
-      preLoaderRoute: typeof AdminProgramsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/notices': {
-      id: '/admin/notices'
-      path: '/notices'
-      fullPath: '/admin/notices'
-      preLoaderRoute: typeof AdminNoticesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/media': {
-      id: '/admin/media'
-      path: '/media'
-      fullPath: '/admin/media'
-      preLoaderRoute: typeof AdminMediaRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/materials': {
-      id: '/admin/materials'
-      path: '/materials'
-      fullPath: '/admin/materials'
-      preLoaderRoute: typeof AdminMaterialsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/live-classes': {
-      id: '/admin/live-classes'
-      path: '/live-classes'
-      fullPath: '/admin/live-classes'
-      preLoaderRoute: typeof AdminLiveClassesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/features': {
-      id: '/admin/features'
-      path: '/features'
-      fullPath: '/admin/features'
-      preLoaderRoute: typeof AdminFeaturesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/exams': {
-      id: '/admin/exams'
-      path: '/exams'
-      fullPath: '/admin/exams'
-      preLoaderRoute: typeof AdminExamsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/enrollments': {
-      id: '/admin/enrollments'
-      path: '/enrollments'
-      fullPath: '/admin/enrollments'
-      preLoaderRoute: typeof AdminEnrollmentsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/books': {
-      id: '/admin/books'
-      path: '/books'
-      fullPath: '/admin/books'
-      preLoaderRoute: typeof AdminBooksRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/blog': {
-      id: '/admin/blog'
-      path: '/blog'
-      fullPath: '/admin/blog'
-      preLoaderRoute: typeof AdminBlogRouteImport
+    '/admin/ai': {
+      id: '/admin/ai'
+      path: '/ai'
+      fullPath: '/admin/ai'
+      preLoaderRoute: typeof AdminAiRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/banners': {
@@ -627,53 +520,144 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminBannersRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/ai': {
-      id: '/admin/ai'
-      path: '/ai'
-      fullPath: '/admin/ai'
-      preLoaderRoute: typeof AdminAiRouteImport
+    '/admin/blog': {
+      id: '/admin/blog'
+      path: '/blog'
+      fullPath: '/admin/blog'
+      preLoaderRoute: typeof AdminBlogRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/admin/books': {
+      id: '/admin/books'
+      path: '/books'
+      fullPath: '/admin/books'
+      preLoaderRoute: typeof AdminBooksRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/drive': {
+      id: '/admin/drive'
+      path: '/drive'
+      fullPath: '/admin/drive'
+      preLoaderRoute: typeof AdminDriveRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/enrollments': {
+      id: '/admin/enrollments'
+      path: '/enrollments'
+      fullPath: '/admin/enrollments'
+      preLoaderRoute: typeof AdminEnrollmentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/exams': {
+      id: '/admin/exams'
+      path: '/exams'
+      fullPath: '/admin/exams'
+      preLoaderRoute: typeof AdminExamsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/features': {
+      id: '/admin/features'
+      path: '/features'
+      fullPath: '/admin/features'
+      preLoaderRoute: typeof AdminFeaturesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/live-classes': {
+      id: '/admin/live-classes'
+      path: '/live-classes'
+      fullPath: '/admin/live-classes'
+      preLoaderRoute: typeof AdminLiveClassesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/materials': {
+      id: '/admin/materials'
+      path: '/materials'
+      fullPath: '/admin/materials'
+      preLoaderRoute: typeof AdminMaterialsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/media': {
+      id: '/admin/media'
+      path: '/media'
+      fullPath: '/admin/media'
+      preLoaderRoute: typeof AdminMediaRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/notices': {
+      id: '/admin/notices'
+      path: '/notices'
+      fullPath: '/admin/notices'
+      preLoaderRoute: typeof AdminNoticesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/programs': {
+      id: '/admin/programs'
+      path: '/programs'
+      fullPath: '/admin/programs'
+      preLoaderRoute: typeof AdminProgramsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/students': {
+      id: '/admin/students'
+      path: '/students'
+      fullPath: '/admin/students'
+      preLoaderRoute: typeof AdminStudentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/subjects': {
+      id: '/admin/subjects'
+      path: '/subjects'
+      fullPath: '/admin/subjects'
+      preLoaderRoute: typeof AdminSubjectsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/suggestions': {
+      id: '/admin/suggestions'
+      path: '/suggestions'
+      fullPath: '/admin/suggestions'
+      preLoaderRoute: typeof AdminSuggestionsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/teachers': {
+      id: '/admin/teachers'
+      path: '/teachers'
+      fullPath: '/admin/teachers'
+      preLoaderRoute: typeof AdminTeachersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/semester/$semester': {
+      id: '/semester/$semester'
+      path: '/semester/$semester'
+      fullPath: '/semester/$semester'
+      preLoaderRoute: typeof SemesterSemesterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/suggestions/$semester': {
+      id: '/suggestions/$semester'
+      path: '/suggestions/$semester'
+      fullPath: '/suggestions/$semester'
+      preLoaderRoute: typeof SuggestionsSemesterRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/settings/': {
       id: '/admin/settings/'
       path: '/'
       fullPath: '/admin/settings/'
       preLoaderRoute: typeof AdminSettingsIndexRouteImport
-      parentRoute: typeof AdminSettingsRoute
-    }
-    '/api/public/download': {
-      id: '/api/public/download'
-      path: '/api/public/download'
-      fullPath: '/api/public/download'
-      preLoaderRoute: typeof ApiPublicDownloadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/settings/theme': {
-      id: '/admin/settings/theme'
-      path: '/theme'
-      fullPath: '/admin/settings/theme'
-      preLoaderRoute: typeof AdminSettingsThemeRouteImport
-      parentRoute: typeof AdminSettingsRoute
-    }
-    '/admin/settings/seo': {
-      id: '/admin/settings/seo'
-      path: '/seo'
-      fullPath: '/admin/settings/seo'
-      preLoaderRoute: typeof AdminSettingsSeoRouteImport
-      parentRoute: typeof AdminSettingsRoute
-    }
-    '/admin/settings/header': {
-      id: '/admin/settings/header'
-      path: '/header'
-      fullPath: '/admin/settings/header'
-      preLoaderRoute: typeof AdminSettingsHeaderRouteImport
-      parentRoute: typeof AdminSettingsRoute
-    }
-    '/admin/settings/footer': {
-      id: '/admin/settings/footer'
-      path: '/footer'
-      fullPath: '/admin/settings/footer'
-      preLoaderRoute: typeof AdminSettingsFooterRouteImport
       parentRoute: typeof AdminSettingsRoute
     }
     '/admin/settings/banners': {
@@ -683,11 +667,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSettingsBannersRouteImport
       parentRoute: typeof AdminSettingsRoute
     }
-    '/api/public/hero-banner/$id': {
-      id: '/api/public/hero-banner/$id'
-      path: '/api/public/hero-banner/$id'
-      fullPath: '/api/public/hero-banner/$id'
-      preLoaderRoute: typeof ApiPublicHeroBannerIdRouteImport
+    '/admin/settings/footer': {
+      id: '/admin/settings/footer'
+      path: '/footer'
+      fullPath: '/admin/settings/footer'
+      preLoaderRoute: typeof AdminSettingsFooterRouteImport
+      parentRoute: typeof AdminSettingsRoute
+    }
+    '/admin/settings/header': {
+      id: '/admin/settings/header'
+      path: '/header'
+      fullPath: '/admin/settings/header'
+      preLoaderRoute: typeof AdminSettingsHeaderRouteImport
+      parentRoute: typeof AdminSettingsRoute
+    }
+    '/admin/settings/seo': {
+      id: '/admin/settings/seo'
+      path: '/seo'
+      fullPath: '/admin/settings/seo'
+      preLoaderRoute: typeof AdminSettingsSeoRouteImport
+      parentRoute: typeof AdminSettingsRoute
+    }
+    '/admin/settings/theme': {
+      id: '/admin/settings/theme'
+      path: '/theme'
+      fullPath: '/admin/settings/theme'
+      preLoaderRoute: typeof AdminSettingsThemeRouteImport
+      parentRoute: typeof AdminSettingsRoute
+    }
+    '/api/public/download': {
+      id: '/api/public/download'
+      path: '/api/public/download'
+      fullPath: '/api/public/download'
+      preLoaderRoute: typeof ApiPublicDownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/upload-drive': {
+      id: '/api/public/admin/upload-drive'
+      path: '/api/public/admin/upload-drive'
+      fullPath: '/api/public/admin/upload-drive'
+      preLoaderRoute: typeof ApiPublicAdminUploadDriveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/banner-image/$id': {
@@ -697,11 +716,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBannerImageIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/admin/upload-drive': {
-      id: '/api/public/admin/upload-drive'
-      path: '/api/public/admin/upload-drive'
-      fullPath: '/api/public/admin/upload-drive'
-      preLoaderRoute: typeof ApiPublicAdminUploadDriveRouteImport
+    '/api/public/hero-banner/$id': {
+      id: '/api/public/hero-banner/$id'
+      path: '/api/public/hero-banner/$id'
+      fullPath: '/api/public/hero-banner/$id'
+      preLoaderRoute: typeof ApiPublicHeroBannerIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -734,6 +753,7 @@ interface AdminRouteChildren {
   AdminBannersRoute: typeof AdminBannersRoute
   AdminBlogRoute: typeof AdminBlogRoute
   AdminBooksRoute: typeof AdminBooksRoute
+  AdminDriveRoute: typeof AdminDriveRoute
   AdminEnrollmentsRoute: typeof AdminEnrollmentsRoute
   AdminExamsRoute: typeof AdminExamsRoute
   AdminFeaturesRoute: typeof AdminFeaturesRoute
@@ -756,6 +776,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminBannersRoute: AdminBannersRoute,
   AdminBlogRoute: AdminBlogRoute,
   AdminBooksRoute: AdminBooksRoute,
+  AdminDriveRoute: AdminDriveRoute,
   AdminEnrollmentsRoute: AdminEnrollmentsRoute,
   AdminExamsRoute: AdminExamsRoute,
   AdminFeaturesRoute: AdminFeaturesRoute,
@@ -790,3 +811,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

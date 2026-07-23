@@ -179,3 +179,19 @@ export const getDownloadUrl = createServerFn({ method: "POST" })
     const url = `/api/public/download?f=${encodeURIComponent(row.drive_file_id as string)}&e=${exp}&n=${encodeURIComponent(filename)}&s=${sig}`;
     return { url };
   });
+
+export const adminGetDriveStats = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await ensureAdmin(context.supabase, context.userId);
+    const { getDriveAccountInfo, getDriveFilesList } = await import("./drive.server");
+    const [account, filesRes] = await Promise.all([
+      getDriveAccountInfo(),
+      getDriveFilesList(),
+    ]);
+    return {
+      account,
+      files: filesRes.files,
+    };
+  });
+

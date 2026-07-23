@@ -6,7 +6,7 @@ import {
   Users, Video, FileText, FolderOpen, Bot, ClipboardList, UserSquare2,
   Megaphone, Newspaper, ImagePlus, PanelTop, PanelBottom, Search, Palette,
   ShieldCheck, Settings, Bell, ChevronDown, LogOut, User, ChevronLeft, Menu,
-  Plus, Download, Filter, Trash2, Edit3, MoreHorizontal,
+  Plus, Download, Filter, Trash2, Edit3, MoreHorizontal, HardDrive,
 } from "lucide-react";
 
 export type NavItem = { to: string; label: string; icon: any; gradient: string; glow: string };
@@ -31,6 +31,9 @@ export const NAV: { section: string; items: NavItem[] }[] = [
   { section: "কনটেন্ট", items: [
     { to: "/admin/features", label: "Feature Cards", icon: Sparkles, gradient: "from-amber-300 to-orange-500", glow: "251,191,36" },
     { to: "/admin/ai", label: "MIU Buddy (AI)", icon: Bot, gradient: "from-cyan-400 to-indigo-600", glow: "34,211,238" },
+  ]},
+  { section: "ক্লাউড স্টোরেজ", items: [
+    { to: "/admin/drive", label: "Google Drive Status", icon: HardDrive, gradient: "from-blue-400 to-indigo-600", glow: "59,130,246" },
   ]},
   { section: "পাবলিশিং", items: [
     { to: "/admin/notices", label: "Notices", icon: Megaphone, gradient: "from-rose-400 to-pink-600", glow: "251,113,133" },

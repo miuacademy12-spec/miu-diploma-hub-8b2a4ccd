@@ -85,12 +85,12 @@ function Dashboard() {
         supabase.from("notices").select("title, created_at").order("created_at", { ascending: false }).limit(3),
         supabase.from("teachers").select("name, created_at").order("created_at", { ascending: false }).limit(3),
       ]);
-      const acts: Activity[] = [];
-      (pn.data ?? []).forEach((r: any) => acts.push({ t: `নতুন enrollment: ${r.full_name || "একজন শিক্ষার্থী"}`, time: timeAgo(r.created_at), grad: "from-emerald-400 to-teal-600" }));
-      (ll.data ?? []).forEach((r: any) => acts.push({ t: `Live Class: ${r.title}`, time: timeAgo(r.created_at), grad: "from-rose-400 to-pink-600" }));
-      (nn.data ?? []).forEach((r: any) => acts.push({ t: `নোটিশ publish: ${r.title}`, time: timeAgo(r.created_at), grad: "from-amber-400 to-orange-500" }));
-      (tt.data ?? []).forEach((r: any) => acts.push({ t: `Teacher যোগ: ${r.name}`, time: timeAgo(r.created_at), grad: "from-violet-400 to-fuchsia-600" }));
-      acts.sort(() => 0); // keep order
+      const acts: Array<Activity & { rawTime: number }> = [];
+      (pn.data ?? []).forEach((r: any) => acts.push({ t: `নতুন enrollment: ${r.full_name || "একজন শিক্ষার্থী"}`, time: timeAgo(r.created_at), rawTime: new Date(r.created_at).getTime(), grad: "from-emerald-400 to-teal-600" }));
+      (ll.data ?? []).forEach((r: any) => acts.push({ t: `Live Class: ${r.title}`, time: timeAgo(r.created_at), rawTime: new Date(r.created_at).getTime(), grad: "from-rose-400 to-pink-600" }));
+      (nn.data ?? []).forEach((r: any) => acts.push({ t: `নোটিশ publish: ${r.title}`, time: timeAgo(r.created_at), rawTime: new Date(r.created_at).getTime(), grad: "from-amber-400 to-orange-500" }));
+      (tt.data ?? []).forEach((r: any) => acts.push({ t: `Teacher যোগ: ${r.name}`, time: timeAgo(r.created_at), rawTime: new Date(r.created_at).getTime(), grad: "from-violet-400 to-fuchsia-600" }));
+      acts.sort((a, b) => b.rawTime - a.rawTime);
       setActivity(acts.slice(0, 8));
 
       setLoading(false);

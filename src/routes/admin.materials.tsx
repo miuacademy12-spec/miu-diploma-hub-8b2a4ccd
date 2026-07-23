@@ -202,7 +202,9 @@ function MaterialsAdmin() {
                     <td className="px-4 py-3">{MATERIAL_TYPES.find((item) => item.value === row.file_type)?.label ?? row.file_type ?? "—"}</td>
                     <td className="px-4 py-3">
                       {row.drive_file_id
-                        ? <span className="text-xs font-semibold text-emerald-600 inline-flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> Drive</span>
+                        ? <span className="text-xs font-semibold text-emerald-600 inline-flex items-center gap-1">
+                            <CheckCircle2 className="w-3.5 h-3.5" /> {row.drive_file_id.startsWith("sp:") ? "Cloud" : "Drive"}
+                          </span>
                         : <span className="text-xs text-red-500">ফাইল নেই</span>}
                     </td>
                     <td className="px-4 py-3">

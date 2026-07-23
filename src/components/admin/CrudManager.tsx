@@ -310,7 +310,11 @@ function DriveUploadField({ value, filename, sizeKb, category, accept, onUploade
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 grid place-items-center text-white shadow"><FileCheck2 className="w-5 h-5" /></div>
             <div className="flex-1 min-w-0">
               <div className="text-sm font-semibold text-slate-800 truncate">{filename ?? "Uploaded"}</div>
-              <div className="text-[11px] text-slate-500">Drive ID: <span className="font-mono">{value.slice(0, 12)}…</span>{sizeKb ? ` • ${sizeKb} KB` : ""}</div>
+              <div className="text-[11px] text-slate-500">
+                {value.startsWith("sp:") ? "Storage Path: " : "Drive ID: "}
+                <span className="font-mono">{value.replace("sp:", "").slice(0, 12)}…</span>
+                {sizeKb ? ` • ${sizeKb} KB` : ""}
+              </div>
             </div>
             <button type="button" onClick={() => inputRef.current?.click()} className="text-xs font-semibold text-[oklch(0.6_0.22_258)] hover:underline">Replace</button>
           </div>

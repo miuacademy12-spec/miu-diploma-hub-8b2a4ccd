@@ -157,7 +157,9 @@ function SuggestionsAdmin() {
                     <td className="px-4 py-3">{r.semester_num ? SEM_LABEL[r.semester_num] : "—"}</td>
                     <td className="px-4 py-3">
                       {r.drive_file_id
-                        ? <span className="text-xs font-semibold text-emerald-600 inline-flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> Drive</span>
+                        ? <span className="text-xs font-semibold text-emerald-600 inline-flex items-center gap-1">
+                            <CheckCircle2 className="w-3.5 h-3.5" /> {r.drive_file_id.startsWith("sp:") ? "Cloud" : "Drive"}
+                          </span>
                         : <span className="text-xs text-slate-400">—</span>}
                     </td>
                     <td className="px-4 py-3">

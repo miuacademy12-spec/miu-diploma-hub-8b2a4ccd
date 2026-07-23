@@ -29,7 +29,9 @@ function Suggestions() {
         { key: "title", label: "Title" },
         { key: "semester", label: "পর্ব" },
         { key: "original_filename", label: "File", render: (r) => r.drive_file_id
-          ? <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600">✓ Drive</span>
+          ? <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600">
+              {r.drive_file_id.startsWith("sp:") ? "✓ Cloud" : "✓ Drive"}
+            </span>
           : <span className="text-xs text-slate-400">—</span> },
         { key: "is_active", label: "Status" },
       ]}

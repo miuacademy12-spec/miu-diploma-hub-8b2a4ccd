@@ -245,7 +245,7 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
   const [title, setTitle] = useState(value.title ?? "");
   const [description, setDescription] = useState(value.description ?? "");
   const [semester, setSemester] = useState<number>(value.semester_num ?? 1);
-  const [deptId, setDeptId] = useState(value.department_id ?? "");
+  const [deptId, setDeptId] = useState(value.department_id ?? (depts[0]?.id || ""));
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [subjectId, setSubjectId] = useState(value.subject_id ?? "");
   const [subjectSearch, setSubjectSearch] = useState("");
@@ -266,6 +266,7 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
   const [uploadProgress, setUploadProgress] = useState(0);
   const [saving, setSaving] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const coverInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     void (async () => {
@@ -293,6 +294,20 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
       return matchesSearch && matchesContext;
     });
   }, [subjects, subjectSearch, deptId, semester]);
+
+  function handleAiAutoGenerate() {
+    const typeObj = MATERIAL_TYPES.find((t) => t.value === materialType);
+    const typeName = typeObj?.label || "নোট";
+    const subjName = selectedSubject?.name_bn || "বিষয়ভিত্তিক";
+    const semName = SEM_LABEL[semester] || `${semester}ম পর্ব`;
+    
+    const generatedTitle = `${subjName} - পূর্ণাঙ্গ ${typeName} (${semName})`;
+    const generatedDesc = `বাংলাদেশ কারিগরি শিক্ষা বোর্ডের সিলেবাস অনুযায়ী ${semName}-এর ${subjName} বিষয়ের পূর্ণাঙ্গ ${typeName} ও সমাধান।`;
+    
+    setTitle(generatedTitle);
+    setDescription(generatedDesc);
+    toast.success("AI শিরোনাম ও বিবরণ তৈরি হয়েছে!");
+  }
 
   async function handleCoverChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -355,18 +370,19 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
   }
 
   async function handleSave() {
+    const finalDeptId = deptId || depts[0]?.id;
     if (!title.trim()) { toast.error("ম্যাটেরিয়ালের টাইটেল দিন"); return; }
-    if (!deptId) { toast.error("ডিপার্টমেন্ট বাছাই করুন"); return; }
+    if (!finalDeptId) { toast.error("ডিপার্টমেন্ট বাছাই করুন"); return; }
     if (!fileMeta.drive_file_id) { toast.error("প্রথমে PDF/Doc ফাইল আপলোড করুন"); return; }
     setSaving(true);
     try {
       await saveFn({
         data: {
-          id: value.id,
+          id: value.id || undefined,
           title: title.trim(),
-          description: description || null,
+          description: description ? description.trim() : null,
           semester_num: semester,
-          department_id: deptId,
+          department_id: finalDeptId,
           subject_id: subjectId || null,
           subject: selectedSubject?.name_bn ?? value.subject ?? null,
           cover_image_url: cover || null,
@@ -381,7 +397,7 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
           login_required: loginRequired,
         },
       });
-      toast.success(value.id ? "ম্যাটেরিয়াল আপডেট হয়েছে" : "ম্যাটেরিয়াল তৈরি হয়েছে");
+      toast.success(value.id ? "ম্যাটেরিয়াল আপডেট হয়েছে" : "ম্যাটেরিয়াল সেভ হয়েছে");
       onSaved();
     } catch (error: any) {
       toast.error(error?.message ?? "Save ব্যর্থ হয়েছে");
@@ -499,7 +515,16 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1">ম্যাটেরিয়াল টাইটেল *</label>
+              <div className="flex items-center justify-between mb-1">
+                <label className="block text-xs font-bold text-slate-700">ম্যাটেরিয়াল টাইটেল *</label>
+                <button
+                  type="button"
+                  onClick={handleAiAutoGenerate}
+                  className="text-[11px] font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-2.5 py-1 rounded-lg flex items-center gap-1 transition"
+                >
+                  <span>✨ AI টাইটেল অটো-জেনারেট</span>
+                </button>
+              </div>
               <input
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
@@ -587,6 +612,10 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
                         setSubjectId(subject.id);
                         setDeptId(subject.department_id);
                         setSemester(subject.semester);
+                        if (!title) {
+                          const typeName = MATERIAL_TYPES.find(t => t.value === materialType)?.label || "নোট";
+                          setTitle(`${subject.name_bn} - ${typeName} (${SEM_LABEL[subject.semester] || ""})`);
+                        }
                       }}
                       className={`w-full text-left p-2.5 text-xs md:text-sm hover:bg-white flex items-center justify-between gap-2.5 transition ${
                         subjectId === subject.id ? "bg-indigo-100/70 font-semibold" : ""
@@ -622,8 +651,27 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">কভার ইমেজ (4:3 ratio, 800×600 recommended)</label>
-              <input type="file" accept="image/*" onChange={handleCoverChange} className="text-xs text-slate-600" />
-              {cover && <img src={cover} alt="" className="mt-2 w-36 aspect-[4/3] object-cover rounded-2xl border border-slate-200 shadow-sm" />}
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => coverInputRef.current?.click()}
+                  className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition"
+                >
+                  <ImagePlus className="w-4 h-4 text-purple-600" />
+                  <span>{cover ? "কভার ইমেজ পরিবর্তন" : "কভার ইমেজ সিলেক্ট করুন"}</span>
+                </button>
+                <input ref={coverInputRef} type="file" accept="image/*" onChange={handleCoverChange} className="hidden" />
+                {cover && (
+                  <button
+                    type="button"
+                    onClick={() => setCover("")}
+                    className="text-xs font-bold text-rose-600 hover:underline"
+                  >
+                    মুছে ফেলুন
+                  </button>
+                )}
+              </div>
+              {cover && <img src={cover} alt="" className="mt-2.5 w-36 aspect-[4/3] object-cover rounded-2xl border border-slate-200 shadow-sm" />}
             </div>
 
             <div>

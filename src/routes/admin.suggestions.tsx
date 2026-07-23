@@ -200,7 +200,7 @@ function SuggestionForm({
   const [title, setTitle] = useState(value.title ?? "");
   const [desc, setDesc] = useState(value.description ?? "");
   const [semester, setSemester] = useState<number>(value.semester_num ?? 1);
-  const [deptId, setDeptId] = useState<string>(value.department_id ?? "");
+  const [deptId, setDeptId] = useState<string>(value.department_id ?? (depts[0]?.id || ""));
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [subjectId, setSubjectId] = useState<string>(value.subject_id ?? "");
   const [subjectSearch, setSubjectSearch] = useState("");
@@ -215,6 +215,7 @@ function SuggestionForm({
   const [uploadProgress, setUploadProgress] = useState(0);
   const [dragOver, setDragOver] = useState(false);
   const pdfInputRef = useRef<HTMLInputElement>(null);
+  const coverInputRef = useRef<HTMLInputElement>(null);
   const [saving, setSaving] = useState(false);
   const [isActive, setIsActive] = useState<boolean>(value.is_active ?? true);
   const [isPublished, setIsPublished] = useState<boolean>(value.is_published ?? true);
@@ -238,15 +239,26 @@ function SuggestionForm({
   const filteredSubjects = useMemo(() => {
     const q = subjectSearch.trim().toLowerCase();
     return subjects.filter((s) => {
-      const matchesSearch =
-        !q ||
-        s.subject_code.toLowerCase().includes(q) ||
-        s.name_bn.toLowerCase().includes(q) ||
-        s.name_en.toLowerCase().includes(q);
+      const code = (s.subject_code ?? "").toLowerCase();
+      const bn = (s.name_bn ?? "").toLowerCase();
+      const en = (s.name_en ?? "").toLowerCase();
+      const matchesSearch = !q || code.includes(q) || bn.includes(q) || en.includes(q);
       const matchesContext = q ? true : (!deptId || s.department_id === deptId) && s.semester === semester;
       return matchesSearch && matchesContext;
     });
   }, [subjects, subjectSearch, deptId, semester]);
+
+  function handleAiAutoGenerate() {
+    const subjName = selectedSubject?.name_bn || "বিষয়ভিত্তিক";
+    const semName = SEM_LABEL[semester] || `${semester}ম পর্ব`;
+    
+    const generatedTitle = `${subjName} - ১০০% কমন শর্ট সাজেশন (${semName})`;
+    const generatedDesc = `বাংলাদেশ কারিগরি শিক্ষা বোর্ডের সিলেবাস অনুযায়ী ${semName}-এর ${subjName} বিষয়ের ১০০% কমন উপযোগী শর্ট সাজেশন ও উত্তর।`;
+    
+    setTitle(generatedTitle);
+    setDesc(generatedDesc);
+    toast.success("AI সাজেশন শিরোনাম ও বিবরণ তৈরি হয়েছে!");
+  }
 
   async function handleCoverChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]; if (!file) return;
@@ -317,22 +329,23 @@ function SuggestionForm({
   }
 
   async function handleSave() {
+    const finalDeptId = deptId || depts[0]?.id;
     if (!title.trim()) { toast.error("টাইটেল দিন"); return; }
-    if (!deptId) { toast.error("ডিপার্টমেন্ট বাছাই করুন"); return; }
+    if (!finalDeptId) { toast.error("ডিপার্টমেন্ট বাছাই করুন"); return; }
     if (!pdfMeta.drive_file_id) { toast.error("প্রথমে PDF আপলোড করুন"); return; }
     setSaving(true);
     try {
       await saveFn({
         data: {
-          id: value.id, title: title.trim(), description: desc || null,
-          semester_num: semester, department_id: deptId, subject_id: subjectId || null,
+          id: value.id || undefined, title: title.trim(), description: desc ? desc.trim() : null,
+          semester_num: semester, department_id: finalDeptId, subject_id: subjectId || null,
           cover_image_url: cover || null,
           drive_file_id: pdfMeta.drive_file_id, original_filename: pdfMeta.original_filename,
           drive_mime_type: pdfMeta.drive_mime_type, file_size_kb: pdfMeta.file_size_kb,
           sort_order: sortOrder, is_active: isActive, is_published: isPublished,
         },
       });
-      toast.success(value.id ? "সাজেশন আপডেট হয়েছে" : "সাজেশন তৈরি হয়েছে");
+      toast.success(value.id ? "সাজেশন আপডেট হয়েছে" : "সাজেশন সেভ হয়েছে");
       onSaved();
     } catch (e: any) {
       toast.error(e?.message ?? "সেভ ব্যর্থ হয়েছে");
@@ -446,7 +459,16 @@ function SuggestionForm({
           {/* Basic */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1">সাজেশনের টাইটেল *</label>
+              <div className="flex items-center justify-between mb-1">
+                <label className="block text-xs font-bold text-slate-700">সাজেশনের টাইটেল *</label>
+                <button
+                  type="button"
+                  onClick={handleAiAutoGenerate}
+                  className="text-[11px] font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-2.5 py-1 rounded-lg flex items-center gap-1 transition"
+                >
+                  <span>✨ AI টাইটেল অটো-জেনারেট</span>
+                </button>
+              </div>
               <input
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -529,6 +551,9 @@ function SuggestionForm({
                         setSubjectId(s.id);
                         setDeptId(s.department_id);
                         setSemester(s.semester);
+                        if (!title) {
+                          setTitle(`${s.name_bn} - ১০০% কমন শর্ট সাজেশন (${SEM_LABEL[s.semester] || ""})`);
+                        }
                       }}
                       className={`w-full text-left p-2.5 text-xs md:text-sm hover:bg-white flex items-center justify-between gap-2.5 transition ${
                         subjectId === s.id ? "bg-indigo-100/70 font-semibold" : ""
@@ -564,8 +589,27 @@ function SuggestionForm({
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">কভার ইমেজ (4:3 ratio, 800×600 recommended)</label>
-              <input type="file" accept="image/*" onChange={handleCoverChange} className="text-xs text-slate-600" />
-              {cover && <img src={cover} alt="" className="mt-2 w-36 aspect-[4/3] object-cover rounded-2xl border border-slate-200 shadow-sm" />}
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => coverInputRef.current?.click()}
+                  className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition"
+                >
+                  <ImagePlus className="w-4 h-4 text-purple-600" />
+                  <span>{cover ? "কভার ইমেজ পরিবর্তন" : "কভার ইমেজ সিলেক্ট করুন"}</span>
+                </button>
+                <input ref={coverInputRef} type="file" accept="image/*" onChange={handleCoverChange} className="hidden" />
+                {cover && (
+                  <button
+                    type="button"
+                    onClick={() => setCover("")}
+                    className="text-xs font-bold text-rose-600 hover:underline"
+                  >
+                    মুছে ফেলুন
+                  </button>
+                )}
+              </div>
+              {cover && <img src={cover} alt="" className="mt-2.5 w-36 aspect-[4/3] object-cover rounded-2xl border border-slate-200 shadow-sm" />}
             </div>
 
             <div>

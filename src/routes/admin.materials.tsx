@@ -285,11 +285,10 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
   const filteredSubjects = useMemo(() => {
     const q = subjectSearch.trim().toLowerCase();
     return subjects.filter((subject) => {
-      const matchesSearch =
-        !q ||
-        subject.subject_code.toLowerCase().includes(q) ||
-        subject.name_bn.toLowerCase().includes(q) ||
-        subject.name_en.toLowerCase().includes(q);
+      const code = (subject.subject_code ?? "").toLowerCase();
+      const bn = (subject.name_bn ?? "").toLowerCase();
+      const en = (subject.name_en ?? "").toLowerCase();
+      const matchesSearch = !q || code.includes(q) || bn.includes(q) || en.includes(q);
       const matchesContext = q ? true : (!deptId || subject.department_id === deptId) && subject.semester === semester;
       return matchesSearch && matchesContext;
     });
@@ -392,29 +391,30 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm grid place-items-start md:place-items-center p-3 md:p-4 overflow-y-auto">
-      <div className="bg-white rounded-3xl max-w-4xl w-full my-4 md:my-8 shadow-2xl overflow-hidden border border-slate-100">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm grid place-items-center p-3 md:p-6 overflow-hidden">
+      <div className="bg-white rounded-3xl max-w-4xl w-full my-auto shadow-2xl border border-slate-100 flex flex-col max-h-[88vh] overflow-hidden">
         {/* Sticky Header Banner */}
         <div
-          className="p-5 md:p-6 text-white sticky top-0 z-10 flex items-center justify-between shadow-md"
+          className="p-4 md:p-5 text-white flex items-center justify-between shrink-0 shadow-md"
           style={{ background: "linear-gradient(135deg, oklch(0.28 0.13 265) 0%, oklch(0.42 0.2 262) 100%)" }}
         >
           <div>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-indigo-100 backdrop-blur border border-white/20">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-indigo-100 backdrop-blur border border-white/20">
               {value.id ? "Edit Material" : "New Academic Material"}
             </span>
-            <h2 className="text-xl font-extrabold mt-1 text-white">{value.id ? "ম্যাটেরিয়াল এডিট করুন" : "নতুন ম্যাটেরিয়াল যোগ করুন"}</h2>
-            <p className="text-xs text-indigo-100/90 mt-0.5">ফাইল সরাসরি Google Drive-এ আপলোড ও সিঙ্ক হবে</p>
+            <h2 className="text-lg md:text-xl font-extrabold mt-0.5 text-white">{value.id ? "ম্যাটেরিয়াল এডিট করুন" : "নতুন ম্যাটেরিয়াল যোগ করুন"}</h2>
+            <p className="text-[11px] md:text-xs text-indigo-100/90">ফাইল সরাসরি Google Drive-এ আপলোড ও সিঙ্ক হবে</p>
           </div>
           <button
             onClick={onClose}
-            className="w-10 h-10 grid place-items-center rounded-2xl bg-white/10 hover:bg-white/20 text-white transition backdrop-blur border border-white/20"
+            className="w-9 h-9 grid place-items-center rounded-2xl bg-white/10 hover:bg-white/20 text-white transition backdrop-blur border border-white/20"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-5 md:p-6 space-y-6">
+        {/* Scrollable Body */}
+        <div className="p-4 md:p-6 space-y-5 overflow-y-auto flex-1">
           {/* Google Drive PDF Upload Card */}
           <div>
             <SectionLabel icon={UploadCloud}>PDF / Doc ফাইল (Google Drive)</SectionLabel>
@@ -423,7 +423,7 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
               onDragLeave={() => setDragOver(false)}
               onDrop={(event) => { event.preventDefault(); setDragOver(false); const file = event.dataTransfer.files?.[0]; if (file) void uploadFile(file); }}
               onClick={() => !uploading && !fileMeta.drive_file_id && fileRef.current?.click()}
-              className={`rounded-2xl border-2 border-dashed p-6 transition cursor-pointer ${
+              className={`rounded-2xl border-2 border-dashed p-5 transition cursor-pointer ${
                 dragOver
                   ? "border-indigo-500 bg-indigo-50/70 scale-[0.99]"
                   : fileMeta.drive_file_id
@@ -432,26 +432,26 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
               }`}
             >
               {uploading ? (
-                <div className="text-center py-4">
-                  <Loader2 className="w-9 h-9 mx-auto animate-spin text-indigo-600 mb-2" />
+                <div className="text-center py-3">
+                  <Loader2 className="w-8 h-8 mx-auto animate-spin text-indigo-600 mb-2" />
                   <div className="text-sm font-bold text-slate-800">Google Drive-এ ফাইল আপলোড হচ্ছে… {uploadProgress}%</div>
-                  <div className="mt-3 mx-auto max-w-md h-2.5 rounded-full bg-slate-200 overflow-hidden p-0.5 border border-slate-300">
+                  <div className="mt-2.5 mx-auto max-w-md h-2.5 rounded-full bg-slate-200 overflow-hidden p-0.5 border border-slate-300">
                     <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 transition-all duration-300" style={{ width: `${uploadProgress}%` }} />
                   </div>
-                  <div className="text-xs text-slate-500 mt-2 font-mono">100% সুরক্ষিত ক্লাউড সিঙ্ক চালু রয়েছে</div>
+                  <div className="text-xs text-slate-500 mt-1.5 font-mono">100% সুরক্ষিত ক্লাউড সিঙ্ক চালু রয়েছে</div>
                 </div>
               ) : fileMeta.drive_file_id ? (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-2">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 grid place-items-center text-white shadow-md shrink-0">
-                      <FileCheck2 className="w-6 h-6" />
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-1">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 grid place-items-center text-white shadow-md shrink-0">
+                      <FileCheck2 className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <h4 className="text-sm font-bold text-slate-900 truncate">{fileMeta.original_filename}</h4>
+                        <h4 className="text-xs md:text-sm font-bold text-slate-900 truncate">{fileMeta.original_filename}</h4>
                         <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">✓ Drive Saved</span>
                       </div>
-                      <div className="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-2 font-mono">
+                      <div className="text-[11px] text-slate-500 mt-0.5 flex flex-wrap items-center gap-2 font-mono">
                         <span>সাইজ: {fileMeta.file_size_kb ? `${(fileMeta.file_size_kb / 1024).toFixed(2)} MB` : "—"}</span>
                         <span>•</span>
                         <span>ID: {String(fileMeta.drive_file_id).slice(0, 16)}…</span>
@@ -462,9 +462,9 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
                     <button
                       type="button"
                       onClick={(event) => { event.stopPropagation(); fileRef.current?.click(); }}
-                      className="text-xs font-bold text-indigo-700 bg-white border border-indigo-200 px-3.5 py-2 rounded-xl hover:bg-indigo-50 transition shadow-sm"
+                      className="text-xs font-bold text-indigo-700 bg-white border border-indigo-200 px-3 py-1.5 rounded-xl hover:bg-indigo-50 transition shadow-sm"
                     >
-                      ফাইল পরিবর্তন করুন
+                      ফাইল পরিবর্তন
                     </button>
                     <button
                       type="button"
@@ -472,19 +472,19 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
                         event.stopPropagation();
                         setFileMeta({ drive_file_id: null, original_filename: null, drive_mime_type: null, file_size_kb: null });
                       }}
-                      className="text-xs font-bold text-rose-600 bg-white border border-rose-200 px-3 py-2 rounded-xl hover:bg-rose-50 transition"
+                      className="text-xs font-bold text-rose-600 bg-white border border-rose-200 px-3 py-1.5 rounded-xl hover:bg-rose-50 transition"
                     >
                       মুছে ফেলুন
                     </button>
                   </div>
                 </div>
               ) : (
-                <div className="text-center py-6">
-                  <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 grid place-items-center shadow-lg mb-3">
-                    <UploadCloud className="w-7 h-7 text-white" />
+                <div className="text-center py-5">
+                  <div className="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 grid place-items-center shadow-md mb-2">
+                    <UploadCloud className="w-6 h-6 text-white" />
                   </div>
-                  <div className="text-base font-extrabold text-slate-800">PDF/Doc ফাইল এখানে Drag & Drop করুন</div>
-                  <div className="text-xs text-slate-500 mt-1">অথবা ক্লিক করে ফাইল সিলেক্ট করুন — এটি সরাসরি আপনার Google Drive-এ সেভ হবে</div>
+                  <div className="text-sm font-extrabold text-slate-800">PDF/Doc ফাইল এখানে Drag & Drop করুন</div>
+                  <div className="text-xs text-slate-500 mt-0.5">অথবা ক্লিক করে ফাইল সিলেক্ট করুন — এটি সরাসরি আপনার Google Drive-এ সেভ হবে</div>
                 </div>
               )}
               <input
@@ -497,13 +497,13 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">ম্যাটেরিয়াল টাইটেল *</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">ম্যাটেরিয়াল টাইটেল *</label>
               <input
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                className="w-full h-11 px-4 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none font-medium shadow-sm"
+                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none font-medium shadow-sm"
                 placeholder="যেমন: বেসিক ইলেকট্রিসিটি পূর্ণাঙ্গ শর্ট নোট ও হ্যান্ডরাইটিং শিট"
               />
             </div>
@@ -535,20 +535,20 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
 
             {/* BTEB Subject Code Search & Autocomplete */}
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              <label className="block text-xs font-bold text-slate-700 mb-1">
                 সাবজেক্ট (BTEB বিষয় কোড বা নাম দিয়ে সার্চ করুন)
               </label>
 
               {/* Selected Subject Card Banner */}
               {selectedSubject && (
-                <div className="mb-3 p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-200 flex items-center justify-between gap-3 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <span className="px-2.5 py-1 rounded-xl bg-indigo-600 text-white font-mono font-bold text-xs shadow-sm">
+                <div className="mb-2 p-3 rounded-2xl bg-indigo-50/80 border border-indigo-200 flex items-center justify-between gap-3 shadow-xs">
+                  <div className="flex items-center gap-2.5">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-mono font-bold text-xs shadow-xs">
                       কোড: {selectedSubject.subject_code}
                     </span>
                     <div>
-                      <div className="text-sm font-bold text-slate-900">{selectedSubject.name_bn}</div>
-                      <div className="text-xs text-slate-500 font-medium">
+                      <div className="text-xs font-bold text-slate-900">{selectedSubject.name_bn}</div>
+                      <div className="text-[11px] text-slate-500 font-medium">
                         {selectedSubject.name_en ? `${selectedSubject.name_en} • ` : ""}{SEM_LABEL[selectedSubject.semester] ?? `${selectedSubject.semester}ম পর্ব`}
                       </div>
                     </div>
@@ -556,7 +556,7 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
                   <button
                     type="button"
                     onClick={() => setSubjectId("")}
-                    className="text-xs font-bold text-slate-500 hover:text-rose-600 bg-white hover:bg-rose-50 border border-slate-200 px-3 py-1.5 rounded-xl transition"
+                    className="text-xs font-bold text-slate-500 hover:text-rose-600 bg-white hover:bg-rose-50 border border-slate-200 px-2.5 py-1 rounded-xl transition"
                   >
                     পরিবর্তন / বাতিল
                   </button>
@@ -564,18 +564,18 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
               )}
 
               <div className="relative mb-2">
-                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   value={subjectSearch}
                   onChange={(event) => setSubjectSearch(event.target.value)}
-                  className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none shadow-sm"
+                  className="w-full h-10 pl-9 pr-3 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none shadow-sm"
                   placeholder="যেমন: 26611, 66811, বেসিক ইলেকট্রনিক্স..."
                 />
               </div>
 
-              <div className="max-h-48 overflow-y-auto border border-slate-200 rounded-2xl divide-y bg-slate-50/40">
+              <div className="max-h-40 overflow-y-auto border border-slate-200 rounded-2xl divide-y bg-slate-50/40">
                 {filteredSubjects.length === 0 ? (
-                  <div className="p-4 text-xs text-slate-500 text-center font-medium">
+                  <div className="p-3 text-xs text-slate-500 text-center font-medium">
                     এই পর্ব বা ডিপার্টমেন্টে মিল থাকা কোনো সাবজেক্ট পাওয়া যায়নি। (Subjects Master থেকে যোগ করতে পারেন)
                   </div>
                 ) : (
@@ -588,18 +588,18 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
                         setDeptId(subject.department_id);
                         setSemester(subject.semester);
                       }}
-                      className={`w-full text-left p-3 text-sm hover:bg-white flex items-center justify-between gap-3 transition ${
+                      className={`w-full text-left p-2.5 text-xs md:text-sm hover:bg-white flex items-center justify-between gap-2.5 transition ${
                         subjectId === subject.id ? "bg-indigo-100/70 font-semibold" : ""
                       }`}
                     >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-indigo-700 shrink-0 shadow-xs">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-indigo-700 shrink-0 shadow-xs">
                           {subject.subject_code}
                         </span>
                         <span className="text-slate-800 truncate font-medium">{subject.name_bn}</span>
                       </div>
                       {subjectId === subject.id && (
-                        <span className="text-indigo-600 text-xs font-bold inline-flex items-center gap-1 shrink-0 bg-white px-2.5 py-1 rounded-lg shadow-xs">
+                        <span className="text-indigo-600 text-xs font-bold inline-flex items-center gap-1 shrink-0 bg-white px-2 py-0.5 rounded-lg shadow-xs">
                           <CheckCircle2 className="w-3.5 h-3.5" /> নির্বাচিত
                         </span>
                       )}
@@ -610,40 +610,40 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">বিবরণ (Description)</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">বিবরণ (Description)</label>
               <textarea
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 rows={2}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none shadow-sm"
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none shadow-sm"
                 placeholder="এই ম্যাটেরিয়ালটিতে কী কী কভার করা হয়েছে তা সংক্ষেপে উল্লেখ করুন..."
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">কভার ইমেজ (4:3 ratio, 800×600 recommended)</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">কভার ইমেজ (4:3 ratio, 800×600 recommended)</label>
               <input type="file" accept="image/*" onChange={handleCoverChange} className="text-xs text-slate-600" />
-              {cover && <img src={cover} alt="" className="mt-2.5 w-44 aspect-[4/3] object-cover rounded-2xl border border-slate-200 shadow-sm" />}
+              {cover && <img src={cover} alt="" className="mt-2 w-36 aspect-[4/3] object-cover rounded-2xl border border-slate-200 shadow-sm" />}
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">সাজানোর ক্রম (Sort Order)</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">সাজানোর ক্রম (Sort Order)</label>
               <input
                 type="number"
                 value={sortOrder}
                 onChange={(event) => setSortOrder(Number(event.target.value))}
-                className="w-full h-11 px-4 rounded-xl border border-slate-200 text-sm shadow-sm"
+                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 text-sm shadow-sm"
               />
-              <div className="space-y-2.5 mt-4 text-xs font-semibold text-slate-700">
-                <label className="flex items-center gap-2.5 cursor-pointer">
+              <div className="space-y-2 mt-3 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-2 cursor-pointer">
                   <input type="checkbox" checked={isActive} onChange={(event) => setIsActive(event.target.checked)} className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" />
                   <span>সক্রিয় (Active)</span>
                 </label>
-                <label className="flex items-center gap-2.5 cursor-pointer">
+                <label className="flex items-center gap-2 cursor-pointer">
                   <input type="checkbox" checked={isPublished} onChange={(event) => setIsPublished(event.target.checked)} className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" />
                   <span>প্রকাশিত (Published)</span>
                 </label>
-                <label className="flex items-center gap-2.5 cursor-pointer">
+                <label className="flex items-center gap-2 cursor-pointer">
                   <input type="checkbox" checked={loginRequired} onChange={(event) => setLoginRequired(event.target.checked)} className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" />
                   <span>ডাউনলোডে লগইন প্রয়োজন (Login Required)</span>
                 </label>
@@ -653,10 +653,10 @@ function MaterialForm({ value, depts, saveFn, listSubjects: listSubjFn, onClose,
         </div>
 
         {/* Modal Footer */}
-        <div className="p-5 md:p-6 border-t border-slate-100 flex items-center justify-end gap-3 sticky bottom-0 bg-white rounded-b-3xl">
+        <div className="p-4 md:p-5 border-t border-slate-100 flex items-center justify-end gap-3 shrink-0 bg-white">
           <button
             onClick={onClose}
-            className="h-11 px-5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50 transition"
+            className="h-10 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50 transition"
           >
             বাতিল
           </button>

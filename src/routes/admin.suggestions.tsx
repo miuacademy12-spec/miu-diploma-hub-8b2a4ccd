@@ -231,13 +231,18 @@ function SuggestionForm({
     })();
   }, []);
 
+  const selectedSubject = useMemo(() => {
+    return subjects.find((s) => s.id === subjectId) ?? null;
+  }, [subjects, subjectId]);
+
   const filteredSubjects = useMemo(() => {
     const q = subjectSearch.trim().toLowerCase();
     return subjects.filter((s) => {
-      const matchesSearch = !q ||
+      const matchesSearch =
+        !q ||
+        s.subject_code.toLowerCase().includes(q) ||
         s.name_bn.toLowerCase().includes(q) ||
-        s.name_en.toLowerCase().includes(q) ||
-        s.subject_code.toLowerCase().includes(q);
+        s.name_en.toLowerCase().includes(q);
       const matchesContext = q ? true : (!deptId || s.department_id === deptId) && s.semester === semester;
       return matchesSearch && matchesContext;
     });
@@ -262,7 +267,7 @@ function SuggestionForm({
 
   async function uploadPdfFile(file: File) {
     if (file.type && !file.type.includes("pdf") && !file.name.toLowerCase().endsWith(".pdf")) {
-      toast.error("শুধু PDF ফাইল upload করা যাবে");
+      toast.error("শুধু PDF ফাইল আপলোড করা যাবে");
       return;
     }
     setUploadingPdf(true);
@@ -295,7 +300,7 @@ function SuggestionForm({
       });
 
       setPdfMeta(res);
-      toast.success("Google Drive-এ upload সম্পন্ন");
+      toast.success("Google Drive-এ PDF আপলোড সফল হয়েছে!");
     } catch (err: any) {
       toast.error(err?.message ?? "আপলোড ব্যর্থ হয়েছে");
     } finally {
@@ -314,7 +319,7 @@ function SuggestionForm({
   async function handleSave() {
     if (!title.trim()) { toast.error("টাইটেল দিন"); return; }
     if (!deptId) { toast.error("ডিপার্টমেন্ট বাছাই করুন"); return; }
-    if (!pdfMeta.drive_file_id) { toast.error("প্রথমে PDF upload করুন"); return; }
+    if (!pdfMeta.drive_file_id) { toast.error("প্রথমে PDF আপলোড করুন"); return; }
     setSaving(true);
     try {
       await saveFn({
@@ -336,18 +341,28 @@ function SuggestionForm({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm grid place-items-start md:place-items-center p-3 md:p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl max-w-4xl w-full my-4 md:my-8 shadow-2xl">
-        <div className="flex items-center justify-between p-5 border-b sticky top-0 bg-white rounded-t-2xl z-10">
+      <div className="bg-white rounded-3xl max-w-4xl w-full my-4 md:my-8 shadow-2xl overflow-hidden border border-slate-100">
+        {/* Sticky Header Banner */}
+        <div
+          className="p-5 md:p-6 text-white sticky top-0 z-10 flex items-center justify-between shadow-md"
+          style={{ background: "linear-gradient(135deg, oklch(0.28 0.13 265) 0%, oklch(0.42 0.2 262) 100%)" }}
+        >
           <div>
-            <h2 className="text-lg font-bold" style={{ color: "oklch(0.36 0.18 268)" }}>
-              {value.id ? "সাজেশন এডিট করুন" : "নতুন সাজেশন যোগ করুন"}
-            </h2>
-            <div className="text-xs text-slate-500 mt-0.5">PDF Google Drive-এ auto save হবে</div>
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-indigo-100 backdrop-blur border border-white/20">
+              {value.id ? "Edit Short Suggestion" : "New Short Suggestion"}
+            </span>
+            <h2 className="text-xl font-extrabold mt-1 text-white">{value.id ? "সাজেশন এডিট করুন" : "নতুন সাজেশন যোগ করুন"}</h2>
+            <p className="text-xs text-indigo-100/90 mt-0.5">ফাইল সরাসরি Google Drive-এ আপলোড ও সিঙ্ক হবে</p>
           </div>
-          <button onClick={onClose} className="w-9 h-9 grid place-items-center rounded-lg hover:bg-slate-100"><X className="w-4 h-4" /></button>
+          <button
+            onClick={onClose}
+            className="w-10 h-10 grid place-items-center rounded-2xl bg-white/10 hover:bg-white/20 text-white transition backdrop-blur border border-white/20"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
 
-        <div className="p-5 space-y-5">
+        <div className="p-5 md:p-6 space-y-6">
           {/* PDF Upload — top priority */}
           <div>
             <SectionLabel icon={UploadCloud}>PDF ফাইল (Google Drive)</SectionLabel>
@@ -356,43 +371,68 @@ function SuggestionForm({
               onDragLeave={() => setDragOver(false)}
               onDrop={onDrop}
               onClick={() => !uploadingPdf && !pdfMeta.drive_file_id && pdfInputRef.current?.click()}
-              className={`rounded-2xl border-2 border-dashed p-5 transition cursor-pointer ${
-                dragOver ? "border-purple-500 bg-purple-50" :
-                pdfMeta.drive_file_id ? "border-emerald-300 bg-emerald-50/40" :
-                "border-slate-300 bg-slate-50 hover:border-purple-400 hover:bg-purple-50/40"
+              className={`rounded-2xl border-2 border-dashed p-6 transition cursor-pointer ${
+                dragOver
+                  ? "border-indigo-500 bg-indigo-50/70 scale-[0.99]"
+                  : pdfMeta.drive_file_id
+                  ? "border-emerald-400 bg-emerald-50/50 shadow-sm"
+                  : "border-slate-300 bg-slate-50/50 hover:border-indigo-400 hover:bg-indigo-50/30"
               }`}
             >
               {uploadingPdf ? (
                 <div className="text-center py-4">
-                  <Loader2 className="w-8 h-8 mx-auto animate-spin text-purple-600 mb-2" />
-                  <div className="text-sm font-semibold text-slate-700">Drive-এ upload হচ্ছে… {uploadProgress}%</div>
-                  <div className="mt-3 mx-auto max-w-md h-2 rounded-full bg-slate-200 overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-purple-500 to-indigo-600 transition-all" style={{ width: `${uploadProgress}%` }} />
+                  <Loader2 className="w-9 h-9 mx-auto animate-spin text-indigo-600 mb-2" />
+                  <div className="text-sm font-bold text-slate-800">Google Drive-এ PDF আপলোড হচ্ছে… {uploadProgress}%</div>
+                  <div className="mt-3 mx-auto max-w-md h-2.5 rounded-full bg-slate-200 overflow-hidden p-0.5 border border-slate-300">
+                    <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 transition-all duration-300" style={{ width: `${uploadProgress}%` }} />
                   </div>
+                  <div className="text-xs text-slate-500 mt-2 font-mono">100% সুরক্ষিত ক্লাউড সিঙ্ক চালু রয়েছে</div>
                 </div>
               ) : pdfMeta.drive_file_id ? (
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 grid place-items-center text-white shadow"><FileCheck2 className="w-6 h-6" /></div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-sm font-bold text-slate-800 truncate">{pdfMeta.original_filename}</div>
-                    <div className="text-xs text-slate-500">
-                      Drive ID: <span className="font-mono">{String(pdfMeta.drive_file_id).slice(0, 14)}…</span>
-                      {pdfMeta.file_size_kb ? ` • ${(pdfMeta.file_size_kb / 1024).toFixed(2)} MB` : ""}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-2">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 grid place-items-center text-white shadow-md shrink-0">
+                      <FileCheck2 className="w-6 h-6" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <h4 className="text-sm font-bold text-slate-900 truncate">{pdfMeta.original_filename}</h4>
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">✓ Drive Saved</span>
+                      </div>
+                      <div className="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-2 font-mono">
+                        <span>সাইজ: {pdfMeta.file_size_kb ? `${(pdfMeta.file_size_kb / 1024).toFixed(2)} MB` : "—"}</span>
+                        <span>•</span>
+                        <span>ID: {String(pdfMeta.drive_file_id).slice(0, 16)}…</span>
+                      </div>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={(e) => { e.stopPropagation(); pdfInputRef.current?.click(); }}
-                    className="text-xs font-semibold text-purple-700 bg-white border border-purple-200 px-3 py-1.5 rounded-lg hover:bg-purple-50"
-                  >পরিবর্তন করুন</button>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); pdfInputRef.current?.click(); }}
+                      className="text-xs font-bold text-indigo-700 bg-white border border-indigo-200 px-3.5 py-2 rounded-xl hover:bg-indigo-50 transition shadow-sm"
+                    >
+                      ফাইল পরিবর্তন করুন
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setPdfMeta({ drive_file_id: null, original_filename: null, drive_mime_type: null, file_size_kb: null });
+                      }}
+                      className="text-xs font-bold text-rose-600 bg-white border border-rose-200 px-3 py-2 rounded-xl hover:bg-rose-50 transition"
+                    >
+                      মুছে ফেলুন
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <div className="text-center py-6">
-                  <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 grid place-items-center shadow-lg mb-3">
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 grid place-items-center shadow-lg mb-3">
                     <UploadCloud className="w-7 h-7 text-white" />
                   </div>
-                  <div className="text-sm font-bold text-slate-800">PDF এখানে drag & drop করুন</div>
-                  <div className="text-xs text-slate-500 mt-1">অথবা click করে file বাছাই করুন — সরাসরি Google Drive-এ save হবে</div>
+                  <div className="text-base font-extrabold text-slate-800">PDF ফাইল এখানে Drag & Drop করুন</div>
+                  <div className="text-xs text-slate-500 mt-1">অথবা ক্লিক করে ফাইল সিলেক্ট করুন — এটি সরাসরি আপনার Google Drive-এ সেভ হবে</div>
                 </div>
               )}
               <input
@@ -403,26 +443,29 @@ function SuggestionForm({
           </div>
 
           {/* Basic */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-slate-600 mb-1">সাজেশনের টাইটেল *</label>
-              <input value={title} onChange={(e) => setTitle(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none"
-                placeholder="যেমন: ইলেকট্রিক্যাল সার্কিটস-১ ফাইনাল সাজেশন" />
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">সাজেশনের টাইটেল *</label>
+              <input
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="w-full h-11 px-4 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none font-medium shadow-sm"
+                placeholder="যেমন: ইলেকট্রিক্যাল সার্কিটস-১ ফাইনাল সাজেশন"
+              />
             </div>
 
             <div className="md:col-span-2">
-              <SectionLabel>পর্ব</SectionLabel>
+              <SectionLabel>পর্ব (Semester)</SectionLabel>
               <PillTabs
                 value={semester}
-                onChange={(v) => setSemester(Number(v))}
+                onChange={(v) => { setSemester(Number(v)); setSubjectId(""); }}
                 options={SEMESTERS.map((s) => ({ value: s, label: SEM_LABEL[s] }))}
                 allowAll={false}
               />
             </div>
 
             <div className="md:col-span-2">
-              <SectionLabel>ডিপার্টমেন্ট *</SectionLabel>
+              <SectionLabel>ডিপার্টমেন্ট (Department) *</SectionLabel>
               <PillTabs
                 value={deptId}
                 onChange={(v) => { setDeptId(String(v)); setSubjectId(""); }}
@@ -431,55 +474,132 @@ function SuggestionForm({
               />
             </div>
 
+            {/* BTEB Subject Code Search & Autocomplete */}
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-slate-600 mb-1">সাবজেক্ট (নাম বা কোড দিয়ে সার্চ)</label>
-              <div className="relative mb-2">
-                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input value={subjectSearch} onChange={(e) => setSubjectSearch(e.target.value)}
-                  className="w-full h-10 pl-9 pr-3 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none"
-                  placeholder="যেমন: 66811 / বেসিক ইলেকট্রনিক্স" />
-              </div>
-              <div className="max-h-48 overflow-y-auto border rounded-xl divide-y bg-slate-50/30">
-                {filteredSubjects.length === 0 ? (
-                  <div className="p-3 text-xs text-slate-500 text-center">এই পর্বে matching subject নেই — Subjects Master থেকে যোগ করুন।</div>
-                ) : filteredSubjects.map((s) => (
-                  <button key={s.id} type="button" onClick={() => { setSubjectId(s.id); setDeptId(s.department_id); setSemester(s.semester); }}
-                    className={`w-full text-left p-2.5 text-sm hover:bg-white flex items-center gap-2 transition ${subjectId === s.id ? "bg-purple-100/70" : ""}`}>
-                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-white border text-slate-600 shrink-0">{s.subject_code}</span>
-                    <span className="font-medium">{s.name_bn}</span>
-                    {subjectId === s.id && <span className="ml-auto text-purple-600 text-xs font-semibold inline-flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> নির্বাচিত</span>}
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                সাবজেক্ট (BTEB বিষয় কোড বা নাম দিয়ে সার্চ করুন)
+              </label>
+
+              {/* Selected Subject Card Banner */}
+              {selectedSubject && (
+                <div className="mb-3 p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-200 flex items-center justify-between gap-3 shadow-sm">
+                  <div className="flex items-center gap-3">
+                    <span className="px-2.5 py-1 rounded-xl bg-indigo-600 text-white font-mono font-bold text-xs shadow-sm">
+                      কোড: {selectedSubject.subject_code}
+                    </span>
+                    <div>
+                      <div className="text-sm font-bold text-slate-900">{selectedSubject.name_bn}</div>
+                      <div className="text-xs text-slate-500 font-medium">
+                        {selectedSubject.name_en ? `${selectedSubject.name_en} • ` : ""}{SEM_LABEL[selectedSubject.semester] ?? `${selectedSubject.semester}ম পর্ব`}
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSubjectId("")}
+                    className="text-xs font-bold text-slate-500 hover:text-rose-600 bg-white hover:bg-rose-50 border border-slate-200 px-3 py-1.5 rounded-xl transition"
+                  >
+                    পরিবর্তন / বাতিল
                   </button>
-                ))}
+                </div>
+              )}
+
+              <div className="relative mb-2">
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  value={subjectSearch}
+                  onChange={(e) => setSubjectSearch(e.target.value)}
+                  className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none shadow-sm"
+                  placeholder="যেমন: 26611, 66811, বেসিক ইলেকট্রনিক্স..."
+                />
+              </div>
+
+              <div className="max-h-48 overflow-y-auto border border-slate-200 rounded-2xl divide-y bg-slate-50/40">
+                {filteredSubjects.length === 0 ? (
+                  <div className="p-4 text-xs text-slate-500 text-center font-medium">
+                    এই পর্ব বা ডিপার্টমেন্টে মিল থাকা কোনো সাবজেক্ট পাওয়া যায়নি। (Subjects Master থেকে যোগ করতে পারেন)
+                  </div>
+                ) : (
+                  filteredSubjects.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => {
+                        setSubjectId(s.id);
+                        setDeptId(s.department_id);
+                        setSemester(s.semester);
+                      }}
+                      className={`w-full text-left p-3 text-sm hover:bg-white flex items-center justify-between gap-3 transition ${
+                        subjectId === s.id ? "bg-indigo-100/70 font-semibold" : ""
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-indigo-700 shrink-0 shadow-xs">
+                          {s.subject_code}
+                        </span>
+                        <span className="text-slate-800 truncate font-medium">{s.name_bn}</span>
+                      </div>
+                      {subjectId === s.id && (
+                        <span className="text-indigo-600 text-xs font-bold inline-flex items-center gap-1 shrink-0 bg-white px-2.5 py-1 rounded-lg shadow-xs">
+                          <CheckCircle2 className="w-3.5 h-3.5" /> নির্বাচিত
+                        </span>
+                      )}
+                    </button>
+                  ))
+                )}
               </div>
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-slate-600 mb-1">বিবরণ</label>
-              <textarea value={desc} onChange={(e) => setDesc(e.target.value)} rows={2}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:border-purple-400 outline-none" />
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">বিবরণ (Description)</label>
+              <textarea
+                value={desc}
+                onChange={(e) => setDesc(e.target.value)}
+                rows={2}
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none shadow-sm"
+                placeholder="এই সাজেশনে কী কী প্রশ্ন কভার করা হয়েছে তা লিখুন..."
+              />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">কভার ইমেজ — ৪:৩ ratio, 800×600 recommended</label>
-              <input type="file" accept="image/*" onChange={handleCoverChange} className="text-xs" />
-              {cover && <img src={cover} alt="" className="mt-2 w-32 aspect-[4/3] object-cover rounded border" />}
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">কভার ইমেজ (4:3 ratio, 800×600 recommended)</label>
+              <input type="file" accept="image/*" onChange={handleCoverChange} className="text-xs text-slate-600" />
+              {cover && <img src={cover} alt="" className="mt-2.5 w-44 aspect-[4/3] object-cover rounded-2xl border border-slate-200 shadow-sm" />}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">সাজানোর ক্রম</label>
-              <input type="number" value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))}
-                className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm" />
-              <div className="flex items-center gap-4 mt-3">
-                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} /> সক্রিয়</label>
-                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} /> প্রকাশিত</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">সাজানোর ক্রম (Sort Order)</label>
+              <input
+                type="number"
+                value={sortOrder}
+                onChange={(e) => setSortOrder(Number(e.target.value))}
+                className="w-full h-11 px-4 rounded-xl border border-slate-200 text-sm shadow-sm"
+              />
+              <div className="flex items-center gap-5 mt-4 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" />
+                  <span>সক্রিয় (Active)</span>
+                </label>
+                <label className="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" />
+                  <span>প্রকাশিত (Published)</span>
+                </label>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="p-5 border-t flex justify-end gap-2 sticky bottom-0 bg-white rounded-b-2xl">
-          <button onClick={onClose} className="h-10 px-4 rounded-xl bg-white border border-slate-200 text-sm font-semibold hover:bg-slate-50">বাতিল</button>
-          <BtnPrimary icon={Upload} onClick={handleSave} disabled={saving}>{saving ? "সংরক্ষণ হচ্ছে..." : "সংরক্ষণ করুন"}</BtnPrimary>
+        {/* Modal Footer */}
+        <div className="p-5 md:p-6 border-t border-slate-100 flex items-center justify-end gap-3 sticky bottom-0 bg-white rounded-b-3xl">
+          <button
+            onClick={onClose}
+            className="h-11 px-5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50 transition"
+          >
+            বাতিল
+          </button>
+          <BtnPrimary icon={Upload} onClick={handleSave} disabled={saving}>
+            {saving ? "সংরক্ষণ হচ্ছে..." : "সংরক্ষণ করুন"}
+          </BtnPrimary>
         </div>
       </div>
     </div>

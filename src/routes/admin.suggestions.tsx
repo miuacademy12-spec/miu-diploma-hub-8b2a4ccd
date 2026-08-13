@@ -503,80 +503,115 @@ function SuggestionForm({
 
             {/* BTEB Subject Code Search & Autocomplete */}
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                সাবজেক্ট (BTEB বিষয় কোড বা নাম দিয়ে সার্চ করুন)
-              </label>
+              <SectionLabel icon={BookOpen}>সাবজেক্ট সিলেকশন (Subject Selection)</SectionLabel>
+              
+              <div className="bg-slate-50/80 rounded-2xl border border-slate-200 p-4 space-y-4">
+                {/* Search Box */}
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 ml-1">
+                    বিষয় কোড বা নাম দিয়ে খুঁজুন
+                  </label>
+                  <div className="relative group">
+                    <Search className="w-4.5 h-4.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors" />
+                    <input
+                      value={subjectSearch}
+                      onChange={(e) => setSubjectSearch(e.target.value)}
+                      className="w-full h-12 pl-11 pr-4 rounded-xl border border-slate-200 bg-white text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none shadow-sm transition-all"
+                      placeholder="যেমন: 26611, 66811, বেসিক ইলেকট্রনিক্স..."
+                    />
+                  </div>
+                </div>
 
-              {/* Selected Subject Card Banner */}
-              {selectedSubject && (
-                <div className="mb-2 p-3 rounded-2xl bg-indigo-50/80 border border-indigo-200 flex items-center justify-between gap-3 shadow-xs">
-                  <div className="flex items-center gap-2.5">
-                    <span className="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-mono font-bold text-xs shadow-xs">
-                      কোড: {selectedSubject.subject_code}
-                    </span>
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">{selectedSubject.name_bn}</div>
-                      <div className="text-[11px] text-slate-500 font-medium">
-                        {selectedSubject.name_en ? `${selectedSubject.name_en} • ` : ""}{SEM_LABEL[selectedSubject.semester] ?? `${selectedSubject.semester}ম পর্ব`}
+                {/* Selected Subject Preview */}
+                {selectedSubject && (
+                  <div className="p-3.5 rounded-xl bg-white border border-indigo-100 flex items-center justify-between gap-4 shadow-sm animate-in fade-in zoom-in-95 duration-200">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-lg bg-indigo-600 flex flex-col items-center justify-center text-white shrink-0 shadow-indigo-200 shadow-lg">
+                        <span className="text-[10px] font-bold opacity-80 leading-none mb-1">CODE</span>
+                        <span className="text-sm font-mono font-bold leading-none">{selectedSubject.subject_code}</span>
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-sm font-bold text-slate-900 truncate">{selectedSubject.name_bn}</div>
+                        <div className="text-[11px] text-slate-500 font-medium flex items-center gap-2">
+                          <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">{SEM_LABEL[selectedSubject.semester]}</span>
+                          {selectedSubject.name_en && <span className="truncate max-w-[150px]">{selectedSubject.name_en}</span>}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setSubjectId("")}
-                    className="text-xs font-bold text-slate-500 hover:text-rose-600 bg-white hover:bg-rose-50 border border-slate-200 px-2.5 py-1 rounded-xl transition"
-                  >
-                    পরিবর্তন / বাতিল
-                  </button>
-                </div>
-              )}
-
-              <div className="relative mb-2">
-                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  value={subjectSearch}
-                  onChange={(e) => setSubjectSearch(e.target.value)}
-                  className="w-full h-10 pl-9 pr-3 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none shadow-sm"
-                  placeholder="যেমন: 26611, 66811, বেসিক ইলেকট্রনিক্স..."
-                />
-              </div>
-
-              <div className="max-h-40 overflow-y-auto border border-slate-200 rounded-2xl divide-y bg-slate-50/40">
-                {filteredSubjects.length === 0 ? (
-                  <div className="p-3 text-xs text-slate-500 text-center font-medium">
-                    এই পর্ব বা ডিপার্টমেন্টে মিল থাকা কোনো সাবজেক্ট পাওয়া যায়নি। (Subjects Master থেকে যোগ করতে পারেন)
-                  </div>
-                ) : (
-                  filteredSubjects.map((s) => (
                     <button
-                      key={s.id}
                       type="button"
-                      onClick={() => {
-                        setSubjectId(s.id);
-                        setDeptId(s.department_id);
-                        setSemester(s.semester);
-                        if (!title) {
-                          setTitle(`${s.name_bn} - ১০০% কমন শর্ট সাজেশন (${SEM_LABEL[s.semester] || ""})`);
-                        }
-                      }}
-                      className={`w-full text-left p-2.5 text-xs md:text-sm hover:bg-white flex items-center justify-between gap-2.5 transition ${
-                        subjectId === s.id ? "bg-indigo-100/70 font-semibold" : ""
-                      }`}
+                      onClick={() => setSubjectId("")}
+                      className="p-2 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition-colors"
+                      title="বাতিল করুন"
                     >
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-indigo-700 shrink-0 shadow-xs">
-                          {s.subject_code}
-                        </span>
-                        <span className="text-slate-800 truncate font-medium">{s.name_bn}</span>
-                      </div>
-                      {subjectId === s.id && (
-                        <span className="text-indigo-600 text-xs font-bold inline-flex items-center gap-1 shrink-0 bg-white px-2 py-0.5 rounded-lg shadow-xs">
-                          <CheckCircle2 className="w-3.5 h-3.5" /> নির্বাচিত
-                        </span>
-                      )}
+                      <X className="w-5 h-5" />
                     </button>
-                  ))
+                  </div>
                 )}
+
+                {/* Results List */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between px-1">
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                      সার্চ রেজাল্ট ({filteredSubjects.length})
+                    </label>
+                    {subjectSearch && (
+                      <button onClick={() => setSubjectSearch("")} className="text-[10px] font-bold text-indigo-600 hover:underline">ক্লিয়ার সার্চ</button>
+                    )}
+                  </div>
+                  
+                  <div className="max-h-52 overflow-y-auto pr-1 custom-scrollbar space-y-1">
+                    {filteredSubjects.length === 0 ? (
+                      <div className="p-8 text-center bg-white rounded-xl border border-dashed border-slate-200">
+                        <div className="w-10 h-10 mx-auto rounded-full bg-slate-50 grid place-items-center mb-2">
+                          <Search className="w-5 h-5 text-slate-300" />
+                        </div>
+                        <div className="text-xs text-slate-500 font-medium">কোনো সাবজেক্ট পাওয়া যায়নি</div>
+                      </div>
+                    ) : (
+                      filteredSubjects.map((s) => (
+                        <button
+                          key={s.id}
+                          type="button"
+                          onClick={() => {
+                            setSubjectId(s.id);
+                            setDeptId(s.department_id);
+                            setSemester(s.semester);
+                            if (!title) {
+                              setTitle(`${s.name_bn} - ১০০% কমন শর্ট সাজেশন (${SEM_LABEL[s.semester] || ""})`);
+                            }
+                          }}
+                          className={`w-full group text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-3 ${
+                            subjectId === s.id 
+                              ? "bg-indigo-600 border-indigo-600 text-white shadow-md ring-2 ring-indigo-100" 
+                              : "bg-white border-slate-200 hover:border-indigo-300 hover:shadow-sm"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className={`text-[11px] font-mono font-bold px-2 py-1 rounded-md shrink-0 transition-colors ${
+                              subjectId === s.id ? "bg-white/20 text-white" : "bg-slate-100 text-indigo-700"
+                            }`}>
+                              {s.subject_code}
+                            </span>
+                            <div className="min-w-0">
+                              <div className={`text-xs font-bold truncate ${subjectId === s.id ? "text-white" : "text-slate-800"}`}>
+                                {s.name_bn}
+                              </div>
+                              <div className={`text-[10px] font-medium ${subjectId === s.id ? "text-indigo-100" : "text-slate-400"}`}>
+                                {SEM_LABEL[s.semester]} • {depts.find(d => d.id === s.department_id)?.code}
+                              </div>
+                            </div>
+                          </div>
+                          {subjectId === s.id ? (
+                            <CheckCircle2 className="w-4.5 h-4.5 shrink-0" />
+                          ) : (
+                            <div className="w-5 h-5 rounded-full border border-slate-200 group-hover:border-indigo-300 group-hover:bg-indigo-50 shrink-0" />
+                          )}
+                        </button>
+                      ))
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
 

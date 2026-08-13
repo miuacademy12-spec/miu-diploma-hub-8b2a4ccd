@@ -249,8 +249,8 @@ function writeBannerCache(slides: any[]) {
 
 function HeroSlider() {
   const [i, setI] = useState(0);
-  const [slides, setSlides] = useState<{ id?: string; image_url: string; mobile_image_url?: string | null; title?: string | null; link_url?: string | null }[]>(() => readBannerCache() ?? []);
-  const [isDesktop, setIsDesktop] = useState(true);
+  const [slides, setSlides] = useState<{ id?: string; image_url: string; mobile_image_url?: string | null; title?: string | null; link_url?: string | null }[]>([]);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");

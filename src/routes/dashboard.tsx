@@ -257,39 +257,183 @@ function HomeTab({ profile, setTab }: any) {
     })();
   }, []);
   return (
-    <div>
-      <div className="mb-6">
-        <h1 className="text-2xl md:text-3xl font-black" style={{ color: "oklch(0.36 0.18 268)" }}>
-          স্বাগতম, {profile?.full_name || "শিক্ষার্থী"} 👋
-        </h1>
-        <p className="text-sm text-slate-500 mt-1">আপনার MIU Student Panel — সব কিছু এখানেই</p>
-      </div>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6">
-        <StatCard label="Materials" value={counts.materials} sub="উপলব্ধ Materials" icon={FolderOpen} grad="from-amber-400 to-orange-500" glow="245,158,11" />
-        <StatCard label="Live Classes" value={counts.classes} sub="Published classes" icon={Video} grad="from-rose-400 to-pink-600" glow="236,72,153" />
-        <StatCard label="সাজেশন" value={counts.suggestions} sub="PDF suggestions" icon={BookOpen} grad="from-emerald-400 to-teal-600" glow="16,185,129" />
-        <StatCard label="Notices" value={counts.notices} sub="Active notices" icon={Megaphone} grad="from-fuchsia-400 to-pink-600" glow="217,70,239" />
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-white rounded-2xl border p-5">
-          <div className="text-sm font-bold text-slate-800 mb-3">দ্রুত access</div>
-          <div className="grid grid-cols-2 gap-2">
-            <button onClick={() => setTab("suggestions")} className="p-3 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-bold text-sm text-left"><BookOpen className="w-5 h-5 mb-2" />সাজেশন</button>
-            <button onClick={() => setTab("materials")} className="p-3 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white font-bold text-sm text-left"><FolderOpen className="w-5 h-5 mb-2" />Materials</button>
-            <button onClick={() => setTab("classes")} className="p-3 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white font-bold text-sm text-left"><Video className="w-5 h-5 mb-2" />Live Classes</button>
-            <button onClick={() => setTab("notices")} className="p-3 rounded-xl bg-gradient-to-br from-fuchsia-500 to-purple-600 text-white font-bold text-sm text-left"><Megaphone className="w-5 h-5 mb-2" />Notices</button>
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      {/* Hero Welcome Section */}
+      <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-950 p-8 md:p-12 text-white shadow-2xl">
+        <div className="relative z-10 max-w-2xl">
+          <Badge className="mb-4 bg-white/10 hover:bg-white/20 text-indigo-200 border-none backdrop-blur-md px-4 py-1.5 text-xs font-bold uppercase tracking-widest">
+            <Sparkles className="w-3.5 h-3.5 mr-2 inline-block text-amber-400" />
+            Active Session: Summer 2026
+          </Badge>
+          <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-4 leading-[1.1]">
+            স্বাগতম, <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-violet-200">{profile?.full_name?.split(" ")[0]}!</span>
+          </h1>
+          <p className="text-indigo-100/70 text-lg font-medium max-w-lg leading-relaxed">
+            আপনার ডিপ্লোমা যাত্রা MIU-এর সাথে আরও সহজ হোক। আজকের সব আপডেট এবং লেকচার এখানে চেক করুন।
+          </p>
+          <div className="flex flex-wrap gap-4 mt-8">
+            <Button onClick={() => setTab("suggestions")} className="bg-white text-indigo-900 hover:bg-indigo-50 font-bold rounded-2xl px-6 h-12 shadow-xl shadow-white/5 transition-transform hover:scale-105 active:scale-95">
+              সাজেশন দেখুন <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+            <div className="flex -space-x-3 items-center">
+              {[1, 2, 3].map(i => (
+                <div key={i} className="w-10 h-10 rounded-full border-2 border-indigo-900 bg-indigo-800 grid place-items-center text-[10px] font-bold">
+                  {i === 1 ? '🎓' : i === 2 ? '📚' : '💻'}
+                </div>
+              ))}
+              <div className="pl-5 text-sm font-bold text-indigo-200">
+                +১২ জন শিক্ষক অনলাইনে
+              </div>
+            </div>
           </div>
         </div>
-        <div className="bg-white rounded-2xl border p-5">
-          <div className="text-sm font-bold text-slate-800 mb-3">আপনার তথ্য</div>
-          <div className="space-y-2 text-sm">
-            <Row label="Polytechnic" value={profile?.polytechnic_name} />
-            <Row label="Technology" value={profile?.technology} />
-            <Row label="Roll" value={profile?.roll_number} />
-            <Row label="বর্তমান পর্ব" value={profile?.current_semester} />
+        
+        {/* Decorative elements */}
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-indigo-500/10 to-transparent pointer-events-none"></div>
+        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div className="absolute top-10 right-10 opacity-10 pointer-events-none">
+          <GraduationCap size={200} weight="fill" />
+        </div>
+      </div>
+
+      {/* Premium Stat Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <StatCard label="Materials" value={counts.materials} sub="পড়ালেখার সরঞ্জাম" icon={FolderOpen} grad="from-amber-400 to-orange-500" glow="245,158,11" />
+        <StatCard label="Live Classes" value={counts.classes} sub="ভিডিও লেকচারসমূহ" icon={Video} grad="from-rose-400 to-pink-600" glow="236,72,153" />
+        <StatCard label="সাজেশন" value={counts.suggestions} sub="পরীক্ষার প্রস্তুতি" icon={BookOpen} grad="from-emerald-400 to-teal-600" glow="16,185,129" />
+        <StatCard label="নোটিশ বোর্ড" value={counts.notices} sub="গুরুত্বপূর্ণ তথ্য" icon={Megaphone} grad="from-fuchsia-400 to-pink-600" glow="217,70,239" />
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+        {/* Main Section */}
+        <div className="lg:col-span-2 space-y-6">
+          <div className="bg-white rounded-[2rem] border border-slate-200/60 p-6 md:p-8 shadow-sm">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h3 className="text-xl font-black text-slate-800">আপনার একাডেমি প্রগ্রেস</h3>
+                <p className="text-xs text-slate-500 font-bold uppercase tracking-widest mt-1">Academy Overview</p>
+              </div>
+              <Button variant="ghost" className="text-indigo-600 font-bold hover:bg-indigo-50 rounded-xl">
+                View All <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </div>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="group p-5 rounded-3xl bg-slate-50 border border-slate-100 hover:border-indigo-200 hover:bg-white transition-all duration-300">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 grid place-items-center group-hover:scale-110 transition-transform">
+                    <ShieldCheck className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-black text-slate-800">রেজিস্ট্রেশন স্ট্যাটাস</div>
+                    <div className="text-xs text-emerald-600 font-bold">ভেরিফাইড শিক্ষার্থী</div>
+                  </div>
+                </div>
+                <div className="h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div className="h-full bg-emerald-500 w-[100%] rounded-full"></div>
+                </div>
+              </div>
+
+              <div className="group p-5 rounded-3xl bg-slate-50 border border-slate-100 hover:border-violet-200 hover:bg-white transition-all duration-300">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-12 h-12 rounded-2xl bg-violet-100 text-violet-600 grid place-items-center group-hover:scale-110 transition-transform">
+                    <Clock className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-black text-slate-800">পরবর্তী ক্লাস</div>
+                    <div className="text-xs text-violet-600 font-bold">আগামীকাল সকাল ১০:০০</div>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between text-[11px] font-bold text-slate-400">
+                  <span>০৯:৪৫ AM জয়েন করুন</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-[2rem] border border-slate-200/60 p-6 md:p-8 shadow-sm">
+            <h3 className="text-xl font-black text-slate-800 mb-6">কুইক ন্যাভিগেশন</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {[
+                { l: "বই সমূহ", i: BookOpen, c: "indigo" },
+                { l: "রুটিন", i: Calendar, c: "amber" },
+                { l: "সেটিংস", i: Settings, c: "slate" },
+                { l: "হেল্প", i: Mail, c: "rose" }
+              ].map((item, idx) => (
+                <button key={idx} className="flex flex-col items-center justify-center p-4 rounded-3xl bg-slate-50 border border-transparent hover:border-indigo-100 hover:bg-white hover:shadow-xl hover:shadow-indigo-500/5 transition-all group">
+                  <div className={cn("w-12 h-12 rounded-2xl mb-3 grid place-items-center transition-transform group-hover:scale-110", 
+                    item.c === "indigo" ? "bg-indigo-100 text-indigo-600" :
+                    item.c === "amber" ? "bg-amber-100 text-amber-600" :
+                    item.c === "slate" ? "bg-slate-200 text-slate-600" : "bg-rose-100 text-rose-600")}>
+                    <item.i className="w-6 h-6" />
+                  </div>
+                  <span className="text-xs font-bold text-slate-600 group-hover:text-slate-900 transition-colors">{item.l}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Sidebar Section */}
+        <div className="space-y-6">
+          <div className="bg-white rounded-[2rem] border border-slate-200/60 p-6 shadow-sm overflow-hidden relative">
+             <div className="relative z-10">
+               <h3 className="text-lg font-black text-slate-800 mb-4">প্রোফাইল কার্ড</h3>
+               <div className="flex items-center gap-4 p-4 rounded-2xl bg-indigo-50 border border-indigo-100 mb-4">
+                 <Avatar className="w-14 h-14 border-2 border-white shadow-md">
+                   <AvatarImage src={profile?.avatar_url} />
+                   <AvatarFallback className="bg-indigo-600 text-white text-xl font-black">{initial}</AvatarFallback>
+                 </Avatar>
+                 <div>
+                   <div className="font-bold text-slate-900 leading-tight">{profile?.full_name}</div>
+                   <div className="text-[11px] text-indigo-600 font-bold uppercase tracking-wider">{profile?.technology}</div>
+                 </div>
+               </div>
+               
+               <div className="space-y-3">
+                 <ProfileRow icon={GraduationCap} label="Polytechnic" value={profile?.polytechnic_name} />
+                 <ProfileRow icon={FileText} label="Board Roll" value={profile?.roll_number} />
+                 <ProfileRow icon={Phone} label="Phone" value={profile?.phone} />
+               </div>
+
+               <Button onClick={() => setTab("profile")} variant="outline" className="w-full mt-6 rounded-xl border-slate-200 font-bold text-xs h-10 hover:bg-slate-50">
+                 এডিট প্রোফাইল
+               </Button>
+             </div>
+             <div className="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl"></div>
+          </div>
+
+          <div className="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-[2rem] p-6 text-white shadow-xl relative overflow-hidden group">
+            <div className="relative z-10">
+              <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md grid place-items-center mb-4 group-hover:rotate-12 transition-transform">
+                <Megaphone className="w-5 h-5 text-indigo-300" />
+              </div>
+              <h4 className="font-black text-lg mb-2">সর্বশেষ নোটিশ</h4>
+              <p className="text-xs text-white/60 leading-relaxed mb-4">
+                সেমিস্টার ফাইনাল পরীক্ষার রুটিন প্রকাশিত হয়েছে। এখনই বিস্তারিত চেক করুন।
+              </p>
+              <Button size="sm" className="bg-white/10 hover:bg-white/20 text-white border-none rounded-lg text-[10px] font-bold h-8">
+                সব নোটিশ দেখুন
+              </Button>
+            </div>
+            <div className="absolute bottom-0 right-0 opacity-5 pointer-events-none transform translate-x-1/4 translate-y-1/4 scale-150">
+              <Megaphone size={120} />
+            </div>
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function ProfileRow({ icon: Icon, label, value }: any) {
+  return (
+    <div className="flex items-center justify-between text-xs py-1">
+      <div className="flex items-center gap-2 text-slate-500 font-medium">
+        <Icon className="w-3.5 h-3.5" />
+        <span>{label}</span>
+      </div>
+      <span className="font-bold text-slate-800 truncate max-w-[120px]">{value || "—"}</span>
     </div>
   );
 }

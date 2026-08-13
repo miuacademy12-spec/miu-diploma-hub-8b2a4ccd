@@ -261,6 +261,9 @@ function HeroSlider() {
   }, []);
 
   useEffect(() => {
+    const cached = readBannerCache();
+    if (cached) setSlides(cached);
+
     import("@/integrations/supabase/client").then(({ supabase }) => {
       supabase
         .from("hero_banners")

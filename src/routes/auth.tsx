@@ -228,9 +228,8 @@ function AuthPage() {
           <BrandPanel mode={mode} />
 
           {/* RIGHT — Form panel */}
-          <div className="bg-white/95 backdrop-blur-md lg:h-screen lg:overflow-y-auto flex flex-col shadow-[-10px_0_30px_rgba(0,0,0,0.1)]">
-
-            <div className="max-w-xl mx-auto">
+          <div className="bg-white/95 backdrop-blur-md lg:h-screen lg:overflow-y-auto flex flex-col shadow-[-10px_0_30px_rgba(0,0,0,0.1)] p-5 sm:p-8 lg:px-12 lg:py-10">
+            <div className="max-w-xl w-full mx-auto my-auto">
               {/* Mobile-only back link + logo (centered) */}
               <div className="flex lg:hidden flex-col items-center mb-4">
                 <Link to="/" className="self-start inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 text-xs font-medium mb-3">

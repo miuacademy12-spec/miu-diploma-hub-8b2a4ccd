@@ -30,7 +30,7 @@ async function driveFetch(path: string, init: RequestInit = {}) {
   const url = token ? `https://www.googleapis.com${path}` : `${GATEWAY}${path}`;
   const res = await fetch(url, {
     ...init,
-    headers: { ...driveHeaders(), ...(init.headers as Record<string, string> | undefined) },
+    headers: { ...driveHeaders(), ...(init.headers as any) },
   });
   if (!res.ok) {
     const body = await res.text();

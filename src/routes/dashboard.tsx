@@ -31,7 +31,7 @@ function StudentGate() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!loading && !isAuthenticated) navigate({ to: "/auth" });
+    if (!loading && !isAuthenticated) navigate({ to: "/auth", search: { mode: "signin" } });
     if (!loading && isAuthenticated && isAdmin) navigate({ to: "/admin" });
   }, [loading, isAuthenticated, isAdmin, navigate]);
 
@@ -275,7 +275,7 @@ function SuggestionsTab() {
       <h2 className="text-xl font-black mb-4" style={{ color: "oklch(0.36 0.18 268)" }}>সাজেশন</h2>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[1,2,3,4,5,6,7,8].map((n) => (
-          <Link key={n} to="/suggestions/$semester" params={{ semester: String(n) }}
+          <Link key={n} to="/suggestions/$semester" params={{ semester: String(n) }} search={{}}
             className="p-4 rounded-2xl bg-white border shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition text-center">
             <div className="w-12 h-12 mx-auto rounded-xl grid place-items-center text-white font-black bg-gradient-to-br from-indigo-500 to-purple-600 mb-2">{n}</div>
             <div className="font-bold text-sm">{["১ম","২য়","৩য়","৪র্থ","৫ম","৬ষ্ঠ","৭ম","৮ম"][n-1]} পর্ব</div>

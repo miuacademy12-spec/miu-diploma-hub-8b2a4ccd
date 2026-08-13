@@ -383,7 +383,9 @@ function HomeTab({ profile, setTab }: any) {
                <div className="flex items-center gap-4 p-4 rounded-2xl bg-indigo-50 border border-indigo-100 mb-4">
                  <Avatar className="w-14 h-14 border-2 border-white shadow-md">
                    <AvatarImage src={profile?.avatar_url} />
-                   <AvatarFallback className="bg-indigo-600 text-white text-xl font-black">{initial}</AvatarFallback>
+                   <AvatarFallback className="bg-indigo-600 text-white text-xl font-black">
+                     {(profile?.full_name || "S").slice(0, 1).toUpperCase()}
+                   </AvatarFallback>
                  </Avatar>
                  <div>
                    <div className="font-bold text-slate-900 leading-tight">{profile?.full_name}</div>

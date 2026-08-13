@@ -1,12 +1,17 @@
 import { createFileRoute, Link, useNavigate, Outlet } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { useSiteSettings } from "@/hooks/use-site-settings";
+import { AIAssistant } from "@/components/dashboard/AIAssistant";
 import {
   LayoutDashboard, BookOpen, Video, FolderOpen, Megaphone, User, LogOut, Menu,
   GraduationCap, Loader2, Bell, ChevronDown, FileText, Download, Calendar, Sparkles,
+  ArrowRight, ShieldCheck, Clock, Settings, Search, Filter, Mail, Phone,
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/dashboard")({
   component: StudentGate,

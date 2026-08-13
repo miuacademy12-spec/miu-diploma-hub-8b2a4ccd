@@ -505,7 +505,9 @@ function ImageUploadField({
       // 3. Upload to server API
       const fd = new FormData();
       fd.append("bucket", bucket);
-      fd.append("file", new File([croppedBlob], file.name.replace(/\.[^.]+$/, ".webp"), { type: "image/webp" }));
+      // Generate a clean filename for the blob
+      const safeName = file.name.replace(/\.[^.]+$/, ".webp");
+      fd.append("file", new File([croppedBlob], safeName, { type: "image/webp" }));
 
       const res = await fetch("/api/public/admin/upload-image", {
         method: "POST",
@@ -513,7 +515,7 @@ function ImageUploadField({
         body: fd,
       });
       const json: any = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json?.error ?? "Upload failed");
+      if (!res.ok) throw new Error(json?.error || "Upload failed");
 
       URL.revokeObjectURL(localUrl);
       setPreview(json.url);

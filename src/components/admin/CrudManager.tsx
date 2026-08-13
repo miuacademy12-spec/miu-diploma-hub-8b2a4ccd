@@ -106,14 +106,15 @@ export function CrudManager({
       if (editing.id) {
         const { error } = await supabase.from(table as any).update(payload).eq("id", editing.id);
         if (error) throw error;
-        toast.success("আপডেট হয়েছে ✓");
+        toast.success("সফলভাবে আপডেট হয়েছে ✓");
       } else {
         const { error } = await supabase.from(table as any).insert(payload);
         if (error) throw error;
-        toast.success("তৈরি হয়েছে ✓");
+        toast.success("সফলভাবে তৈরি হয়েছে ✓");
       }
       setEditing(null);
       await load();
+
     } catch (err: any) {
       toast.error(err?.message ?? "Failed");
     } finally {

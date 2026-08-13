@@ -30,8 +30,8 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
 }
 
 function createSupabaseAdminClient() {
-  const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-  let key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const SUPABASE_URL = process.env['SUPABASE_URL'] || process.env['VITE_SUPABASE_URL'];
+  let key = process.env['SUPABASE_SERVICE_ROLE_KEY'];
 
   if (!SUPABASE_URL) {
     console.error("[Supabase] Missing SUPABASE_URL environment variable.");

@@ -15,8 +15,8 @@ export const Route = createFileRoute("/api/public/hero-banner/$id")({
         const url = new URL(request.url);
         const wantMobile = url.searchParams.get("m") === "1";
 
-        const supaUrl = process.env.SUPABASE_URL;
-        const supaKey = process.env.SUPABASE_PUBLISHABLE_KEY;
+        const supaUrl = process.env['SUPABASE_URL'];
+        const supaKey = process.env['SUPABASE_PUBLISHABLE_KEY'];
         if (!supaUrl || !supaKey) {
           return new Response("Server not configured", { status: 500 });
         }

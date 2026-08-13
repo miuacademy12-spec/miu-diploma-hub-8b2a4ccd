@@ -2,16 +2,16 @@
 const GATEWAY = "https://connector-gateway.lovable.dev/google_drive";
 
 export function isGoogleDriveConfigured(): boolean {
-  const lovable = process.env.LOVABLE_API_KEY;
-  const drive = process.env.GOOGLE_DRIVE_API_KEY;
-  const token = process.env.GOOGLE_DRIVE_ACCESS_TOKEN;
+  const lovable = process.env['LOVABLE_API_KEY'];
+  const drive = process.env['GOOGLE_DRIVE_API_KEY'];
+  const token = process.env['GOOGLE_DRIVE_ACCESS_TOKEN'];
   return Boolean((lovable && drive) || token);
 }
 
 function driveHeaders() {
-  const lovable = process.env.LOVABLE_API_KEY;
-  const drive = process.env.GOOGLE_DRIVE_API_KEY;
-  const token = process.env.GOOGLE_DRIVE_ACCESS_TOKEN;
+  const lovable = process.env['LOVABLE_API_KEY'];
+  const drive = process.env['GOOGLE_DRIVE_API_KEY'];
+  const token = process.env['GOOGLE_DRIVE_ACCESS_TOKEN'];
 
   if (token) {
     return { Authorization: `Bearer ${token}` };
@@ -26,7 +26,7 @@ function driveHeaders() {
 }
 
 async function driveFetch(path: string, init: RequestInit = {}) {
-  const token = process.env.GOOGLE_DRIVE_ACCESS_TOKEN;
+  const token = process.env['GOOGLE_DRIVE_ACCESS_TOKEN'];
   const url = token ? `https://www.googleapis.com${path}` : `${GATEWAY}${path}`;
   const res = await fetch(url, {
     ...init,
@@ -109,8 +109,8 @@ export async function uploadToDrive(opts: {
 export async function streamDriveFile(fileId: string): Promise<Response> {
   if (fileId.startsWith("sp:")) {
     const path = fileId.replace("sp:", "");
-    const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+    const supabaseUrl = process.env['SUPABASE_URL'] || process.env['VITE_SUPABASE_URL'];
+    const supabaseKey = process.env['SUPABASE_PUBLISHABLE_KEY'] || process.env['VITE_SUPABASE_PUBLISHABLE_KEY'];
     const downloadUrl = `${supabaseUrl}/storage/v1/object/public/${path}`;
     const res = await fetch(downloadUrl, {
       headers: { apikey: supabaseKey ?? "" },

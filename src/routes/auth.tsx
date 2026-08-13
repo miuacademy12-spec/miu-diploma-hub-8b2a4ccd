@@ -555,7 +555,3 @@ function BrandPanel({ mode }: { mode: "signin" | "signup" }) {
     </div>
   );
 }
-
-
-  );
-}

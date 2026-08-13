@@ -666,6 +666,7 @@ export type Database = {
           id: string
           institution: string | null
           phone: string | null
+          photo_url: string | null
           polytechnic_name: string | null
           polytechnic_type: string | null
           roll_number: string | null
@@ -687,6 +688,7 @@ export type Database = {
           id: string
           institution?: string | null
           phone?: string | null
+          photo_url?: string | null
           polytechnic_name?: string | null
           polytechnic_type?: string | null
           roll_number?: string | null
@@ -708,6 +710,7 @@ export type Database = {
           id?: string
           institution?: string | null
           phone?: string | null
+          photo_url?: string | null
           polytechnic_name?: string | null
           polytechnic_type?: string | null
           roll_number?: string | null

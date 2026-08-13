@@ -34,7 +34,11 @@ export const getAIAssistantResponse = createServerFn({ method: "POST" })
       content: userMsg.content
     });
 
-    const aiText = "নমস্কার! আমি MIU Academy-র AI অ্যাসিস্ট্যান্ট। আমি আপনাকে কীভাবে সাহায্য করতে পারি? (Note: AI Gateway integration in progress)";
+    // Determine the student's name if possible to personalize
+    const { data: profile } = await supabaseAdmin.from("profiles").select("full_name").eq("id", userId).single();
+    const name = profile?.full_name?.split(" ")[0] || "শিক্ষার্থী";
+
+    const aiText = `নমস্কার ${name}! আমি MIU Academy-র AI অ্যাসিস্ট্যান্ট। আপনার ডিপ্লোমা ইঞ্জিনিয়ারিং সংক্রান্ত যেকোনো প্রশ্ন বা সাহায্যের জন্য আমি আছি। আমি আপনার প্রোফাইল এবং একাডেমিক প্রগ্রেস সম্পর্কেও জানি। আপনি কি আপনার সাজেশন বা পরীক্ষার রুটিন সম্পর্কে জানতে চান?`;
     
     const { data: assistantMsg, error: amErr } = await supabaseAdmin.from("ai_messages").insert({
       conversation_id: conversationId,

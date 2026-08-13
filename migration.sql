@@ -1,15 +1,26 @@
--- Add profile_url to profiles table
-ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS photo_url text;
+-- Grant necessary permissions to teachers and live_classes
+GRANT ALL ON public.teachers TO authenticated;
+GRANT ALL ON public.teachers TO service_role;
+GRANT SELECT ON public.teachers TO anon;
 
--- Seed demo live classes if the table is empty
-INSERT INTO public.live_classes (title, subject, description, thumbnail_url, video_url, is_free, is_published, sort_order)
-SELECT 'ডিপ্লোমা ইন ইঞ্জিনিয়ারিং ১ম পর্ব — গণিত-১', 'Mathematics-1', 'আমাদের নিয়মিত লাইভ ক্লাসে গণিত-১ এর গুরুত্বপূর্ণ বিষয়গুলো নিয়ে আলোচনা করা হবে।', 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&q=80&w=800&h=450', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', true, true, 1
-WHERE NOT EXISTS (SELECT 1 FROM public.live_classes LIMIT 1);
+GRANT ALL ON public.live_classes TO authenticated;
+GRANT ALL ON public.live_classes TO service_role;
+GRANT SELECT ON public.live_classes TO anon;
 
-INSERT INTO public.live_classes (title, subject, description, thumbnail_url, video_url, is_free, is_published, sort_order)
-SELECT 'সিভিল ইঞ্জিনিয়ারিং ড্রয়িং — টিপস এন্ড ট্রিকস', 'Civil Drawing', 'ড্রয়িং এর বেসিক থেকে প্রো লেভেলের টিপস পাবেন এই ক্লাসে।', 'https://images.unsplash.com/photo-1503387762-592dea58ef21?auto=format&fit=crop&q=80&w=800&h=450', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', true, true, 2
-WHERE NOT EXISTS (SELECT 1 FROM public.live_classes WHERE title = 'সিভিল ইঞ্জিনিয়ারিং ড্রয়িং — টিপস এন্ড ট্রিকস');
+-- Seed Teachers
+INSERT INTO public.teachers (name, designation, photo_url, subject, is_active)
+VALUES 
+('ড. মো: আব্দুর রহিম', 'সিনিয়র লেকচারার (মেকানিক্যাল)', 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&q=80&w=200&h=200', 'Mechanical Engineering', true),
+('প্রকৌশলী আনিসুর রহমান', 'বিভাগীয় প্রধান (সিভিল)', 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200&h=200', 'Civil Engineering', true),
+('মোসা: শারমিন আক্তার', 'ইন্সট্রাক্টর (কম্পিউটার)', 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200&h=200', 'Computer Technology', true),
+('মো: তৌহিদুল ইসলাম', 'লেকচারার (ইলেকট্রিক্যাল)', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200&h=200', 'Electrical Technology', true),
+('প্রকৌশলী কামরুল হাসান', 'কো-অর্ডিনেটর', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200&h=200', 'Electronics Technology', true),
+('মো: আরিফ হোসেন', 'সিনিয়র শিক্ষক (গণিত)', 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200&h=200', 'General Science', true),
+('তানিয়া সুলতানা', 'লেকচারার (ইংরেজি)', 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=200&h=200', 'Humanities', true);
 
-INSERT INTO public.live_classes (title, subject, description, thumbnail_url, video_url, is_free, is_published, sort_order)
-SELECT 'কম্পিউটার ফান্ডামেন্টাল — কুইক রিভিশন', 'Computer Fundamentals', 'পরীক্ষার আগে গুরুত্বপূর্ণ টপিকগুলো এক নজরে দেখে নিন।', 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=800&h=450', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', true, true, 3
-WHERE NOT EXISTS (SELECT 1 FROM public.live_classes WHERE title = 'কম্পিউটার ফান্ডামেন্টাল — কুইক রিভিশন');
+-- Seed Live Classes
+INSERT INTO public.live_classes (title, subject, description, thumbnail_url, video_url, is_free, is_published, video_source)
+VALUES 
+('Diploma Physics-1: Chapter 1 Full Review', 'Physics-1', 'Learn the basics of measurements and units in this comprehensive session.', 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=800&h=450', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', true, true, 'youtube'),
+('Computer Programming in C: Functions & Pointers', 'Programming in C', 'Master advanced C concepts for your upcoming mid-term exam.', 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=800&h=450', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', true, true, 'youtube'),
+('Basic Electricity: Circuits & Ohm's Law', 'Basic Electricity', 'Interactive session solving circuit problems.', 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800&h=450', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', true, true, 'youtube');

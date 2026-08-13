@@ -201,7 +201,7 @@ function Header() {
         <a href="/" className="flex items-center gap-2">
           {mounted && site.logo_url
             ? <img src={site.logo_url} alt={`${site.brand_name} logo`} className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />
-            : <img src={logo} alt={`${site.brand_name} logo`} className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />}
+            : <img src={LOGO_SRC} alt={`${site.brand_name} logo`} className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />}
           <span className="font-display font-extrabold text-brand text-xl tracking-tight">{site.brand_name}</span>
         </a>
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-foreground/80">

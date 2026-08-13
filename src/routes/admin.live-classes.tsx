@@ -13,6 +13,9 @@ type Row = {
   thumbnail_url: string | null; video_url: string | null;
   is_free: boolean; is_published: boolean; sort_order: number | null;
   scheduled_at: string | null; created_at: string;
+  original_filename?: string | null;
+  file_size_kb?: number | null;
+  drive_mime_type?: string | null;
 };
 
 const empty: Partial<Row> = {

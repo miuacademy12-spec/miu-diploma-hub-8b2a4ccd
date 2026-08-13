@@ -6,7 +6,7 @@ import {
   Users, Video, FileText, FolderOpen, Bot, ClipboardList, UserSquare2,
   Megaphone, Newspaper, ImagePlus, PanelTop, PanelBottom, Search, Palette,
   ShieldCheck, Settings, Bell, ChevronDown, LogOut, User, ChevronLeft, Menu,
-  Plus, Download, Filter, Trash2, Edit3, MoreHorizontal, HardDrive,
+  Plus, Download, Filter, Trash2, Edit3, MoreHorizontal, HardDrive, Cpu,
 } from "lucide-react";
 
 export type NavItem = { to: string; label: string; icon: any; gradient: string; glow: string };

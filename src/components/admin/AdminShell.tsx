@@ -31,6 +31,7 @@ export const NAV: { section: string; items: NavItem[] }[] = [
   { section: "কনটেন্ট", items: [
     { to: "/admin/features", label: "Feature Cards", icon: Sparkles, gradient: "from-amber-300 to-orange-500", glow: "251,191,36" },
     { to: "/admin/ai", label: "MIU Buddy (AI)", icon: Bot, gradient: "from-cyan-400 to-indigo-600", glow: "34,211,238" },
+    { to: "/admin/ai-agent", label: "AI Agent Engine", icon: Cpu, gradient: "from-indigo-500 to-purple-600", glow: "99,102,241" },
   ]},
   { section: "ক্লাউড স্টোরেজ", items: [
     { to: "/admin/drive", label: "Google Drive Status", icon: HardDrive, gradient: "from-blue-400 to-indigo-600", glow: "59,130,246" },

@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { 
   User, Mail, Phone, Building2, Hash, Layers, CalendarDays, 
   ArrowLeft, Loader2, ShieldCheck, GraduationCap, MapPin, 
-  CheckCircle2, Clock, BookOpen, FileText, Smartphone
+  CheckCircle2, Clock, BookOpen, FileText, Smartphone, Camera, X
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -100,8 +100,12 @@ function StudentDetail() {
         <Card className="lg:col-span-2 overflow-hidden border-none shadow-elegant">
           <div className="bg-gradient-to-r from-indigo-600 to-violet-700 p-6 text-white">
             <div className="flex items-center gap-4">
-              <div className="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-md grid place-items-center text-3xl font-black border border-white/30">
-                {student.full_name?.[0]?.toUpperCase() || "S"}
+              <div className="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-md grid place-items-center text-3xl font-black border border-white/30 overflow-hidden">
+                {student.photo_url ? (
+                  <img src={student.photo_url} alt={student.full_name} className="w-full h-full object-cover" />
+                ) : (
+                  student.full_name?.[0]?.toUpperCase() || "S"
+                )}
               </div>
               <div>
                 <h2 className="text-xl font-bold">{student.full_name}</h2>
@@ -131,6 +135,16 @@ function StudentDetail() {
             <DetailItem icon={GraduationCap} label="বোর্ড রোল" value={student.board_roll} />
             <DetailItem icon={CalendarDays} label="রেজিস্ট্রেশন তারিখ" value={student.created_at ? new Date(student.created_at).toLocaleString("bn-BD") : "—"} />
             <DetailItem icon={ShieldCheck} label="Account ID" value={student.id} className="font-mono text-[10px]" />
+            {student.photo_url && (
+              <div className="md:col-span-2 mt-4">
+                <div className="text-[11px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5 mb-2">
+                  <Camera className="w-3 h-3" /> প্রোফাইল ছবি (Full View)
+                </div>
+                <div className="max-w-xs rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                  <img src={student.photo_url} alt="Profile Full" className="w-full h-auto" />
+                </div>
+              </div>
+            )}
           </div>
         </Card>
 

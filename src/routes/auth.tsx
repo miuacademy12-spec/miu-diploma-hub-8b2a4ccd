@@ -22,6 +22,9 @@ import {
   ArrowLeft,
   CheckCircle2,
   AlertCircle,
+  Camera,
+  X,
+  UploadCloud,
 } from "lucide-react";
 
 export const Route = createFileRoute("/auth")({
@@ -82,6 +85,7 @@ const signUpSchema = signInSchema.extend({
   roll_number: z.string().trim().min(1, "রোল নম্বর দিন").max(30),
   board_roll: z.string().trim().min(1, "বোর্ড রোল নম্বর দিন").max(30),
   current_semester: z.string().min(1, "বর্তমান পর্ব সিলেক্ট করুন"),
+  photo_url: z.string().optional(),
 });
 
 const initialForm = {
@@ -95,6 +99,7 @@ const initialForm = {
   roll_number: "",
   board_roll: "",
   current_semester: "",
+  photo_url: "",
 };
 
 function AuthPage() {
@@ -186,6 +191,7 @@ function AuthPage() {
               roll_number: parsed.data.roll_number,
               board_roll: parsed.data.board_roll,
               current_semester: parsed.data.current_semester,
+              photo_url: form.photo_url,
             },
           },
         });
@@ -331,6 +337,47 @@ function AuthPage() {
                       <Field icon={<Hash className="h-4 w-4" />} label="বোর্ড রোল নম্বর" required hint="বাধ্যতামূলক">
                         <input type="text" value={form.board_roll} onChange={(e) => update("board_roll", e.target.value)} className={inputCls} placeholder="বোর্ড রোল নম্বর" />
                       </Field>
+                      <div className="sm:col-span-2">
+                        <Field icon={<Camera className="h-4 w-4" />} label="প্রোফাইল ছবি" hint="ঐচ্ছিক (ব্যানার সাইজ ৪:৩ হলে ভালো)">
+                          <div className="mt-2 flex items-center gap-4">
+                            <div className="relative w-20 h-20 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 grid place-items-center overflow-hidden shrink-0">
+                              {form.photo_url ? (
+                                <>
+                                  <img src={form.photo_url} alt="Profile" className="w-full h-full object-cover" />
+                                  <button
+                                    type="button"
+                                    onClick={() => update("photo_url", "")}
+                                    className="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-500 text-white grid place-items-center shadow-md hover:bg-red-600 transition"
+                                  >
+                                    <X className="w-3 h-3" />
+                                  </button>
+                                </>
+                              ) : (
+                                <Camera className="w-8 h-8 text-slate-300" />
+                              )}
+                            </div>
+                            <div className="flex-1">
+                              <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
+                                <UploadCloud className="w-4 h-4" />
+                                ছবি আপলোড করুন
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  className="hidden"
+                                  onChange={async (e) => {
+                                    const file = e.target.files?.[0];
+                                    if (!file) return;
+                                    const reader = new FileReader();
+                                    reader.onloadend = () => update("photo_url", reader.result as string);
+                                    reader.readAsDataURL(file);
+                                  }}
+                                />
+                              </label>
+                              <p className="text-[10px] text-slate-500 mt-2">ছবিটি প্রোফাইলে প্রদর্শিত হবে</p>
+                            </div>
+                          </div>
+                        </Field>
+                      </div>
                       <Field icon={<Mail className="h-4 w-4" />} label="ইমেইল" required>
                         <input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} className={inputCls} placeholder="you@example.com" required />
                       </Field>

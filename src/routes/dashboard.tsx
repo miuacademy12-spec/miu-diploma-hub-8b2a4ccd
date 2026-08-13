@@ -148,25 +148,53 @@ function StudentPanel({ userId }: { userId: string }) {
         </div>
       )}
 
-      <div className={`${collapsed ? "md:pl-[74px]" : "md:pl-[260px]"} transition-all duration-300`}>
-        <header className="sticky top-0 z-20 h-16 bg-white/90 backdrop-blur border-b border-slate-200 flex items-center gap-3 px-4 md:px-6">
-          <button className="md:hidden p-2" onClick={() => setMobileOpen(true)}><Menu className="w-5 h-5" /></button>
-          <div className="flex-1 flex justify-center">
-            <div className="text-sm font-semibold text-slate-600">
-              স্বাগতম, <span className="text-indigo-700">{profile?.full_name || "শিক্ষার্থী"}</span>
+      <div className={cn(
+        "flex-1 flex flex-col min-h-screen transition-all duration-300",
+        collapsed ? "md:pl-[74px]" : "md:pl-[260px]"
+      )}>
+        <header className="sticky top-0 z-20 h-20 bg-white/70 backdrop-blur-xl border-b border-slate-200/50 flex items-center justify-between px-4 md:px-8">
+          <div className="flex items-center gap-4">
+            <button className="md:hidden p-2 rounded-xl bg-slate-100" onClick={() => setMobileOpen(true)}>
+              <Menu className="w-5 h-5 text-slate-700" />
+            </button>
+            <div className="hidden sm:block">
+              <h2 className="text-lg font-black text-slate-800 leading-tight">
+                {NAV.find(n => n.key === tab)?.label || "Dashboard"}
+              </h2>
+              <p className="text-[11px] text-slate-500 font-medium uppercase tracking-wider">
+                MIU Academy • Student Portal
+              </p>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button className="relative w-10 h-10 grid place-items-center rounded-xl hover:bg-slate-100">
+
+          <div className="flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-slate-100 rounded-xl border border-slate-200/50">
+              <Search className="w-4 h-4 text-slate-400" />
+              <input type="text" placeholder="Search anything..." className="bg-transparent border-none text-xs focus:ring-0 w-32" />
+            </div>
+            
+            <button className="relative w-10 h-10 grid place-items-center rounded-xl bg-slate-100 hover:bg-slate-200 transition-colors">
               <Bell className="w-5 h-5 text-slate-700" />
+              <span className="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"></span>
             </button>
-            <div className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-xl hover:bg-slate-100 cursor-pointer">
-              <div className="w-8 h-8 rounded-full grid place-items-center text-white text-sm font-bold"
-                style={{ background: "linear-gradient(135deg, oklch(0.6 0.22 258), oklch(0.36 0.18 268))" }}>{initial}</div>
-              <div className="hidden sm:block leading-tight">
-                <div className="text-sm font-semibold text-slate-800">{profile?.full_name?.split(" ")[0] || "Student"}</div>
-                <div className="text-[10px] text-slate-500">{profile?.current_semester || "শিক্ষার্থী"}</div>
+
+            <div className="h-8 w-px bg-slate-200 mx-1"></div>
+
+            <div className="flex items-center gap-3 pl-1 pr-1 py-1 rounded-2xl hover:bg-slate-50 transition cursor-pointer group">
+              <div className="text-right hidden sm:block">
+                <div className="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                  {profile?.full_name?.split(" ")[0] || "Student"}
+                </div>
+                <div className="text-[10px] font-bold text-indigo-500/80 uppercase tracking-tighter">
+                  {profile?.current_semester || "Active"}
+                </div>
               </div>
+              <Avatar className="w-10 h-10 border-2 border-white shadow-sm ring-1 ring-slate-200">
+                <AvatarImage src={profile?.avatar_url} />
+                <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-black">
+                  {initial}
+                </AvatarFallback>
+              </Avatar>
             </div>
           </div>
         </header>

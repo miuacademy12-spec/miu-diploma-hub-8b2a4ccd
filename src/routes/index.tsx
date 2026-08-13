@@ -879,7 +879,7 @@ function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-4 gap-10">
         <div>
           <div className="flex items-center gap-2">
-            {site.logo_url
+            {mounted && site.logo_url
               ? <img src={site.logo_url} alt={site.brand_name} className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />
               : <img src={LOGO_SRC} alt={site.brand_name} className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />}
             <div>

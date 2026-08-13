@@ -465,85 +465,97 @@ function BrandPanel({ mode }: { mode: "signin" | "signup" }) {
   const site = useSiteSettings();
   const features = mode === "signin"
     ? [
-        { icon: BookOpen, title: "সম্পূর্ণ Academic Materials", desc: "প্রতিটি পর্বের বই ও suggestion" },
-        { icon: Users, title: "অভিজ্ঞ শিক্ষকমণ্ডলী", desc: "প্রতিটি বিষয়ে expert mentor" },
-        { icon: Sparkles, title: "AI-Powered Learning", desc: "MIU Buddy ২৪/৭ সহায়ক" },
-        { icon: ShieldCheck, title: "নিরাপদ ও Verified", desc: "আপনার data সম্পূর্ণ secure" },
+        { icon: BookOpen, title: "Academic Materials", desc: "বই ও সাজেশনের বিশাল ভাণ্ডার" },
+        { icon: Users, title: "এক্সপার্ট মেন্টরশিপ", desc: "প্রতিটি বিষয়ে অভিজ্ঞ শিক্ষক" },
+        { icon: Sparkles, title: "AI-Powered Learning", desc: "স্মার্ট লার্নিং এক্সপেরিয়েন্স" },
+        { icon: ShieldCheck, title: "নিরাপদ প্ল্যাটফর্ম", desc: "আপনার তথ্য সম্পূর্ণ সুরক্ষিত" },
       ]
     : [
-        { icon: GraduationCap, title: "ডিপ্লোমা ১ম–৮ম পর্ব", desc: "পূর্ণাঙ্গ academic coverage" },
-        { icon: BookOpen, title: "Short Suggestion PDF", desc: "প্রতিটি বিষয়ের quick note" },
-        { icon: Users, title: "Live Classes", desc: "Interactive online sessions" },
-        { icon: Rocket, title: "পরীক্ষা প্রস্তুতি", desc: "Model test ও mock exam" },
+        { icon: GraduationCap, title: "১ম–৮ম সেমিস্টার", desc: "পূর্ণাঙ্গ একাডেমিক কভারেজ" },
+        { icon: BookOpen, title: "শর্ট সাজেশন PDF", desc: "পরীক্ষার সেরা প্রস্তুতির জন্য" },
+        { icon: Users, title: "লাইভ ক্লাস", desc: "সরাসরি শিক্ষকদের সাথে ক্লাস" },
+        { icon: Rocket, title: "ক্যারিয়ার গাইডেন্স", desc: "ভবিষ্যতের জন্য সঠিক নির্দেশনা" },
       ];
 
   return (
-    <div className="relative hidden lg:flex flex-col justify-between p-8 xl:p-12 text-white h-screen overflow-hidden select-none" style={{ background: "linear-gradient(160deg,#1e3a8a 0%,#3730a3 50%,#7c2d92 100%)" }}>
-      {/* Decorative grid */}
-      <div className="absolute inset-0 opacity-[0.08]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "32px 32px" }} />
-      <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-40 blur-3xl animate-pulse" style={{ background: "radial-gradient(circle,#ec4899,transparent 70%)" }} />
-      <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full opacity-40 blur-3xl animate-pulse" style={{ background: "radial-gradient(circle,#06b6d4,transparent 70%)", animationDelay: '3s' }} />
+    <div className="relative hidden lg:flex flex-col p-8 xl:p-12 text-white h-screen overflow-hidden select-none" style={{ background: "linear-gradient(160deg,#1e3a8a 0%,#3730a3 50%,#7c2d92 100%)" }}>
+      {/* Decorative background elements */}
+      <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "radial-gradient(#fff 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
+      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-black/20 via-transparent to-black/40" />
+      <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full opacity-30 blur-3xl animate-pulse" style={{ background: "radial-gradient(circle,#ec4899,transparent 70%)" }} />
+      <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full opacity-30 blur-3xl animate-pulse" style={{ background: "radial-gradient(circle,#06b6d4,transparent 70%)", animationDelay: '3s' }} />
 
-      <div className="relative space-y-8">
+      {/* Header */}
+      <div className="relative z-10 shrink-0">
         <Link to="/" className="flex items-center gap-3 group cursor-pointer w-fit">
-          <div className="h-11 w-11 xl:h-12 xl:w-12 rounded-2xl grid place-items-center shadow-2xl transition group-hover:scale-105 overflow-hidden ring-4 ring-white/10" style={{ background: site.logo_url ? "#fff" : "linear-gradient(135deg,#fff,#e0e7ff)" }}>
+          <div className="h-12 w-12 rounded-2xl grid place-items-center shadow-2xl transition group-hover:scale-105 overflow-hidden ring-4 ring-white/10 bg-white">
             {site.logo_url
               ? <img src={site.logo_url} alt={site.brand_name} className="w-full h-full object-cover" />
               : <GraduationCap className="h-6 w-6 text-blue-700" />}
           </div>
           <div>
-            <div className="text-xl xl:text-2xl font-black tracking-tight group-hover:text-cyan-200 transition">{site.brand_name}</div>
-            <div className="text-[10px] xl:text-xs text-white/70 -mt-0.5 uppercase tracking-widest font-bold">{site.brand_subtitle}</div>
+            <div className="text-2xl font-black tracking-tighter group-hover:text-cyan-300 transition uppercase">{site.brand_name}</div>
+            <div className="text-[10px] text-white/60 -mt-0.5 uppercase tracking-widest font-black italic">{site.brand_subtitle}</div>
           </div>
         </Link>
+      </div>
 
-        <div>
-          <h2 className="text-3xl xl:text-4xl font-black leading-tight mb-4 drop-shadow-lg">
+      {/* Content */}
+      <div className="relative z-10 flex-1 flex flex-col justify-center max-w-sm">
+        <div className="animate-in slide-in-from-left duration-700">
+          <h2 className="text-4xl xl:text-5xl font-black leading-[1.1] mb-6 drop-shadow-2xl">
             {mode === "signin" ? (
-              <>স্বাগতম, <br /><span className="bg-gradient-to-r from-cyan-300 via-pink-300 to-yellow-200 bg-clip-text text-transparent">শেখা শুরু করুন</span></>
+              <>স্বাগতম, <br /><span className="bg-gradient-to-r from-cyan-300 via-emerald-300 to-yellow-200 bg-clip-text text-transparent underline decoration-white/10 underline-offset-8">শেখা শুরু করুন</span></>
             ) : (
-              <>যোগ দিন <br /><span className="bg-gradient-to-r from-cyan-300 via-pink-300 to-yellow-200 bg-clip-text text-transparent">MIU Academy তে</span></>
+              <>যোগ দিন <br /><span className="bg-gradient-to-r from-cyan-300 via-pink-300 to-yellow-200 bg-clip-text text-transparent underline decoration-white/10 underline-offset-8">MIU Academy তে</span></>
             )}
           </h2>
-          <p className="text-white/75 text-sm xl:text-base leading-relaxed max-w-sm">
+          <p className="text-white/80 text-base xl:text-lg leading-relaxed mb-10 font-medium">
             {mode === "signin"
-              ? "বাংলাদেশের ডিপ্লোমা ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য সবচেয়ে বিশ্বস্ত online academic platform এ ফিরে আসার জন্য ধন্যবাদ।"
-              : "৩০+ টেকনোলজির শিক্ষার্থীদের জন্য পূর্ণাঙ্গ academic support, live classes, materials এবং AI-powered learning experience।"}
+              ? "বাংলাদেশের ডিপ্লোমা ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য সবচেয়ে বিশ্বস্ত অনলাইন একাডেমিক প্ল্যাটফর্মে ফিরে আসার জন্য ধন্যবাদ।"
+              : "৩০+ টেকনোলজির শিক্ষার্থীদের জন্য পূর্ণাঙ্গ একাডেমিক সাপোর্ট, লাইভ ক্লাস, ম্যাটেরিয়ালস এবং AI-পাওয়ারড লার্নিং এক্সপেরিয়েন্স।"}
           </p>
         </div>
-      </div>
 
-      <div className="relative grid grid-cols-1 gap-3 xl:gap-4 my-8">
-        {features.map((f) => (
-          <div key={f.title} className="flex items-center gap-4 p-3 xl:p-4 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:bg-white/10 transition group cursor-default">
-            <div className="h-10 w-10 xl:h-12 xl:w-12 shrink-0 rounded-xl grid place-items-center shadow-xl transition group-hover:scale-110" style={{ background: "linear-gradient(135deg,#06b6d4,#8b5cf6)" }}>
-              <f.icon className="h-5 w-5 xl:h-6 xl:w-6 text-white" />
+        <div className="grid grid-cols-1 gap-4">
+          {features.map((f, i) => (
+            <div key={f.title} 
+                 className="flex items-center gap-4 p-4 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/20 transition-all group cursor-default shadow-lg animate-in slide-in-from-left"
+                 style={{ animationDelay: `${(i + 1) * 100}ms` }}>
+              <div className="h-11 w-11 shrink-0 rounded-xl grid place-items-center shadow-xl transition group-hover:scale-110 group-hover:rotate-3" style={{ background: "linear-gradient(135deg,#3b82f6,#8b5cf6)" }}>
+                <f.icon className="h-5 w-5 text-white" />
+              </div>
+              <div className="min-w-0">
+                <div className="font-bold text-sm xl:text-base text-white tracking-tight">{f.title}</div>
+                <div className="text-[11px] xl:text-xs text-white/60 group-hover:text-white/90 transition">{f.desc}</div>
+              </div>
             </div>
-            <div className="min-w-0">
-              <div className="font-bold text-sm xl:text-base">{f.title}</div>
-              <div className="text-[10px] xl:text-xs text-white/60 group-hover:text-white/80 transition">{f.desc}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="relative flex items-center gap-4 pt-6 border-t border-white/10">
-        <div className="flex -space-x-3">
-          {["https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=64&h=64&fit=crop&q=80", 
-            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=64&h=64&fit=crop&q=80"
-          ].map((url, i) => (
-            <img key={i} src={url} className="h-9 w-9 xl:h-10 xl:w-10 rounded-full border-2 border-indigo-900 object-cover" alt="student" />
           ))}
-          <div className="h-9 w-9 xl:h-10 xl:w-10 rounded-full border-2 border-indigo-900 bg-brand-accent grid place-items-center text-[10px] font-bold">+</div>
         </div>
-        <div className="text-xs xl:text-sm text-white/80">
-          <div className="font-black text-white">১০,০০০+ শিক্ষার্থী</div>
-          <div className="text-white/60 text-[10px] xl:text-xs">ইতোমধ্যে আমাদের সাথে যুক্ত হয়েছেন</div>
+      </div>
+
+      {/* Footer */}
+      <div className="relative z-10 shrink-0 pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className="flex -space-x-3">
+            {["https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=64&h=64&fit=crop&q=80", 
+              "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&q=80",
+              "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&q=80"
+            ].map((url, i) => (
+              <img key={i} src={url} className="h-10 w-10 rounded-full border-2 border-indigo-900 object-cover shadow-2xl" alt="student" />
+            ))}
+          </div>
+          <div>
+            <div className="text-sm font-black text-white leading-none">১০,০০০+ শিক্ষার্থী</div>
+            <div className="text-[10px] text-white/50 font-bold uppercase tracking-tighter">আমাদের সাথে যুক্ত</div>
+          </div>
         </div>
+        <div className="text-[10px] text-white/30 font-medium">© {new Date().getFullYear()} MIU ACADEMY</div>
       </div>
     </div>
+  );
+}
+
 
   );
 }

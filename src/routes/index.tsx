@@ -881,7 +881,7 @@ function Footer() {
           <div className="flex items-center gap-2">
             {site.logo_url
               ? <img src={site.logo_url} alt={site.brand_name} className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />
-              : <img src="/assets/miu-logo-DnXq2mei.jpg" alt={site.brand_name} className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />}
+              : <img src={LOGO_SRC} alt={site.brand_name} className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />}
             <div>
               <div className="font-display font-extrabold text-xl">{site.brand_name}</div>
               <div className="text-xs text-brand-foreground/70">{site.brand_subtitle}</div>

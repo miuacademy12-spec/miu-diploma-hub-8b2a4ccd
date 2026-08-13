@@ -191,6 +191,7 @@ function StudentPanel({ userId }: { userId: string }) {
           {tab === "profile" && <ProfileTab profile={profile} onSaved={(p: any) => setProfile(p)} userId={userId} />}
         </main>
       </div>
+      <AIAssistant />
       <Outlet />
     </div>
   );

@@ -293,7 +293,7 @@ function HomeTab({ profile, setTab }: any) {
         <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-indigo-500/10 to-transparent pointer-events-none"></div>
         <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none"></div>
         <div className="absolute top-10 right-10 opacity-10 pointer-events-none">
-          <GraduationCap size={200} weight="fill" />
+          <GraduationCap size={200} className="fill-current" />
         </div>
       </div>
 

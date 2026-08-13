@@ -9,9 +9,9 @@ export function isGoogleDriveConfigured(): boolean {
 }
 
 function driveHeaders() {
-  const lovable = process.env.LOVABLE_API_KEY;
-  const drive = process.env.GOOGLE_DRIVE_API_KEY;
-  const token = process.env.GOOGLE_DRIVE_ACCESS_TOKEN;
+  const lovable = process.env['LOVABLE_API_KEY'];
+  const drive = process.env['GOOGLE_DRIVE_API_KEY'];
+  const token = process.env['GOOGLE_DRIVE_ACCESS_TOKEN'];
 
   if (token) {
     return { Authorization: `Bearer ${token}` };

@@ -6,6 +6,7 @@ import {
   Facebook, Youtube, Instagram, Send, Sparkles, Play, Star, ArrowRight, Menu, X
 } from "lucide-react";
 import logo from "@/assets/miu-logo.jpg";
+const LOGO_SRC = "/assets/miu-logo-DnXq2mei.jpg";
 import { useSiteSettings } from "@/hooks/use-site-settings";
 import banner1 from "@/assets/hero-banner-1.jpg";
 import banner2 from "@/assets/hero-banner-2.jpg";

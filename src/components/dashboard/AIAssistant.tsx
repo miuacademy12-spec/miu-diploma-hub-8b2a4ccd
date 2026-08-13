@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { getAIAssistantResponse } from "@/lib/ai.functions";
 import { X, Bot, User, Loader2, Sparkles, Minus, Maximize2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,7 +14,6 @@ export function AIAssistant() {
   const [isLoading, setIsLoading] = useState(false);
   
   const scrollRef = useRef<HTMLDivElement>(null);
-  const assistantFn = useServerFn(getAIAssistantResponse);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -32,9 +30,12 @@ export function AIAssistant() {
     setIsLoading(true);
 
     try {
-      const res = await assistantFn({
-        messages: [...messages, { role: "user", content: input }],
-        conversation_id: conversationId || undefined
+      // Direct call to server function
+      const res = await getAIAssistantResponse({
+        data: {
+          messages: [...messages, { role: "user", content: input }],
+          conversation_id: conversationId || undefined
+        }
       });
       
       setMessages(prev => [...prev, res.message]);

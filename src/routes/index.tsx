@@ -869,6 +869,8 @@ function CTASection() {
 
 function Footer() {
   const site = useSiteSettings();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
   const socials = [
     { icon: Facebook, href: site.facebook, label: "Facebook" },
     { icon: Youtube, href: site.youtube, label: "YouTube" },

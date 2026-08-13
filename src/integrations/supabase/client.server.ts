@@ -40,7 +40,7 @@ function createSupabaseAdminClient() {
 
   if (!key) {
     console.warn("[Supabase] SUPABASE_SERVICE_ROLE_KEY is missing. Falling back to publishable key.");
-    key = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+    key = process.env['SUPABASE_PUBLISHABLE_KEY'] || process.env['VITE_SUPABASE_PUBLISHABLE_KEY'];
   }
 
   if (!key) {

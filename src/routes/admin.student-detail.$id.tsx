@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/admin/students/$id")({
+export const Route = createFileRoute("/admin/student-detail/$id")({
   component: StudentDetail,
 });
 

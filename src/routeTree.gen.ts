@@ -37,6 +37,7 @@ import { Route as AdminBannersRouteImport } from './routes/admin.banners'
 import { Route as AdminAiRouteImport } from './routes/admin.ai'
 import { Route as AdminSettingsIndexRouteImport } from './routes/admin.settings.index'
 import { Route as ApiPublicDownloadRouteImport } from './routes/api/public/download'
+import { Route as AdminStudentDetailIdRouteImport } from './routes/admin.student-detail.$id'
 import { Route as AdminSettingsThemeRouteImport } from './routes/admin.settings.theme'
 import { Route as AdminSettingsSeoRouteImport } from './routes/admin.settings.seo'
 import { Route as AdminSettingsHeaderRouteImport } from './routes/admin.settings.header'
@@ -187,6 +188,11 @@ const ApiPublicDownloadRoute = ApiPublicDownloadRouteImport.update({
   path: '/api/public/download',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminStudentDetailIdRoute = AdminStudentDetailIdRouteImport.update({
+  id: '/student-detail/$id',
+  path: '/student-detail/$id',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminSettingsThemeRoute = AdminSettingsThemeRouteImport.update({
   id: '/theme',
   path: '/theme',
@@ -267,6 +273,7 @@ export interface FileRoutesByFullPath {
   '/admin/settings/header': typeof AdminSettingsHeaderRoute
   '/admin/settings/seo': typeof AdminSettingsSeoRoute
   '/admin/settings/theme': typeof AdminSettingsThemeRoute
+  '/admin/student-detail/$id': typeof AdminStudentDetailIdRoute
   '/api/public/download': typeof ApiPublicDownloadRoute
   '/admin/settings/': typeof AdminSettingsIndexRoute
   '/api/public/admin/upload-drive': typeof ApiPublicAdminUploadDriveRoute
@@ -304,6 +311,7 @@ export interface FileRoutesByTo {
   '/admin/settings/header': typeof AdminSettingsHeaderRoute
   '/admin/settings/seo': typeof AdminSettingsSeoRoute
   '/admin/settings/theme': typeof AdminSettingsThemeRoute
+  '/admin/student-detail/$id': typeof AdminStudentDetailIdRoute
   '/api/public/download': typeof ApiPublicDownloadRoute
   '/admin/settings': typeof AdminSettingsIndexRoute
   '/api/public/admin/upload-drive': typeof ApiPublicAdminUploadDriveRoute
@@ -344,6 +352,7 @@ export interface FileRoutesById {
   '/admin/settings/header': typeof AdminSettingsHeaderRoute
   '/admin/settings/seo': typeof AdminSettingsSeoRoute
   '/admin/settings/theme': typeof AdminSettingsThemeRoute
+  '/admin/student-detail/$id': typeof AdminStudentDetailIdRoute
   '/api/public/download': typeof ApiPublicDownloadRoute
   '/admin/settings/': typeof AdminSettingsIndexRoute
   '/api/public/admin/upload-drive': typeof ApiPublicAdminUploadDriveRoute
@@ -385,6 +394,7 @@ export interface FileRouteTypes {
     | '/admin/settings/header'
     | '/admin/settings/seo'
     | '/admin/settings/theme'
+    | '/admin/student-detail/$id'
     | '/api/public/download'
     | '/admin/settings/'
     | '/api/public/admin/upload-drive'
@@ -422,6 +432,7 @@ export interface FileRouteTypes {
     | '/admin/settings/header'
     | '/admin/settings/seo'
     | '/admin/settings/theme'
+    | '/admin/student-detail/$id'
     | '/api/public/download'
     | '/admin/settings'
     | '/api/public/admin/upload-drive'
@@ -461,6 +472,7 @@ export interface FileRouteTypes {
     | '/admin/settings/header'
     | '/admin/settings/seo'
     | '/admin/settings/theme'
+    | '/admin/student-detail/$id'
     | '/api/public/download'
     | '/admin/settings/'
     | '/api/public/admin/upload-drive'
@@ -681,6 +693,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicDownloadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/student-detail/$id': {
+      id: '/admin/student-detail/$id'
+      path: '/student-detail/$id'
+      fullPath: '/admin/student-detail/$id'
+      preLoaderRoute: typeof AdminStudentDetailIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/settings/theme': {
       id: '/admin/settings/theme'
       path: '/theme'
@@ -790,6 +809,7 @@ interface AdminRouteChildren {
   AdminTeachersRoute: typeof AdminTeachersRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  AdminStudentDetailIdRoute: typeof AdminStudentDetailIdRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
@@ -813,6 +833,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminTeachersRoute: AdminTeachersRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
+  AdminStudentDetailIdRoute: AdminStudentDetailIdRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)

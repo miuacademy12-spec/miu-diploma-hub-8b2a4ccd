@@ -408,7 +408,7 @@ function BooksSection() {
               key={c.semester}
               to="/suggestions/$semester"
               params={{ semester: String(c.semester) }}
-              search={{}}
+              search={{ download: undefined, thanks: undefined }}
               className="text-left group bg-white rounded-3xl border border-border shadow-soft hover:shadow-elegant hover:-translate-y-2 transition-all duration-500 overflow-hidden block"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
@@ -435,7 +435,7 @@ function BooksSection() {
           ))}
         </div>
         <div className="mt-14 text-center">
-          <Link to="/auth" search={{ mode: "signup" }} className="inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-7 py-3 font-semibold shadow-elegant hover:opacity-95 transition">
+          <Link to="/auth" search={{ mode: "signup", redirect: undefined }} className="inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-7 py-3 font-semibold shadow-elegant hover:opacity-95 transition">
             রেজিস্ট্রেশন করে সব সাজেশন পাও <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

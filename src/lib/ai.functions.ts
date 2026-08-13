@@ -24,12 +24,6 @@ export const getAIAssistantResponse = createServerFn({ method: "POST" })
     const trainingData = aiConfig?.training_data || '';
     const geminiKey = aiConfig?.gemini_api_key;
 
-    // TODO: In a real production app, if activeProvider === 'gemini', 
-    // we would use geminiKey to call Google Gemini Pro API.
-    // For this prototype, we'll continue using the primary AI logic 
-    // but we'll include the custom system prompt and training data context.
-
-    const userId = context.userId;
 
     let conversationId = data.conversation_id;
     if (!conversationId) {

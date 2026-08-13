@@ -164,8 +164,8 @@ function AIAgentAdmin() {
             </div>
 
             <div className="mt-8 flex justify-end">
-              <BtnPrimary icon={Save} onClick={handleSave} loading={saving}>
-                কনফিগারেশন সেভ করুন
+              <BtnPrimary icon={Save} onClick={handleSave} disabled={saving}>
+                {saving ? "সংরক্ষণ হচ্ছে..." : "কনফিগারেশন সেভ করুন"}
               </BtnPrimary>
             </div>
           </Card>

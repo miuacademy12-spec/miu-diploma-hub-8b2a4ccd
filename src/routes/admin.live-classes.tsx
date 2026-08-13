@@ -13,6 +13,9 @@ type Row = {
   thumbnail_url: string | null; video_url: string | null;
   is_free: boolean; is_published: boolean; sort_order: number | null;
   scheduled_at: string | null; created_at: string;
+  original_filename?: string | null;
+  file_size_kb?: number | null;
+  drive_mime_type?: string | null;
 };
 
 const empty: Partial<Row> = {
@@ -67,20 +70,23 @@ function LiveClasses() {
         sort_order: Number(editing.sort_order ?? 0),
         scheduled_at: editing.scheduled_at || null,
       };
-      if ((editing as any).id) {
-        const { error } = await supabase.from("live_classes").update(payload).eq("id", (editing as any).id);
+      if (editing.id) {
+        const { error } = await supabase.from("live_classes").update(payload).eq("id", editing.id);
         if (error) throw error;
-        toast.success("সফলভাবে আপডেট হয়েছে");
+        toast.success("সফলভাবে আপডেট হয়েছে ✓");
       } else {
         const { error } = await supabase.from("live_classes").insert(payload);
         if (error) throw error;
-        toast.success("সফলভাবে তৈরি হয়েছে");
+        toast.success("সফলভাবে তৈরি হয়েছে ✓");
       }
       setEditing(null);
       await load();
-
-    } catch (e: any) { toast.error(e?.message || "সেভ ব্যর্থ"); }
-    finally { setSaving(false); }
+    } catch (e: any) { 
+      console.error("Save error:", e);
+      toast.error(e?.message || "সেভ ব্যর্থ"); 
+    } finally { 
+      setSaving(false); 
+    }
   }
 
   async function remove(id: string) {

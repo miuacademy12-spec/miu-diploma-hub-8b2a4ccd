@@ -911,9 +911,9 @@ function Footer() {
         </div>
         <div>
           <div className="font-semibold mb-4">যোগাযোগ</div>
-          {site.phone && <p className="text-sm text-brand-foreground/75 mt-1">সাপোর্ট: <a href={`tel:${site.phone}`} className="hover:text-white">{site.phone}</a></p>}
-          {site.email && <p className="text-sm text-brand-foreground/75 mt-1"><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></p>}
-          {site.address && <p className="text-sm text-brand-foreground/75 mt-1">{site.address}</p>}
+          {mounted && site.phone && <p className="text-sm text-brand-foreground/75 mt-1">সাপোর্ট: <a href={`tel:${site.phone}`} className="hover:text-white">{site.phone}</a></p>}
+          {mounted && site.email && <p className="text-sm text-brand-foreground/75 mt-1"><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></p>}
+          {mounted && site.address && <p className="text-sm text-brand-foreground/75 mt-1">{site.address}</p>}
           {socials.length > 0 && (
             <div className="mt-4 flex gap-2">
               {socials.map(s => (

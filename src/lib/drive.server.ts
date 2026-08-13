@@ -2,9 +2,9 @@
 const GATEWAY = "https://connector-gateway.lovable.dev/google_drive";
 
 export function isGoogleDriveConfigured(): boolean {
-  const lovable = process.env.LOVABLE_API_KEY;
-  const drive = process.env.GOOGLE_DRIVE_API_KEY;
-  const token = process.env.GOOGLE_DRIVE_ACCESS_TOKEN;
+  const lovable = process.env['LOVABLE_API_KEY'];
+  const drive = process.env['GOOGLE_DRIVE_API_KEY'];
+  const token = process.env['GOOGLE_DRIVE_ACCESS_TOKEN'];
   return Boolean((lovable && drive) || token);
 }
 

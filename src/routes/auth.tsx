@@ -220,7 +220,7 @@ function AuthPage() {
     <div className="min-h-screen lg:h-screen w-full relative overflow-hidden bg-slate-950">
       {/* Ambient orbs */}
       <div className="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full opacity-40 blur-[120px] animate-pulse" style={{ background: "radial-gradient(circle,#3b82f6,transparent 70%)" }} />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 h-[600px] w-[600px] rounded-full opacity-30 blur-[140px] animate-pulse" style={{ background: "radial-gradient(circle,#8b5cf6,transparent 70%)" }} style={{ animationDelay: '2s' }} />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 h-[600px] w-[600px] rounded-full opacity-30 blur-[140px] animate-pulse" style={{ background: "radial-gradient(circle,#8b5cf6,transparent 70%)", animationDelay: '2s' }} />
       <div className="pointer-events-none absolute top-1/4 right-1/3 h-96 w-96 rounded-full opacity-20 blur-[100px]" style={{ background: "radial-gradient(circle,#06b6d4,transparent 70%)" }} />
 
       <div className="relative z-10 min-h-screen lg:h-screen w-full grid lg:grid-cols-[42%_58%] xl:grid-cols-[40%_60%] overflow-hidden">

@@ -224,7 +224,7 @@ function Students() {
                     <td className="px-4 py-3 text-right">
                       <div className="flex justify-end gap-2">
                         <Link
-                          to="/admin/students/$id"
+                          to="/admin/student-detail/$id"
                           params={{ id: r.id }}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-xs transition border border-blue-200/80 shadow-sm"
                           title="বিস্তারিত আলাদা পেজে দেখুন"

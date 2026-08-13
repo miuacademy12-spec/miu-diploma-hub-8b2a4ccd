@@ -238,7 +238,7 @@ function SemesterPage() {
             <div className="relative text-center">
               <h3 className="text-2xl sm:text-3xl font-extrabold">এখনই {s.label}-এ ভর্তি হও</h3>
               <p className="mt-2 text-white/90">সম্পূর্ণ প্যাকেজে থাকছে লাইভ ক্লাস, রেকর্ডিং, শিট, মডেল টেস্ট আর ২৪/৭ সাপোর্ট।</p>
-              <Link to="/auth" search={{ mode: "signup", redirect: undefined }} className="mt-6 inline-flex items-center gap-2 rounded-full bg-white text-brand px-7 py-3 font-bold shadow-elegant hover:opacity-95 transition">
+              <Link to="/auth" search={{ mode: "signup", redirect: undefined } as any} className="mt-6 inline-flex items-center gap-2 rounded-full bg-white text-brand px-7 py-3 font-bold shadow-elegant hover:opacity-95 transition">
                 রেজিস্ট্রেশন করো <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

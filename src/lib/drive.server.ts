@@ -26,7 +26,7 @@ function driveHeaders() {
 }
 
 async function driveFetch(path: string, init: RequestInit = {}) {
-  const token = process.env.GOOGLE_DRIVE_ACCESS_TOKEN;
+  const token = process.env['GOOGLE_DRIVE_ACCESS_TOKEN'];
   const url = token ? `https://www.googleapis.com${path}` : `${GATEWAY}${path}`;
   const res = await fetch(url, {
     ...init,

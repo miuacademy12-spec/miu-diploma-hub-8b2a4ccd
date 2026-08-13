@@ -34,6 +34,7 @@ import { Route as AdminDriveRouteImport } from './routes/admin.drive'
 import { Route as AdminBooksRouteImport } from './routes/admin.books'
 import { Route as AdminBlogRouteImport } from './routes/admin.blog'
 import { Route as AdminBannersRouteImport } from './routes/admin.banners'
+import { Route as AdminAiAgentRouteImport } from './routes/admin.ai-agent'
 import { Route as AdminAiRouteImport } from './routes/admin.ai'
 import { Route as AdminSettingsIndexRouteImport } from './routes/admin.settings.index'
 import { Route as ApiPublicDownloadRouteImport } from './routes/api/public/download'
@@ -173,6 +174,11 @@ const AdminBannersRoute = AdminBannersRouteImport.update({
   path: '/banners',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAiAgentRoute = AdminAiAgentRouteImport.update({
+  id: '/ai-agent',
+  path: '/ai-agent',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAiRoute = AdminAiRouteImport.update({
   id: '/ai',
   path: '/ai',
@@ -247,6 +253,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/admin/ai': typeof AdminAiRoute
+  '/admin/ai-agent': typeof AdminAiAgentRoute
   '/admin/banners': typeof AdminBannersRoute
   '/admin/blog': typeof AdminBlogRoute
   '/admin/books': typeof AdminBooksRoute
@@ -286,6 +293,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/admin/ai': typeof AdminAiRoute
+  '/admin/ai-agent': typeof AdminAiAgentRoute
   '/admin/banners': typeof AdminBannersRoute
   '/admin/blog': typeof AdminBlogRoute
   '/admin/books': typeof AdminBooksRoute
@@ -326,6 +334,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/admin/ai': typeof AdminAiRoute
+  '/admin/ai-agent': typeof AdminAiAgentRoute
   '/admin/banners': typeof AdminBannersRoute
   '/admin/blog': typeof AdminBlogRoute
   '/admin/books': typeof AdminBooksRoute
@@ -368,6 +377,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dashboard'
     | '/admin/ai'
+    | '/admin/ai-agent'
     | '/admin/banners'
     | '/admin/blog'
     | '/admin/books'
@@ -407,6 +417,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dashboard'
     | '/admin/ai'
+    | '/admin/ai-agent'
     | '/admin/banners'
     | '/admin/blog'
     | '/admin/books'
@@ -446,6 +457,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dashboard'
     | '/admin/ai'
+    | '/admin/ai-agent'
     | '/admin/banners'
     | '/admin/blog'
     | '/admin/books'
@@ -672,6 +684,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminBannersRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/ai-agent': {
+      id: '/admin/ai-agent'
+      path: '/ai-agent'
+      fullPath: '/admin/ai-agent'
+      preLoaderRoute: typeof AdminAiAgentRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/ai': {
       id: '/admin/ai'
       path: '/ai'
@@ -790,6 +809,7 @@ const AdminSettingsRouteWithChildren = AdminSettingsRoute._addFileChildren(
 
 interface AdminRouteChildren {
   AdminAiRoute: typeof AdminAiRoute
+  AdminAiAgentRoute: typeof AdminAiAgentRoute
   AdminBannersRoute: typeof AdminBannersRoute
   AdminBlogRoute: typeof AdminBlogRoute
   AdminBooksRoute: typeof AdminBooksRoute
@@ -814,6 +834,7 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAiRoute: AdminAiRoute,
+  AdminAiAgentRoute: AdminAiAgentRoute,
   AdminBannersRoute: AdminBannersRoute,
   AdminBlogRoute: AdminBlogRoute,
   AdminBooksRoute: AdminBooksRoute,

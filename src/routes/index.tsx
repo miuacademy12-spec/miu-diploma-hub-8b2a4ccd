@@ -6,6 +6,7 @@ import {
   Facebook, Youtube, Instagram, Send, Sparkles, Play, Star, ArrowRight, Menu, X
 } from "lucide-react";
 import logo from "@/assets/miu-logo.jpg";
+const LOGO_SRC = "/assets/miu-logo-DnXq2mei.jpg";
 import { useSiteSettings } from "@/hooks/use-site-settings";
 import banner1 from "@/assets/hero-banner-1.jpg";
 import banner2 from "@/assets/hero-banner-2.jpg";
@@ -200,7 +201,7 @@ function Header() {
         <a href="/" className="flex items-center gap-2">
           {mounted && site.logo_url
             ? <img src={site.logo_url} alt={`${site.brand_name} logo`} className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />
-            : <img src={logo} alt={`${site.brand_name} logo`} className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />}
+            : <img src={LOGO_SRC} alt={`${site.brand_name} logo`} className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />}
           <span className="font-display font-extrabold text-brand text-xl tracking-tight">{site.brand_name}</span>
         </a>
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-foreground/80">
@@ -868,6 +869,8 @@ function CTASection() {
 
 function Footer() {
   const site = useSiteSettings();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
   const socials = [
     { icon: Facebook, href: site.facebook, label: "Facebook" },
     { icon: Youtube, href: site.youtube, label: "YouTube" },
@@ -878,9 +881,9 @@ function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-4 gap-10">
         <div>
           <div className="flex items-center gap-2">
-            {site.logo_url
+            {mounted && site.logo_url
               ? <img src={site.logo_url} alt={site.brand_name} className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />
-              : <img src={logo} alt={site.brand_name} className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />}
+              : <img src={LOGO_SRC} alt={site.brand_name} className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />}
             <div>
               <div className="font-display font-extrabold text-xl">{site.brand_name}</div>
               <div className="text-xs text-brand-foreground/70">{site.brand_subtitle}</div>
@@ -908,7 +911,7 @@ function Footer() {
         </div>
         <div>
           <div className="font-semibold mb-4">যোগাযোগ</div>
-          {site.phone && <p className="text-sm text-brand-foreground/75">সাপোর্ট: <a href={`tel:${site.phone}`} className="hover:text-white">{site.phone}</a></p>}
+          {site.phone && <p className="text-sm text-brand-foreground/75 mt-1">সাপোর্ট: <a href={`tel:${site.phone}`} className="hover:text-white">{site.phone}</a></p>}
           {site.email && <p className="text-sm text-brand-foreground/75 mt-1"><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></p>}
           {site.address && <p className="text-sm text-brand-foreground/75 mt-1">{site.address}</p>}
           {socials.length > 0 && (
@@ -923,7 +926,7 @@ function Footer() {
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-white/10 text-center text-xs text-brand-foreground/60">
-        © {new Date().getFullYear()} {site.brand_name} — {site.brand_subtitle}. All rights reserved.
+        © {mounted ? new Date().getFullYear() : "2026"} {site.brand_name} — {site.brand_subtitle}. All rights reserved.
       </div>
     </footer>
   );

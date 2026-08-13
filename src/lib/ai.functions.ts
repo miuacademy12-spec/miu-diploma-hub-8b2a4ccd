@@ -17,6 +17,14 @@ export const getAIAssistantResponse = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const userId = context.userId;
 
+    // Fetch AI configuration
+    const { data: aiConfig } = await supabaseAdmin.from("ai_config").select("*").single();
+    const activeProvider = aiConfig?.active_provider || 'lovable';
+    const systemPrompt = aiConfig?.system_prompt || 'You are a helpful assistant.';
+    const trainingData = aiConfig?.training_data || '';
+    const geminiKey = aiConfig?.gemini_api_key;
+
+
     let conversationId = data.conversation_id;
     if (!conversationId) {
       const { data: conv, error } = await supabaseAdmin.from("ai_conversations")

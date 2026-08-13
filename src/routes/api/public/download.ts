@@ -10,7 +10,7 @@ export const Route = createFileRoute("/api/public/download")({
         const exp = Number(url.searchParams.get("e") ?? "0");
         const filename = url.searchParams.get("n") ?? "download";
         const sig = url.searchParams.get("s") ?? "";
-        const secret = process.env['DOWNLOAD_URL_SIGNING_SECRET'];
+        const secret = (import.meta as any).env.SSR ? process.env['DOWNLOAD_URL_SIGNING_SECRET'] : undefined;
         if (!fileId || !exp || !sig || !secret) return new Response("Bad request", { status: 400 });
         if (Date.now() / 1000 > exp) return new Response("Link expired", { status: 410 });
         const expected = createHmac("sha256", secret).update(`${fileId}.${exp}.${filename}`).digest("hex");

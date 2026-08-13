@@ -182,7 +182,7 @@ export const getDownloadUrl = createServerFn({ method: "POST" })
     if (error || !row || !row.is_active || !row.drive_file_id) throw new Error("File unavailable");
 
     const { createHmac } = await import("node:crypto");
-    const secret = process.env['DOWNLOAD_URL_SIGNING_SECRET']!;
+    const secret = (import.meta as any).env.SSR ? process.env['DOWNLOAD_URL_SIGNING_SECRET']! : '';
     const exp = Math.floor(Date.now() / 1000) + 300; // 5 minutes
     const filename = (row.original_filename || row.title || "download") as string;
     const payload = `${row.drive_file_id}.${exp}.${filename}`;

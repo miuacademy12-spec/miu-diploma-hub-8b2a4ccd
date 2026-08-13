@@ -478,64 +478,72 @@ function BrandPanel({ mode }: { mode: "signin" | "signup" }) {
       ];
 
   return (
-    <div className="relative hidden lg:flex flex-col justify-between p-12 text-white overflow-hidden" style={{ background: "linear-gradient(160deg,#1e3a8a 0%,#3730a3 50%,#7c2d92 100%)" }}>
+    <div className="relative hidden lg:flex flex-col justify-between p-8 xl:p-12 text-white h-screen overflow-hidden select-none" style={{ background: "linear-gradient(160deg,#1e3a8a 0%,#3730a3 50%,#7c2d92 100%)" }}>
       {/* Decorative grid */}
       <div className="absolute inset-0 opacity-[0.08]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "32px 32px" }} />
-      <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle,#ec4899,transparent 70%)" }} />
-      <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle,#06b6d4,transparent 70%)" }} />
+      <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-40 blur-3xl animate-pulse" style={{ background: "radial-gradient(circle,#ec4899,transparent 70%)" }} />
+      <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full opacity-40 blur-3xl animate-pulse" style={{ background: "radial-gradient(circle,#06b6d4,transparent 70%)", animationDelay: '3s' }} />
 
-      <div className="relative">
-        <Link to="/" className="flex items-center gap-3 mb-10 group cursor-pointer w-fit">
-          <div className="h-12 w-12 rounded-2xl grid place-items-center shadow-xl transition group-hover:scale-105 overflow-hidden" style={{ background: site.logo_url ? "#fff" : "linear-gradient(135deg,#fff,#e0e7ff)" }}>
+      <div className="relative space-y-8">
+        <Link to="/" className="flex items-center gap-3 group cursor-pointer w-fit">
+          <div className="h-11 w-11 xl:h-12 xl:w-12 rounded-2xl grid place-items-center shadow-2xl transition group-hover:scale-105 overflow-hidden ring-4 ring-white/10" style={{ background: site.logo_url ? "#fff" : "linear-gradient(135deg,#fff,#e0e7ff)" }}>
             {site.logo_url
               ? <img src={site.logo_url} alt={site.brand_name} className="w-full h-full object-cover" />
               : <GraduationCap className="h-6 w-6 text-blue-700" />}
           </div>
           <div>
-            <div className="text-2xl font-black tracking-tight group-hover:text-cyan-200 transition">{site.brand_name}</div>
-            <div className="text-xs text-white/70 -mt-0.5">{site.brand_subtitle}</div>
+            <div className="text-xl xl:text-2xl font-black tracking-tight group-hover:text-cyan-200 transition">{site.brand_name}</div>
+            <div className="text-[10px] xl:text-xs text-white/70 -mt-0.5 uppercase tracking-widest font-bold">{site.brand_subtitle}</div>
           </div>
         </Link>
 
-        <h2 className="text-4xl font-black leading-tight mb-4">
-          {mode === "signin" ? (
-            <>স্বাগতম, <br /><span className="bg-gradient-to-r from-cyan-300 via-pink-300 to-yellow-200 bg-clip-text text-transparent">শেখা শুরু করুন</span></>
-          ) : (
-            <>যোগ দিন <br /><span className="bg-gradient-to-r from-cyan-300 via-pink-300 to-yellow-200 bg-clip-text text-transparent">MIU Academy তে</span></>
-          )}
-        </h2>
-        <p className="text-white/75 text-base leading-relaxed max-w-md">
-          {mode === "signin"
-            ? "বাংলাদেশের ডিপ্লোমা ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য সবচেয়ে বিশ্বস্ত online academic platform এ ফিরে আসার জন্য ধন্যবাদ।"
-            : "৩০+ টেকনোলজির শিক্ষার্থীদের জন্য পূর্ণাঙ্গ academic support, live classes, materials এবং AI-powered learning experience।"}
-        </p>
+        <div>
+          <h2 className="text-3xl xl:text-4xl font-black leading-tight mb-4 drop-shadow-lg">
+            {mode === "signin" ? (
+              <>স্বাগতম, <br /><span className="bg-gradient-to-r from-cyan-300 via-pink-300 to-yellow-200 bg-clip-text text-transparent">শেখা শুরু করুন</span></>
+            ) : (
+              <>যোগ দিন <br /><span className="bg-gradient-to-r from-cyan-300 via-pink-300 to-yellow-200 bg-clip-text text-transparent">MIU Academy তে</span></>
+            )}
+          </h2>
+          <p className="text-white/75 text-sm xl:text-base leading-relaxed max-w-sm">
+            {mode === "signin"
+              ? "বাংলাদেশের ডিপ্লোমা ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য সবচেয়ে বিশ্বস্ত online academic platform এ ফিরে আসার জন্য ধন্যবাদ।"
+              : "৩০+ টেকনোলজির শিক্ষার্থীদের জন্য পূর্ণাঙ্গ academic support, live classes, materials এবং AI-powered learning experience।"}
+          </p>
+        </div>
       </div>
 
-      <div className="relative space-y-3 mt-10">
+      <div className="relative grid grid-cols-1 gap-3 xl:gap-4 my-8">
         {features.map((f) => (
-          <div key={f.title} className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 backdrop-blur border border-white/10 hover:bg-white/10 transition">
-            <div className="h-10 w-10 shrink-0 rounded-xl grid place-items-center shadow-lg" style={{ background: "linear-gradient(135deg,#06b6d4,#8b5cf6)" }}>
-              <f.icon className="h-5 w-5 text-white" />
+          <div key={f.title} className="flex items-center gap-4 p-3 xl:p-4 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:bg-white/10 transition group cursor-default">
+            <div className="h-10 w-10 xl:h-12 xl:w-12 shrink-0 rounded-xl grid place-items-center shadow-xl transition group-hover:scale-110" style={{ background: "linear-gradient(135deg,#06b6d4,#8b5cf6)" }}>
+              <f.icon className="h-5 w-5 xl:h-6 xl:w-6 text-white" />
             </div>
             <div className="min-w-0">
-              <div className="font-bold text-sm">{f.title}</div>
-              <div className="text-xs text-white/65">{f.desc}</div>
+              <div className="font-bold text-sm xl:text-base">{f.title}</div>
+              <div className="text-[10px] xl:text-xs text-white/60 group-hover:text-white/80 transition">{f.desc}</div>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="relative flex items-center gap-4 mt-10 pt-6 border-t border-white/10">
-        <div className="flex -space-x-2">
-          {["#f472b6", "#60a5fa", "#34d399", "#fbbf24"].map((c) => (
-            <div key={c} className="h-8 w-8 rounded-full border-2 border-white/80" style={{ background: c }} />
+      <div className="relative flex items-center gap-4 pt-6 border-t border-white/10">
+        <div className="flex -space-x-3">
+          {["https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=64&h=64&fit=crop&q=80", 
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=64&h=64&fit=crop&q=80"
+          ].map((url, i) => (
+            <img key={i} src={url} className="h-9 w-9 xl:h-10 xl:w-10 rounded-full border-2 border-indigo-900 object-cover" alt="student" />
           ))}
+          <div className="h-9 w-9 xl:h-10 xl:w-10 rounded-full border-2 border-indigo-900 bg-brand-accent grid place-items-center text-[10px] font-bold">+</div>
         </div>
-        <div className="text-xs text-white/80">
-          <div className="font-bold">১০,০০০+ শিক্ষার্থী</div>
-          <div className="text-white/60">ইতোমধ্যে যুক্ত হয়েছেন</div>
+        <div className="text-xs xl:text-sm text-white/80">
+          <div className="font-black text-white">১০,০০০+ শিক্ষার্থী</div>
+          <div className="text-white/60 text-[10px] xl:text-xs">ইতোমধ্যে আমাদের সাথে যুক্ত হয়েছেন</div>
         </div>
       </div>
     </div>
+
   );
 }

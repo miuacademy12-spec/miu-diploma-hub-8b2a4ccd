@@ -69,7 +69,7 @@ const TECHNOLOGIES = [
 const SEMESTERS = ["১ম পর্ব", "২য় পর্ব", "৩য় পর্ব", "৪র্থ পর্ব", "৫ম পর্ব", "৬ষ্ঠ পর্ব", "৭ম পর্ব", "৮ম পর্ব"];
 
 const signInSchema = z.object({
-  email: z.string().email("সঠিক ইমেইল দিন"),
+  email: z.string().trim().email("সঠিক ইমেইল দিন"),
   password: z.string().min(6, "পাসওয়ার্ড কমপক্ষে ৬ অক্ষর"),
 });
 
@@ -161,7 +161,7 @@ function AuthPage() {
           return;
         }
         const { data, error } = await supabase.auth.signInWithPassword({
-          email: parsed.data.email,
+          email: parsed.data.email.trim(),
           password: parsed.data.password,
         });
         if (error) throw error;
@@ -174,7 +174,7 @@ function AuthPage() {
           return;
         }
         const { error } = await supabase.auth.signUp({
-          email: parsed.data.email,
+          email: parsed.data.email.trim(),
           password: parsed.data.password,
           options: {
             data: {
@@ -192,7 +192,7 @@ function AuthPage() {
         if (error) throw error;
         // Auto sign-in so we can redirect straight back
         const { data: signInData, error: signInErr } = await supabase.auth.signInWithPassword({
-          email: parsed.data.email,
+          email: parsed.data.email.trim(),
           password: parsed.data.password,
         });
         if (signInErr || !signInData.user) {

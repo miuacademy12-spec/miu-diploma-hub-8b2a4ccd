@@ -222,14 +222,24 @@ function Students() {
                     <td className="px-4 py-3 text-slate-700">{r.current_semester || "—"}</td>
                     <td className="px-4 py-3 text-xs text-slate-500">{new Date(r.created_at).toLocaleDateString("bn-BD")}</td>
                     <td className="px-4 py-3 text-right">
-                      <button
-                        onClick={() => setSelectedStudent(r)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 font-semibold text-xs transition border border-violet-200/80 shadow-sm"
-                        title="বিস্তারিত দেখুন"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>ভিউ</span>
-                      </button>
+                      <div className="flex justify-end gap-2">
+                        <Link
+                          to={`/admin/students/${r.id}`}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-xs transition border border-blue-200/80 shadow-sm"
+                          title="বিস্তারিত আলাদা পেজে দেখুন"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>বিস্তারিত</span>
+                        </Link>
+                        <button
+                          onClick={() => setSelectedStudent(r)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 font-semibold text-xs transition border border-violet-200/80 shadow-sm"
+                          title="কুইক ভিউ"
+                        >
+                          <Users className="w-3.5 h-3.5" />
+                          <span>ভিউ</span>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

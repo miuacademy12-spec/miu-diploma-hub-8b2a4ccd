@@ -926,7 +926,7 @@ function Footer() {
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-white/10 text-center text-xs text-brand-foreground/60">
-        © {new Date().getFullYear()} {site.brand_name} — {site.brand_subtitle}. All rights reserved.
+        © {mounted ? new Date().getFullYear() : "2026"} {site.brand_name} — {site.brand_subtitle}. All rights reserved.
       </div>
     </footer>
   );

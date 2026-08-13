@@ -70,14 +70,15 @@ function LiveClasses() {
       if ((editing as any).id) {
         const { error } = await supabase.from("live_classes").update(payload).eq("id", (editing as any).id);
         if (error) throw error;
-        toast.success("আপডেট হয়েছে");
+        toast.success("সফলভাবে আপডেট হয়েছে");
       } else {
         const { error } = await supabase.from("live_classes").insert(payload);
         if (error) throw error;
-        toast.success("তৈরি হয়েছে");
+        toast.success("সফলভাবে তৈরি হয়েছে");
       }
       setEditing(null);
-      load();
+      await load();
+
     } catch (e: any) { toast.error(e?.message || "সেভ ব্যর্থ"); }
     finally { setSaving(false); }
   }

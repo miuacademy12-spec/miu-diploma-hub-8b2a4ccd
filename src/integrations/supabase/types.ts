@@ -56,6 +56,36 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_config: {
+        Row: {
+          active_provider: string
+          gemini_api_key: string | null
+          id: string
+          is_live_preview_enabled: boolean | null
+          system_prompt: string | null
+          training_data: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          active_provider?: string
+          gemini_api_key?: string | null
+          id?: string
+          is_live_preview_enabled?: boolean | null
+          system_prompt?: string | null
+          training_data?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          active_provider?: string
+          gemini_api_key?: string | null
+          id?: string
+          is_live_preview_enabled?: boolean | null
+          system_prompt?: string | null
+          training_data?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       ai_conversations: {
         Row: {
           created_at: string | null

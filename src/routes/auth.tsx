@@ -217,18 +217,19 @@ function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen lg:h-screen w-full relative overflow-hidden" style={{ background: "linear-gradient(135deg,#0b1120 0%,#0f172a 40%,#1e3a8a 100%)" }}>
+    <div className="min-h-screen lg:h-screen w-full relative overflow-hidden bg-slate-950">
       {/* Ambient orbs */}
-      <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full opacity-30 blur-3xl" style={{ background: "radial-gradient(circle,#3b82f6,transparent 70%)" }} />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 h-[28rem] w-[28rem] rounded-full opacity-25 blur-3xl" style={{ background: "radial-gradient(circle,#8b5cf6,transparent 70%)" }} />
-      <div className="pointer-events-none absolute top-1/3 right-1/4 h-72 w-72 rounded-full opacity-20 blur-3xl" style={{ background: "radial-gradient(circle,#06b6d4,transparent 70%)" }} />
+      <div className="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full opacity-40 blur-[120px] animate-pulse" style={{ background: "radial-gradient(circle,#3b82f6,transparent 70%)" }} />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 h-[600px] w-[600px] rounded-full opacity-30 blur-[140px] animate-pulse" style={{ background: "radial-gradient(circle,#8b5cf6,transparent 70%)" }} style={{ animationDelay: '2s' }} />
+      <div className="pointer-events-none absolute top-1/4 right-1/3 h-96 w-96 rounded-full opacity-20 blur-[100px]" style={{ background: "radial-gradient(circle,#06b6d4,transparent 70%)" }} />
 
-      <div className="relative z-10 min-h-screen lg:h-screen w-full grid lg:grid-cols-2 bg-white/5 backdrop-blur-xl">
+      <div className="relative z-10 min-h-screen lg:h-screen w-full grid lg:grid-cols-[42%_58%] xl:grid-cols-[40%_60%] overflow-hidden">
           {/* LEFT — Brand / Info panel */}
           <BrandPanel mode={mode} />
 
           {/* RIGHT — Form panel */}
-          <div className="bg-white p-5 sm:p-8 lg:px-10 lg:py-6 lg:h-screen lg:overflow-y-auto">
+          <div className="bg-white/95 backdrop-blur-md lg:h-screen lg:overflow-y-auto flex flex-col shadow-[-10px_0_30px_rgba(0,0,0,0.1)]">
+
             <div className="max-w-xl mx-auto">
               {/* Mobile-only back link + logo (centered) */}
               <div className="flex lg:hidden flex-col items-center mb-4">

@@ -880,7 +880,7 @@ function Footer() {
           <div className="flex items-center gap-2">
             {site.logo_url
               ? <img src={site.logo_url} alt={site.brand_name} className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />
-              : <img src={logo} alt={site.brand_name} className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />}
+              : <img src="/assets/miu-logo-DnXq2mei.jpg" alt={site.brand_name} className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20" />}
             <div>
               <div className="font-display font-extrabold text-xl">{site.brand_name}</div>
               <div className="text-xs text-brand-foreground/70">{site.brand_subtitle}</div>
@@ -908,7 +908,7 @@ function Footer() {
         </div>
         <div>
           <div className="font-semibold mb-4">যোগাযোগ</div>
-          {site.phone && <p className="text-sm text-brand-foreground/75">সাপোর্ট: <a href={`tel:${site.phone}`} className="hover:text-white">{site.phone}</a></p>}
+          {site.phone && <p className="text-sm text-brand-foreground/75 mt-1">সাপোর্ট: <a href={`tel:${site.phone}`} className="hover:text-white">{site.phone}</a></p>}
           {site.email && <p className="text-sm text-brand-foreground/75 mt-1"><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></p>}
           {site.address && <p className="text-sm text-brand-foreground/75 mt-1">{site.address}</p>}
           {socials.length > 0 && (

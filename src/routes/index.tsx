@@ -388,16 +388,17 @@ function BooksSection() {
     import("@/integrations/supabase/client").then(async ({ supabase }) => {
       // Show one cover per semester (1-4) — pick most recent published suggestion per semester
       const { data } = await (supabase as any).from("short_suggestions")
-        .select("id,title,semester_num,cover_image_url,is_active,is_published,sort_order")
+        .select("id,title,semester_num,cover_image_url,is_active,is_published,sort_order,department_id")
         .eq("is_active", true).eq("is_published", true)
         .order("sort_order", { ascending: true })
-        .limit(40);
+        .limit(100);
       setItems(data ?? []);
     });
   }, []);
 
   const fallbackCovers = [book1, book2, book3, book4];
   const semesterCards = [1, 2, 3, 4].map((n, i) => {
+    // Look for any published suggestion for this semester
     const found = (items || []).find((it: any) => it.semester_num === n && it.cover_image_url);
     return {
       semester: n,

@@ -68,7 +68,7 @@ export const listSuggestions = createServerFn({ method: "POST" })
       "id, title, description, cover_image_url, drive_file_id, semester_num, department_id, subject_id, subjects(id, name_bn, subject_code), sort_order"
     ).eq("is_active", true).eq("is_published", true).eq("semester_num", data.semester);
     if (data.department_id) q = q.eq("department_id", data.department_id);
-    const { data: rows, error } = await q.order("sort_order");
+    const { data: rows, error } = await q.order("sort_order", { ascending: true });
     if (error) throw new Error(error.message);
     return rows ?? [];
   });

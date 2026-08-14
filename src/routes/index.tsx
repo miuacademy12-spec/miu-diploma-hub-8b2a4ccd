@@ -638,10 +638,9 @@ function FreeClassSection() {
     import("@/integrations/supabase/client").then(({ supabase }) => {
       supabase
         .from("live_classes")
-        .select("id,title,subject,thumbnail_url,video_url,is_published,is_free,scheduled_at" as any)
+        .select("id,title,subject,thumbnail_url,video_url" as any)
         .eq("is_published", true)
         .eq("is_free", true)
-        .order("scheduled_at", { ascending: false })
         .limit(12)
         .then(({ data, error }) => {
           if (error) {

@@ -114,6 +114,7 @@ export function CrudManager({
       }
       setEditing(null);
       await load();
+      window.location.reload();
 
     } catch (err: any) {
       toast.error(err?.message ?? "Failed");

@@ -9,7 +9,7 @@ function Teachers() {
     <CrudManager
       table="teachers"
       title="Teachers"
-      subtitle="শিক্ষক-শিক্ষিকার ছবি, নাম ও তথ্য add / edit করুন"
+      subtitle="শিক্ষক-শিক্ষিকার ছবি, নাম ও তথ্য add / edit করুন। (পরিবর্তন করার পর অবশ্যই Save করুন এবং প্রয়োজনে Refresh দিন)"
       breadcrumb={["Admin", "Content", "Teachers"]}
       orderBy={{ column: "sort_order", ascending: true }}
       searchKeys={["name", "subject", "designation"]}

@@ -81,6 +81,7 @@ function LiveClasses() {
       }
       setEditing(null);
       await load();
+      window.location.reload();
     } catch (e: any) { 
       console.error("Save error:", e);
       toast.error(e?.message || "সেভ ব্যর্থ"); 

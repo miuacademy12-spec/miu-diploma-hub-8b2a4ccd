@@ -1192,7 +1192,7 @@ function CTASection() {
         <div className="bg-gradient-hero rounded-3xl p-10 sm:p-14 text-center text-brand-foreground shadow-elegant relative overflow-hidden">
           <h3 className="text-2xl sm:text-4xl font-extrabold">এখনই যুক্ত হও MIU পরিবারে</h3>
           <p className="mt-3 text-brand-foreground/85 max-w-xl mx-auto">ডিপ্লোমা ইঞ্জিনিয়ারিং-এর সেরা প্রস্তুতির জন্য আজই ভর্তি হও আমাদের ২০২৬ একাডেমিক প্রোগ্রামে।</p>
-          <a href="#" className="mt-6 inline-flex items-center gap-2 rounded-full bg-white text-brand px-8 py-3 font-semibold shadow-elegant hover:opacity-95">ভর্তি হও <ArrowRight className="w-4 h-4" /></a>
+          <Link to="/auth" search={{ mode: "signup", redirect: undefined } as any} className="mt-6 inline-flex items-center gap-2 rounded-full bg-white text-brand px-8 py-3 font-semibold shadow-elegant hover:opacity-95 transition-all active:scale-95">ভর্তি হও <ArrowRight className="w-4 h-4" /></Link>
         </div>
       </div>
     </section>

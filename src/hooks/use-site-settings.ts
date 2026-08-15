@@ -143,6 +143,8 @@ export function useSiteSettings() {
         if (!mounted) return;
         setSettings(s);
         writeCache(s);
+        // Force header update if logo changed
+        window.dispatchEvent(new CustomEvent(EVENT));
       } catch {}
     }
     void load();

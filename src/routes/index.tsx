@@ -508,7 +508,11 @@ function ProgramSection() {
               {/* Premium Liquid Glass Base */}
               <div className="absolute inset-0 bg-white/80 backdrop-blur-xl rounded-[1.5rem] border border-white shadow-[0_10px_25px_-5px_rgba(0,0,0,0.05)] group-hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-500" />
               
-              {/* Colored bottom border/glow matching image */}
+              {/* Colored top & bottom border/glow matching user request */}
+              <div 
+                className="absolute inset-x-8 top-0 h-1 rounded-b-full transition-all duration-500 opacity-60 group-hover:opacity-100 group-hover:blur-[2px]"
+                style={{ backgroundColor: s.from, boxShadow: `0 0 10px ${s.from}` }}
+              />
               <div 
                 className="absolute inset-x-8 bottom-0 h-1 rounded-t-full transition-all duration-500 opacity-60 group-hover:opacity-100 group-hover:blur-[2px]"
                 style={{ backgroundColor: s.from, boxShadow: `0 0 10px ${s.from}` }}
@@ -518,7 +522,7 @@ function ProgramSection() {
                 {/* Semester Badge matching image reference */}
                 <div className="relative mb-6">
                   <div 
-                    className={`w-16 h-16 flex items-center justify-center font-display font-bold text-xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110 ${i === 0 ? 'rounded-full' : 'rounded-2xl'}`}
+                    className="w-16 h-16 flex items-center justify-center font-display font-bold text-xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110 rounded-2xl"
                     style={{ 
                       backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})`,
                       boxShadow: `0 8px 20px -5px ${s.from}88`

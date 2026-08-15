@@ -899,7 +899,7 @@ function AISection() {
             </div>
 
             {/* AI Mascot Floating foreground */}
-            <div className="absolute -right-4 -bottom-4 w-28 h-28 sm:w-48 sm:h-48 z-20 animate-bounce" style={{ animationDuration: '4s' }}>
+            <div className="absolute -right-4 -bottom-4 w-28 h-28 sm:w-48 sm:h-48 z-20 animate-bounce pointer-events-none" style={{ animationDuration: '4s' }}>
               <div className="w-full h-full relative">
                 {/* 3D-ish Glow effect */}
                 <div className="absolute inset-0 bg-cyan-400/20 blur-2xl rounded-full scale-75" />

@@ -306,7 +306,7 @@ function HeroSlider() {
   const go = (n: number) => setI((n + slides.length) % slides.length);
 
   return (
-    <section className="relative w-full bg-brand block leading-none overflow-hidden touch-manipulation">
+    <section className="relative w-full bg-brand block leading-none overflow-hidden touch-manipulation custom-scrollbar">
       <div className={`relative w-full overflow-hidden ${ratioClass}`}>
         <div className="flex h-full transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
           {slides.map((s, idx) => {

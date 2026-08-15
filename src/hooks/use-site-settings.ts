@@ -38,7 +38,7 @@ export const SEO_PAGES = ["home", "program", "books", "teachers", "live-class", 
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   logo_url: "",
-  brand_name: "MIU",
+  brand_name: "MIU Bangladesh",
   brand_subtitle: "Learn · Grow · Succeed",
   phone: "",
   email: "miuacademy12@gmail.com",

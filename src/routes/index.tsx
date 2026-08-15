@@ -1169,12 +1169,12 @@ function JoinUsSection() {
                   src={it.icon}
                   alt={it.label}
                   loading="lazy"
-                  className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0 transition-transform group-hover:scale-105"
+                  className="w-10 h-10 sm:w-14 sm:h-14 object-contain shrink-0 transition-transform group-hover:scale-105"
                 />
-                <div className="font-bold text-base sm:text-lg text-foreground truncate">{it.label}</div>
+                <div className="font-bold text-xs sm:text-lg text-foreground truncate">{it.label}</div>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs sm:text-sm text-foreground/80 whitespace-nowrap group-hover:border-brand-accent group-hover:text-brand-accent transition-colors">
-                {it.cta} <ArrowRight className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-border px-2 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-sm text-foreground/80 whitespace-nowrap group-hover:border-brand-accent group-hover:text-brand-accent transition-colors">
+                {it.cta} <ArrowRight className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
               </span>
             </a>
           ))}

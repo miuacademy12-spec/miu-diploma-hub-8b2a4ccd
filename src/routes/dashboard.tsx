@@ -504,11 +504,11 @@ function Row({ label, value }: { label: string; value?: string | null }) {
 function SuggestionsTab() {
   return (
     <div>
-      <h2 className="text-xl font-black mb-4" style={{ color: "oklch(0.36 0.18 268)" }}>সাজেশন</h2>
+      <h2 className="text-lg sm:text-xl font-black mb-4 sm:mb-6" style={{ color: "oklch(0.36 0.18 268)" }}>সাজেশন</h2>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         {[1,2,3,4,5,6,7,8].map((n) => (
           <Link key={n} to="/suggestions/$semester" params={{ semester: String(n) }} search={{ download: undefined, thanks: undefined } as any}
-            className="p-3 md:p-5 rounded-[1.5rem] md:rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+            className="p-3 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group active:scale-95 touch-manipulation">
             <div className="w-10 h-10 md:w-12 md:h-12 mx-auto rounded-xl grid place-items-center text-white font-black bg-gradient-to-br from-indigo-500 to-purple-600 mb-2 md:mb-3 group-hover:scale-110 transition-transform shadow-lg shadow-indigo-500/20">{n}</div>
             <div className="font-bold text-xs md:text-sm text-slate-800">{["১ম","২য়","৩য়","৪র্থ","৫ম","৬ষ্ঠ","৭ম","৮ম"][n-1]} পর্ব</div>
             <div className="text-[10px] md:text-xs text-slate-500 mt-1">সাজেশন দেখুন</div>
@@ -531,7 +531,7 @@ function MaterialsTab() {
   if (rows.length === 0) return <Empty icon={FolderOpen} text="এখনো কোনো materials নেই।" />;
   return (
     <div>
-      <h2 className="text-xl font-black mb-4" style={{ color: "oklch(0.36 0.18 268)" }}>Materials</h2>
+      <h2 className="text-lg sm:text-xl font-black mb-4 sm:mb-6" style={{ color: "oklch(0.36 0.18 268)" }}>Materials</h2>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {rows.map((r) => (
           <div key={r.id} className="bg-white rounded-2xl border shadow-sm hover:shadow-lg transition overflow-hidden">

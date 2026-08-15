@@ -72,7 +72,7 @@ function StudentPanel({ userId }: { userId: string }) {
   const initial = (profile?.full_name || "S").slice(0, 1).toUpperCase();
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans">
+    <div className="min-h-screen bg-slate-50 font-sans scroll-smooth overflow-x-hidden">
       <aside
         className={`hidden md:flex fixed inset-y-0 left-0 z-30 flex-col text-white transition-all duration-300 ${collapsed ? "w-[74px]" : "w-[260px]"}`}
         style={{ background: "linear-gradient(180deg, oklch(0.6 0.22 258) 0%, oklch(0.48 0.2 263) 50%, oklch(0.36 0.18 268) 100%)" }}

@@ -384,13 +384,13 @@ function IntroSection() {
   ];
 
   return (
-    <section className="relative bg-[#FAFAFA] py-20 overflow-hidden custom-scrollbar">
+    <section id="intro" className="relative bg-[#FAFAFA] py-12 sm:py-20 overflow-hidden custom-scrollbar">
       {/* Background blobs */}
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-brand-accent/5 rounded-full blur-[100px] -mr-40 -mt-40 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-soft/30 rounded-full blur-[100px] -ml-40 -mb-40 pointer-events-none" />
       
       <div className="relative max-w-7xl mx-auto px-4 text-center">
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-brand leading-[1.15]">
+        <h1 className="text-2xl sm:text-5xl md:text-6xl font-extrabold text-brand leading-[1.2] sm:leading-[1.15]">
           MIU, ডিপ্লোমা শিক্ষার্থীদের <br className="hidden sm:block" />
           পড়াশোনার সবচেয়ে <span className="text-brand-accent relative inline-block">জনপ্রিয় প্ল্যাটফর্ম</span>
         </h1>
@@ -398,11 +398,11 @@ function IntroSection() {
           শুরু করো তোমার ডিপ্লোমা ইঞ্জিনিয়ারিং একাডেমিক পড়াশোনা এবং প্র্যাকটিক্যাল স্কিল ডেভেলপমেন্ট — MIU-এর সাথে!
         </p>
         
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
+        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 px-4">
           <Link 
             to="/auth" 
             search={{ mode: "signup" } as any} 
-            className="group relative inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-8 py-3.5 font-bold shadow-elegant hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
+            className="group relative inline-flex items-center justify-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-8 py-4 sm:py-3.5 font-bold shadow-elegant hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto min-h-[54px]"
           >
             রেজিস্ট্রেশন করুন 
             <div className="bg-white/20 rounded-full p-1 group-hover:bg-white/30 transition-colors">
@@ -411,20 +411,20 @@ function IntroSection() {
           </Link>
           <a 
             href="#free" 
-            className="inline-flex items-center gap-2 rounded-full border-2 border-brand/10 bg-white text-brand px-8 py-3.5 font-bold hover:border-brand-accent hover:text-brand-accent hover:-translate-y-1 transition-all duration-300"
+            className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand/10 bg-white text-brand px-8 py-4 sm:py-3.5 font-bold hover:border-brand-accent hover:text-brand-accent hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto min-h-[54px]"
           >
             ফ্রি ক্লাস দেখো
           </a>
         </div>
 
         {/* Feature Grid - The requested "Four Buttons" update */}
-        <div className="mt-20 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto px-2">
+        <div className="mt-16 sm:mt-20 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 max-w-5xl mx-auto px-4 sm:px-2">
           {feats.map(f => (
             <Link 
               key={f.label} 
               to="/auth"
               search={{ mode: "signup" } as any}
-              className="group relative flex flex-col items-center p-6 sm:p-8 rounded-[2rem] transition-all duration-500 hover:-translate-y-2 active:scale-95 overflow-hidden border border-white"
+              className="group relative flex flex-col items-center p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] transition-all duration-500 hover:-translate-y-2 active:scale-95 overflow-hidden border border-white min-h-[160px] sm:min-h-0"
             >
 
 
@@ -450,7 +450,7 @@ function IntroSection() {
               <div className="relative z-10 flex flex-col items-center w-full">
                 {/* Icon Container with Gradient Squircle */}
                 <div 
-                  className="w-16 h-16 rounded-[1.25rem] grid place-items-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 relative"
+                  className="w-12 h-12 sm:w-16 sm:h-16 rounded-[1rem] sm:rounded-[1.25rem] grid place-items-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 relative"
                   style={{ backgroundImage: `linear-gradient(135deg, ${f.from}, ${f.to})` }}
                 >
                   <f.icon className="w-8 h-8 text-white" strokeWidth={2.5} />

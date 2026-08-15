@@ -163,7 +163,7 @@ function StudentPanel({ userId }: { userId: string }) {
                 {NAV.find(n => n.key === tab)?.label || "Dashboard"}
               </h2>
               <p className="text-[9px] md:text-[11px] text-slate-500 font-medium uppercase tracking-wider">
-                MIU Academy • Student Portal
+                MIU • Student Portal
               </p>
             </div>
           </div>
@@ -205,7 +205,7 @@ function StudentPanel({ userId }: { userId: string }) {
             <div className="mb-6 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl shadow-lg p-4 flex items-start gap-3">
               <Sparkles className="w-6 h-6 shrink-0" />
               <div className="flex-1">
-                <div className="font-bold">ধন্যবাদ! MIU Academy তে স্বাগতম 🎉</div>
+                <div className="font-bold">ধন্যবাদ! MIU তে স্বাগতম 🎉</div>
                 <div className="text-sm text-white/90">আপনার একাউন্ট সফলভাবে তৈরি হয়েছে। এখান থেকে সব কিছু access করতে পারবেন।</div>
               </div>
               <button onClick={() => setThanks(false)} className="text-white/80 hover:text-white text-xl leading-none">×</button>
@@ -222,16 +222,16 @@ function StudentPanel({ userId }: { userId: string }) {
       </div>
 
       {/* Bottom Nav for Mobile */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 px-6 pb-8 pt-2 bg-white/40 backdrop-blur-xl border-t border-white/20">
-        <div className="flex justify-between items-center bg-slate-900/90 backdrop-blur-2xl rounded-[2.5rem] px-2 py-2 shadow-2xl shadow-indigo-500/20 border border-white/10">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 px-4 pb-6 pt-2 bg-white/40 backdrop-blur-xl border-t border-white/20 pointer-events-none">
+        <div className="flex justify-between items-center bg-slate-900/95 backdrop-blur-2xl rounded-[2rem] px-1.5 py-1.5 shadow-2xl shadow-indigo-500/30 border border-white/10 pointer-events-auto">
           <button
             onClick={() => setTab("home")}
             className={cn(
-              "flex flex-col items-center justify-center w-12 h-12 rounded-full transition-all duration-300 relative",
-              tab === "home" ? "bg-white text-slate-900 scale-110 shadow-lg shadow-white/20" : "text-white/60 hover:text-white"
+              "flex flex-col items-center justify-center w-11 h-11 rounded-full transition-all duration-300 relative active:scale-90 touch-manipulation",
+              tab === "home" ? "bg-white text-slate-900 shadow-lg shadow-white/20" : "text-white/60 hover:text-white"
             )}
           >
-            <Home className={cn("w-5 h-5", tab === "home" ? "stroke-[3px]" : "stroke-[2px]")} />
+            <Home className={cn("w-5 h-5", tab === "home" ? "stroke-[3px]" : "stroke-[2.5px]")} />
           </button>
 
           {NAV.slice(1, 5).map((item) => {
@@ -242,11 +242,11 @@ function StudentPanel({ userId }: { userId: string }) {
                 key={item.key}
                 onClick={() => setTab(item.key)}
                 className={cn(
-                  "flex flex-col items-center justify-center w-12 h-12 rounded-full transition-all duration-300 relative",
-                  active ? "bg-white text-slate-900 scale-110 shadow-lg shadow-white/20" : "text-white/60 hover:text-white"
+                  "flex flex-col items-center justify-center w-11 h-11 rounded-full transition-all duration-300 relative active:scale-90 touch-manipulation",
+                  active ? "bg-white text-slate-900 shadow-lg shadow-white/20" : "text-white/60 hover:text-white"
                 )}
               >
-                <Icon className={cn("w-5 h-5", active ? "stroke-[3px]" : "stroke-[2px]")} />
+                <Icon className={cn("w-5 h-5", active ? "stroke-[3px]" : "stroke-[2.5px]")} />
               </button>
             );
           })}
@@ -254,8 +254,8 @@ function StudentPanel({ userId }: { userId: string }) {
           <button
             onClick={() => setTab("profile")}
             className={cn(
-              "flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 overflow-hidden border-2",
-              tab === "profile" ? "border-white scale-110 shadow-lg shadow-white/20" : "border-white/10"
+              "flex items-center justify-center w-11 h-11 rounded-full transition-all duration-300 overflow-hidden border-2 active:scale-90 touch-manipulation",
+              tab === "profile" ? "border-white shadow-lg shadow-white/20" : "border-white/10"
             )}
           >
             {profile?.avatar_url ? (

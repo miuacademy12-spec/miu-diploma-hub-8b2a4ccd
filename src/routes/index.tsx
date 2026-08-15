@@ -592,7 +592,7 @@ function ProgramSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-4 px-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-row sm:justify-center gap-3 sm:gap-4 px-4 sm:px-2">
           {semesters.map((s, i) => (
             <Link
               key={s.n}

@@ -650,43 +650,202 @@ function TeachersSection() {
 }
 
 function AISection() {
+  const [activeTab, setActiveTab] = useState("Physics");
+  
   return (
-    <section className="py-20 bg-gradient-hero text-brand-foreground overflow-hidden relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 items-center relative">
+    <section className="py-24 bg-[#050A2A] relative overflow-hidden group">
+      {/* Premium Background Layers */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#050A2A] via-[#07164A] to-[#050A2A]" />
+        {/* Ambient Glows */}
+        <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-blue-600/20 blur-[120px] rounded-full" />
+        <div className="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-purple-600/20 blur-[120px] rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-500/10 blur-[150px] rounded-full" />
+        
+        {/* Decorative Patterns */}
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
+             style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '40px 40px' }} />
+        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.05] mix-blend-overlay" />
+      </div>
 
-        <div>
-          <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur text-xs font-semibold px-3 py-1 rounded-full">
-            <Sparkles className="w-3.5 h-3.5" /> ডিপ্লোমা শিক্ষার্থীদের জন্য প্রথম AI Study Buddy
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="grid lg:grid-cols-[45%_55%] gap-16 items-center">
+          
+          {/* LEFT SIDE: Content */}
+          <div className="text-left space-y-8">
+            <div className="inline-flex items-center gap-2 bg-white/5 backdrop-blur-md border border-white/10 px-4 py-1.5 rounded-full animate-pop-in">
+              <div className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+              <span className="text-cyan-100/90 text-[10px] sm:text-xs font-bold uppercase tracking-wider">AI Study Buddy</span>
+            </div>
+            
+            <div className="space-y-4">
+              <h2 className="text-4xl sm:text-6xl font-extrabold text-white leading-[1.15] tracking-tight">
+                AI ভিত্তিক লার্নিং <br />
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 drop-shadow-sm">
+                  MIU Buddy
+                </span>
+              </h2>
+              <p className="text-lg text-blue-100/70 max-w-xl leading-relaxed font-medium">
+                ইলেকট্রিক্যাল, সিভিল, কম্পিউটার — যেকোনো ডিপ্লোমা সাবজেক্টের যেকোনো প্রশ্ন করো MIU AI-কে এবং পেয়ে যাও নিজের কাঙ্ক্ষিত উত্তর সেকেন্ডেই।
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-4">
+              {[
+                { icon: <Sparkles className="w-4 h-4" />, title: "দ্রুত ও নির্ভুল", desc: "সেকেন্ডের মধ্যে উত্তর" },
+                { icon: <BookOpen className="w-4 h-4" />, title: "স্মার্ট ও প্রাসঙ্গিক", desc: "প্রাসঙ্গিক ও সহজ ব্যাখ্যা" },
+                { icon: <Video className="w-4 h-4" />, title: "২৪/৭ সহায়তা", desc: "যেকোনো সময়, যেকোনো জায়গায়" }
+              ].map((feature, idx) => (
+                <div key={idx} className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 grid place-items-center text-cyan-400 shrink-0">
+                    {feature.icon}
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-white">{feature.title}</div>
+                    <div className="text-xs text-blue-100/50 mt-0.5">{feature.desc}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center gap-6 pt-4">
+              <a 
+                href="/auth?mode=signup" 
+                className="group relative inline-flex items-center gap-3 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 px-8 py-4 rounded-full text-white font-bold shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)] hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+              >
+                <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity" />
+                এখনই জিজ্ঞেস করো 
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </a>
+              
+              <div className="flex items-center gap-3">
+                <div className="flex -space-x-2">
+                  {[1,2,3].map(n => (
+                    <div key={n} className="w-8 h-8 rounded-full border-2 border-[#050A2A] bg-indigo-500 grid place-items-center text-[10px] font-bold text-white">
+                      {n === 1 ? 'M' : n === 2 ? 'I' : 'U'}
+                    </div>
+                  ))}
+                </div>
+                <div className="text-sm text-blue-100/60">
+                  <span className="font-bold text-white">৬০০০+</span> শিক্ষার্থী ইতিমধ্যে উপকৃত
+                </div>
+              </div>
+            </div>
           </div>
-          <h2 className="mt-4 text-3xl sm:text-5xl font-extrabold leading-tight">
-            AI ভিত্তিক লার্নিং <br /><span className="text-yellow-300">MIU Buddy</span>
-          </h2>
-          <p className="mt-4 text-brand-foreground/85 max-w-lg">
-            ইলেকট্রিক্যাল, সিভিল, কম্পিউটার — যেকোনো ডিপ্লোমা সাবজেক্টের যেকোনো প্রশ্ন করো MIU AI-কে এবং পেয়ে যাও নিজের কাঙ্ক্ষিত উত্তর সেকেন্ডেই।
-          </p>
-          <a href="#" className="mt-6 inline-flex items-center gap-2 rounded-full bg-white text-brand px-7 py-3 font-semibold shadow-elegant hover:opacity-95 transition">
-            এখনই জিজ্ঞেস করো <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-        <div className="relative">
-          <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 shadow-elegant">
-            <div className="flex gap-2 mb-4">
-              {["Physics", "Math", "Programming"].map(x => <span key={x} className="text-xs bg-white/20 px-3 py-1 rounded-full font-medium">{x}</span>)}
+
+          {/* RIGHT SIDE: Visual Demonstration */}
+          <div className="relative">
+            {/* Main Glass Interface */}
+            <div className="relative z-10 bg-white/5 backdrop-blur-3xl border border-white/15 rounded-[2.5rem] p-6 sm:p-8 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)] ring-1 ring-white/10 overflow-hidden">
+              {/* Inner Glow Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
+              
+              {/* Tabs */}
+              <div className="flex gap-2 mb-8 relative z-10 overflow-x-auto scrollbar-hide">
+                {["Physics", "Math", "Programming"].map(tab => (
+                  <button 
+                    key={tab}
+                    onClick={() => setActiveTab(tab)}
+                    className={`text-xs px-5 py-2.5 rounded-full font-bold transition-all whitespace-nowrap ${
+                      activeTab === tab 
+                      ? "bg-blue-600 text-white shadow-[0_0_15px_rgba(37,99,235,0.4)] border border-blue-400/30" 
+                      : "bg-white/5 text-white/50 border border-white/10 hover:bg-white/10"
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </div>
+
+              {/* Chat Content */}
+              <div className="space-y-6 relative z-10">
+                {/* User Message */}
+                <div className="flex flex-col items-end animate-pop-in">
+                  <div className="max-w-[85%] bg-white/90 backdrop-blur-sm text-brand-accent p-4 rounded-2xl rounded-tr-none shadow-soft border border-white/20">
+                    <div className="text-[10px] font-bold uppercase opacity-50 mb-1">তুমি</div>
+                    <div className="text-sm sm:text-base font-medium leading-relaxed">Ohm's Law এর সংজ্ঞা আর একটা উদাহরণ দাও তো?</div>
+                  </div>
+                  <div className="text-[10px] text-white/30 mt-1.5 mr-1">10:42 AM</div>
+                </div>
+
+                {/* AI Response */}
+                <div className="flex flex-col items-start animate-pop-in" style={{ animationDelay: '200ms' }}>
+                  <div className="max-w-[90%] bg-indigo-950/40 backdrop-blur-xl p-5 rounded-3xl rounded-tl-none border border-blue-500/20 shadow-elegant relative overflow-hidden group">
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5" />
+                    <div className="relative flex items-center gap-2 mb-3 text-cyan-400">
+                      <div className="w-8 h-8 rounded-lg bg-cyan-400/20 border border-cyan-400/30 grid place-items-center">
+                        <Sparkles className="w-4 h-4" />
+                      </div>
+                      <span className="text-xs font-bold uppercase tracking-wider">MIU Buddy</span>
+                    </div>
+                    
+                    <div className="relative space-y-4">
+                      <p className="text-sm sm:text-base text-blue-50/90 leading-relaxed font-medium">
+                        "নির্দিষ্ট তাপমাত্রায় কোনো পরিবাহীর দুই প্রান্তের বিভব পার্থক্য (V) এর মধ্য দিয়ে প্রবাহিত তড়িৎ প্রবাহের (I) সমানুপাতিক।"
+                      </p>
+                      
+                      <div className="bg-white/5 rounded-2xl p-4 border border-white/10 backdrop-blur-sm">
+                        <div className="text-xs text-blue-200/50 mb-2 uppercase font-bold tracking-tight">গাণিতিক রূপ:</div>
+                        <div className="text-2xl sm:text-3xl font-mono font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400">
+                          V = IR
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-2 text-[10px] font-medium text-cyan-400/60">
+                        <div className="flex gap-1">
+                          <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" style={{ animationDelay: '0ms' }} />
+                          <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" style={{ animationDelay: '200ms' }} />
+                          <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" style={{ animationDelay: '400ms' }} />
+                        </div>
+                        অন্য কিছু জানতে চাও?
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-[10px] text-white/30 mt-1.5 ml-1">MIU AI • Just now</div>
+                </div>
+              </div>
             </div>
-            <div className="bg-white/95 text-foreground rounded-2xl p-4 text-sm shadow-soft">
-              <div className="font-semibold text-brand">তুমি:</div>
-              <div className="mt-1">Ohm's Law এর সংজ্ঞা আর একটা উদাহরণ দাও তো?</div>
+
+            {/* AI Mascot Floating foreground */}
+            <div className="absolute -right-6 -bottom-6 w-32 h-32 sm:w-48 sm:h-48 z-20 animate-bounce" style={{ animationDuration: '4s' }}>
+              <div className="w-full h-full relative">
+                {/* 3D-ish Glow effect */}
+                <div className="absolute inset-0 bg-cyan-400/30 blur-3xl rounded-full scale-75" />
+                
+                {/* Stylized AI Mascot SVG */}
+                <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-2xl">
+                  <defs>
+                    <linearGradient id="mascot-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#22d3ee" />
+                      <stop offset="100%" stopColor="#4f46e5" />
+                    </linearGradient>
+                  </defs>
+                  {/* Body */}
+                  <circle cx="100" cy="100" r="70" fill="url(#mascot-grad)" opacity="0.9" />
+                  <circle cx="100" cy="100" r="60" fill="white" opacity="0.1" />
+                  {/* Eyes / Visor */}
+                  <rect x="60" y="80" width="80" height="30" rx="15" fill="#050A2A" />
+                  <circle cx="85" cy="95" r="6" fill="#22d3ee" className="animate-pulse" />
+                  <circle cx="115" cy="95" r="6" fill="#22d3ee" className="animate-pulse" />
+                  {/* Ears/Antennas */}
+                  <path d="M60 60 L40 30" stroke="url(#mascot-grad)" strokeWidth="8" strokeLinecap="round" />
+                  <path d="M140 60 L160 30" stroke="url(#mascot-grad)" strokeWidth="8" strokeLinecap="round" />
+                  <circle cx="40" cy="30" r="8" fill="#22d3ee" />
+                  <circle cx="160" cy="30" r="8" fill="#22d3ee" />
+                </svg>
+              </div>
             </div>
-            <div className="mt-3 bg-gradient-brand text-brand-foreground rounded-2xl p-4 text-sm shadow-soft">
-              <div className="font-semibold flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5" /> MIU Buddy:</div>
-              <div className="mt-1 leading-relaxed">নির্দিষ্ট তাপমাত্রায় কোনো পরিবাহীর দুই প্রান্তের বিভব পার্থক্য (V) এর মধ্য দিয়ে প্রবাহিত তড়িৎ প্রবাহের (I) সমানুপাতিক। V = IR ...</div>
-            </div>
+
+            {/* Decorative Orbs & Particles */}
+            <div className="absolute -top-10 -left-10 w-24 h-24 bg-cyan-400/20 blur-2xl rounded-full animate-pulse" />
+            <div className="absolute top-1/2 -right-10 w-16 h-16 bg-blue-500/20 blur-xl rounded-full" />
           </div>
         </div>
       </div>
     </section>
   );
 }
+
 
 function FreeClassSection() {
   type FC = { id: string; title: string; subject: string | null; thumbnail_url: string | null; video_url: string | null };

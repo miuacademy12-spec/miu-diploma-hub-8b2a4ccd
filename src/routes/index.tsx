@@ -341,46 +341,126 @@ function HeroSlider() {
 
 function IntroSection() {
   const feats = [
-    { icon: Video, label: "লাইভ ক্লাস", from: "oklch(0.62 0.22 25)", to: "oklch(0.5 0.24 15)" },
-    { icon: FileText, label: "পরীক্ষা", from: "oklch(0.65 0.2 145)", to: "oklch(0.42 0.16 160)" },
-    { icon: BookOpen, label: "ম্যাটেরিয়ালস", from: "oklch(0.68 0.18 65)", to: "oklch(0.5 0.2 40)" },
-    { icon: GraduationCap, label: "বই", from: "oklch(0.6 0.22 300)", to: "oklch(0.4 0.2 285)" },
+    { 
+      icon: Video, 
+      label: "লাইভ ক্লাস", 
+      from: "oklch(0.6 0.25 25)", 
+      to: "oklch(0.5 0.2 20)",
+      accent: "#FF4D4D" 
+    },
+    { 
+      icon: FileText, 
+      label: "পরীক্ষা", 
+      from: "oklch(0.65 0.25 150)", 
+      to: "oklch(0.5 0.2 165)",
+      accent: "#00D28A" 
+    },
+    { 
+      icon: BookOpen, 
+      label: "ম্যাটেরিয়ালস", 
+      from: "oklch(0.85 0.2 90)", 
+      to: "oklch(0.7 0.25 75)",
+      accent: "#FFD700"
+    },
+    { 
+      icon: GraduationCap, 
+      label: "বই", 
+      from: "oklch(0.6 0.25 300)", 
+      to: "oklch(0.4 0.25 280)",
+      accent: "#A855F7"
+    },
   ];
+
   return (
-    <section className="relative bg-gradient-to-b from-brand-soft/40 to-background py-20">
-      <div className="max-w-4xl mx-auto text-center px-4">
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-brand leading-tight">
+    <section className="relative bg-[#FAFAFA] py-20 overflow-hidden">
+      {/* Background blobs */}
+      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-brand-accent/5 rounded-full blur-[100px] -mr-40 -mt-40 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-soft/30 rounded-full blur-[100px] -ml-40 -mb-40 pointer-events-none" />
+      
+      <div className="relative max-w-7xl mx-auto px-4 text-center">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-brand leading-[1.15]">
           MIU, বাংলাদেশের ডিপ্লোমা শিক্ষার্থীদের <br className="hidden sm:block" />
-          পড়াশোনার সবচেয়ে <span className="text-brand-accent">জনপ্রিয় প্ল্যাটফর্ম</span>
+          পড়াশোনার সবচেয়ে <span className="text-brand-accent relative inline-block">জনপ্রিয় প্ল্যাটফর্ম<span className="absolute -bottom-2 left-0 w-full h-1 bg-brand-accent/30 rounded-full"></span></span>
         </h1>
-        <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
+        <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto font-medium">
           শুরু করো তোমার ডিপ্লোমা ইঞ্জিনিয়ারিং একাডেমিক পড়াশোনা এবং প্র্যাকটিক্যাল স্কিল ডেভেলপমেন্ট — MIU-এর সাথে!
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link to="/auth" search={{ mode: "signup" } as any} className="inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-7 py-3 font-semibold shadow-elegant hover:opacity-95 transition">
-            রেজিস্ট্রেশন করুন <ArrowRight className="w-4 h-4" />
+        
+        <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <Link 
+            to="/auth" 
+            search={{ mode: "signup" } as any} 
+            className="group relative inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-8 py-3.5 font-bold shadow-elegant hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
+          >
+            রেজিস্ট্রেশন করুন 
+            <div className="bg-white/20 rounded-full p-1 group-hover:bg-white/30 transition-colors">
+              <ArrowRight className="w-4 h-4" />
+            </div>
           </Link>
-          <a href="#free" className="inline-flex items-center gap-2 rounded-full border-2 border-brand/20 bg-white text-brand px-7 py-3 font-semibold hover:border-brand-accent transition">
+          <a 
+            href="#free" 
+            className="inline-flex items-center gap-2 rounded-full border-2 border-brand/10 bg-white text-brand px-8 py-3.5 font-bold hover:border-brand-accent hover:text-brand-accent hover:-translate-y-1 transition-all duration-300"
+          >
             ফ্রি ক্লাস দেখো
           </a>
         </div>
-        <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+
+        {/* Feature Grid - The requested "Four Buttons" update */}
+        <div className="mt-20 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto px-2">
           {feats.map(f => (
-            <div key={f.label} className="group bg-white rounded-2xl p-5 shadow-soft border border-border hover:-translate-y-1 hover:shadow-elegant transition">
-              <div
-                className="w-14 h-14 rounded-2xl grid place-items-center mx-auto shadow-soft group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300"
-                style={{ backgroundImage: `linear-gradient(135deg, ${f.from}, ${f.to})` }}
-              >
-                <f.icon className="w-6 h-6 text-white" strokeWidth={2.2} />
+            <Link 
+              key={f.label} 
+              to="/auth"
+              className="group relative flex flex-col items-center p-6 sm:p-8 rounded-[2rem] transition-all duration-500 hover:-translate-y-2 active:scale-95 overflow-hidden border border-white"
+            >
+              {/* Animated Glow on Hover */}
+              <div 
+                className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-all duration-700 blur-[30px] z-0"
+                style={{ backgroundColor: f.from }}
+              />
+
+              {/* Liquid Glass Base */}
+              <div className="absolute inset-0 bg-white/70 backdrop-blur-xl rounded-[2rem] border border-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] transition-all duration-500 z-0" />
+              
+              {/* Symmetrical Colorful Borders */}
+              <div 
+                className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-1 rounded-b-full transition-all duration-500 group-hover:w-24 group-hover:h-1.5 opacity-60"
+                style={{ backgroundColor: f.accent }}
+              />
+              <div 
+                className="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 rounded-t-full transition-all duration-500 group-hover:w-24 group-hover:h-1.5 opacity-60"
+                style={{ backgroundColor: f.accent }}
+              />
+
+              <div className="relative z-10 flex flex-col items-center w-full">
+                {/* Icon Container with Gradient Squircle */}
+                <div 
+                  className="w-16 h-16 rounded-[1.25rem] grid place-items-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 relative"
+                  style={{ backgroundImage: `linear-gradient(135deg, ${f.from}, ${f.to})` }}
+                >
+                  <f.icon className="w-8 h-8 text-white" strokeWidth={2.5} />
+                  {/* Glossy overlay */}
+                  <div className="absolute top-1 left-2 right-2 h-1/3 bg-white/20 rounded-t-2xl blur-[1px]" />
+                </div>
+
+                <div className="mt-5 flex flex-col items-center gap-2">
+                  <div className="font-extrabold text-[#1a1a2e] text-lg sm:text-xl tracking-tight group-hover:text-brand-accent transition-colors">
+                    {f.label}
+                  </div>
+                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-all duration-300 -translate-x-2 group-hover:translate-x-0">
+                    <span className="text-[10px] font-bold text-brand-accent uppercase tracking-widest">Explore</span>
+                    <ArrowRight className="w-3 h-3 text-brand-accent" />
+                  </div>
+                </div>
               </div>
-              <div className="mt-3 font-semibold text-brand">{f.label}</div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
     </section>
   );
 }
+
 
 function BooksSection() {
   const [items, setItems] = useState<any[]>([]);

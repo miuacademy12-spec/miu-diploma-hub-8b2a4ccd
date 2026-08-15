@@ -546,6 +546,7 @@ function ProgramSection() {
         <div className="mt-20 text-center">
           <Link 
             to="/auth" 
+            search={{ mode: "signup", redirect: undefined } as any}
             className="group relative inline-flex items-center gap-3 rounded-full bg-brand px-10 py-4 font-bold text-white shadow-[0_10px_30px_-10px_rgba(40,36,96,0.5)] hover:shadow-[0_20px_40px_-10px_rgba(40,36,96,0.6)] transition-all duration-300 hover:-translate-y-1 overflow-hidden"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-brand via-brand-accent to-brand opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

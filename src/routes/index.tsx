@@ -458,50 +458,100 @@ function BooksSection() {
 
 function ProgramSection() {
   return (
-    <section id="program" className="py-20 bg-gradient-to-br from-brand-soft/50 via-background to-brand-soft/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-block bg-white border border-brand-accent/30 text-brand-accent text-xs font-bold px-3 py-1 rounded-full">ACADEMIC PROGRAM 2026</div>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold text-brand">
-            ডিপ্লোমা ১ম-৮ম পর্বের <span className="text-brand-accent">পূর্ণাঙ্গ একাডেমিক প্রোগ্রাম</span>
+    <section id="program" className="relative py-24 sm:py-32 overflow-hidden bg-[#fafafa]">
+      {/* Ambient Lighting & Background Elements */}
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-purple-200/20 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-blue-200/20 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/p6.png')] opacity-[0.03] pointer-events-none" />
+      
+      {/* Perspective Grid Simulation */}
+      <div 
+        className="absolute bottom-0 inset-x-0 h-64 opacity-[0.05] pointer-events-none"
+        style={{
+          backgroundImage: `linear-gradient(to bottom, transparent, white), 
+            linear-gradient(90deg, #6366f1 1px, transparent 1px), 
+            linear-gradient(#6366f1 1px, transparent 1px)`,
+          backgroundSize: '100% 100%, 40px 40px, 40px 40px',
+          transform: 'perspective(500px) rotateX(60deg) scale(2)',
+          transformOrigin: 'bottom'
+        }}
+      />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-purple-200/50 shadow-[0_0_15px_rgba(168,85,247,0.1)] mb-6 animate-pop-in">
+            <span className="text-[10px] font-bold tracking-widest text-brand uppercase">Academic Program 2026</span>
+          </div>
+          
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-[#1a1a2e] leading-tight mb-4">
+            ডিপ্লোমা ১ম-৮ম পর্বের <span className="bg-clip-text text-transparent bg-gradient-to-r from-brand to-brand-accent">পূর্ণাঙ্গ একাডেমিক প্রোগ্রাম</span>
           </h2>
-          <p className="mt-3 text-muted-foreground">ভর্তি হতে তোমার পর্বটি সিলেক্ট করো</p>
+          
+          <div className="relative inline-block">
+            <p className="text-gray-500 font-medium text-lg">ভর্তি হতে তোমার পর্বটি সিলেক্ট করো</p>
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-0.5 bg-brand-accent/30 blur-[2px]" />
+          </div>
         </div>
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-5">
           {semesters.map((s, i) => (
             <Link
               key={s.n}
               to="/semester/$semester"
               params={{ semester: s.slug }}
-              className="group relative rounded-2xl p-5 text-center overflow-hidden border border-white/60 shadow-soft hover:shadow-elegant hover:-translate-y-2 transition-all duration-300"
-              style={{ animationDelay: `${i * 60}ms` }}
+              className="group relative flex flex-col items-center justify-between p-6 rounded-[2rem] transition-all duration-500 ease-out hover:-translate-y-2.5 active:scale-95"
             >
-              {/* Soft colored aura behind glass */}
-              <div
-                className="absolute -inset-6 opacity-70 blur-2xl"
-                style={{ backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})` }}
+              {/* Premium Liquid Glass Base */}
+              <div className="absolute inset-0 bg-white/40 backdrop-blur-2xl rounded-[2rem] border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.04)] group-hover:shadow-[0_20px_48px_rgba(0,0,0,0.08)] transition-all duration-500" />
+              
+              {/* Ambient Bottom Glow */}
+              <div 
+                className="absolute inset-x-6 bottom-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-[4px]"
+                style={{ backgroundColor: s.from, boxShadow: `0 0 15px 2px ${s.from}` }}
               />
-              {/* Frosted white glass overlay */}
-              <div className="absolute inset-0 bg-white/70 backdrop-blur-xl" />
-              {/* Subtle glossy highlight */}
-              <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/70 to-transparent" />
-              <div className="relative">
-                <div
-                  className="w-16 h-16 mx-auto rounded-2xl grid place-items-center font-display font-extrabold text-xl text-white shadow-elegant group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500 ring-1 ring-white/50"
-                  style={{ backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})` }}
-                >
-                  {s.n}
+              
+              {/* Inner Highlight */}
+              <div className="absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/20 pointer-events-none" />
+
+              <div className="relative z-10 flex flex-col items-center w-full">
+                {/* Luminous Circular Semester Badge */}
+                <div className="relative mb-6">
+                  <div 
+                    className="w-16 h-16 rounded-full flex items-center justify-center font-display font-extrabold text-2xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110"
+                    style={{ 
+                      backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})`,
+                      boxShadow: `0 8px 16px -4px ${s.from}66`
+                    }}
+                  >
+                    {s.n.replace(/[a-z]/g, '')}
+                    <div className="absolute -inset-1 rounded-full border border-white/30 opacity-50 group-hover:opacity-100 transition-opacity" />
+                    {/* Orbit Detail */}
+                    <div className="absolute -inset-2 rounded-full border border-t-white/40 border-r-transparent border-b-transparent border-l-transparent rotate-45 group-hover:rotate-[225deg] transition-transform duration-1000" />
+                  </div>
                 </div>
-                <div className="mt-3 font-bold text-brand text-sm">Semester</div>
-                <div className="mt-0.5 text-xs font-semibold text-muted-foreground">{s.label}</div>
+
+                <div className="flex flex-col items-center">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5 group-hover:text-brand transition-colors">
+                    {s.n.includes('st') ? '1st' : s.n.includes('nd') ? '2nd' : s.n.includes('rd') ? '3rd' : s.n} Semester
+                  </span>
+                  <span className="text-base font-bold text-brand leading-tight">
+                    {s.label}
+                  </span>
+                </div>
               </div>
             </Link>
           ))}
         </div>
-        <div className="mt-10 text-center">
-          <a href="#" className="inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-7 py-3 font-semibold shadow-elegant hover:opacity-95 transition">
-            এখনই ভর্তি হও <ArrowRight className="w-4 h-4" />
-          </a>
+
+        <div className="mt-20 text-center">
+          <Link 
+            to="/auth" 
+            className="group relative inline-flex items-center gap-3 rounded-full bg-brand px-10 py-4 font-bold text-white shadow-[0_10px_30px_-10px_rgba(40,36,96,0.5)] hover:shadow-[0_20px_40px_-10px_rgba(40,36,96,0.6)] transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-brand via-brand-accent to-brand opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <span className="relative z-10 text-lg">এখনই ভর্তি হও</span>
+            <ArrowRight className="relative z-10 w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
+          </Link>
         </div>
       </div>
     </section>

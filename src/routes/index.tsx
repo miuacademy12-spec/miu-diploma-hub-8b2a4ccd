@@ -653,7 +653,7 @@ function AISection() {
   const [activeTab, setActiveTab] = useState("Physics");
   
   return (
-    <section className="py-24 bg-[#050A2A] relative overflow-hidden group">
+    <section className="py-12 sm:py-16 bg-[#050A2A] relative overflow-hidden group">
       {/* Premium Background Layers */}
       <div className="absolute inset-0 z-0">
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#050A2A] via-[#07164A] to-[#050A2A]" />
@@ -690,19 +690,19 @@ function AISection() {
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {[
                 { icon: <Sparkles className="w-4 h-4" />, title: "দ্রুত ও নির্ভুল", desc: "সেকেন্ডের মধ্যে উত্তর" },
-                { icon: <BookOpen className="w-4 h-4" />, title: "স্মার্ট ও প্রাসঙ্গিক", desc: "প্রাসঙ্গিক ও সহজ ব্যাখ্যা" },
-                { icon: <Video className="w-4 h-4" />, title: "২৪/৭ সহায়তা", desc: "যেকোনো সময়, যেকোনো জায়গায়" }
+                { icon: <BookOpen className="w-4 h-4" />, title: "স্মার্ট ও প্রাসঙ্গিক", desc: "সহজ ব্যাখ্যা" },
+                { icon: <Video className="w-4 h-4" />, title: "২৪/৭ সহায়তা", desc: "যেকোনো সময়" }
               ].map((feature, idx) => (
-                <div key={idx} className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 grid place-items-center text-cyan-400 shrink-0">
+                <div key={idx} className="flex flex-row sm:flex-col items-center sm:items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                  <div className="w-8 h-8 rounded-lg bg-blue-500/20 border border-blue-400/30 grid place-items-center text-cyan-400 shrink-0">
                     {feature.icon}
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-white">{feature.title}</div>
-                    <div className="text-xs text-blue-100/50 mt-0.5">{feature.desc}</div>
+                    <div className="text-[11px] font-bold text-white leading-tight">{feature.title}</div>
+                    <div className="text-[9px] text-blue-100/50 mt-0.5">{feature.desc}</div>
                   </div>
                 </div>
               ))}
@@ -711,7 +711,7 @@ function AISection() {
             <div className="flex flex-col sm:flex-row items-center gap-6 pt-4">
               <a 
                 href="/auth?mode=signup" 
-                className="group relative inline-flex items-center gap-3 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 px-8 py-4 rounded-full text-white font-bold shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)] hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                className="group relative inline-flex items-center gap-3 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-white font-bold shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)] hover:-translate-y-1 transition-all duration-300 overflow-hidden text-sm sm:text-base"
               >
                 <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity" />
                 এখনই জিজ্ঞেস করো 
@@ -736,7 +736,7 @@ function AISection() {
           {/* RIGHT SIDE: Visual Demonstration */}
           <div className="relative">
             {/* Main Glass Interface */}
-            <div className="relative z-10 bg-white/5 backdrop-blur-3xl border border-white/15 rounded-[2.5rem] p-6 sm:p-8 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)] ring-1 ring-white/10 overflow-hidden">
+            <div className="relative z-10 bg-white/5 backdrop-blur-3xl border border-white/15 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)] ring-1 ring-white/10 overflow-hidden">
               {/* Inner Glow Overlay */}
               <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
               
@@ -761,11 +761,14 @@ function AISection() {
               <div className="space-y-6 relative z-10">
                 {/* User Message */}
                 <div className="flex flex-col items-end animate-pop-in">
-                  <div className="max-w-[85%] bg-white/90 backdrop-blur-sm text-brand-accent p-4 rounded-2xl rounded-tr-none shadow-soft border border-white/20">
-                    <div className="text-[10px] font-bold uppercase opacity-50 mb-1">তুমি</div>
-                    <div className="text-sm sm:text-base font-medium leading-relaxed">Ohm's Law এর সংজ্ঞা আর একটা উদাহরণ দাও তো?</div>
+                  <div className="max-w-[85%] bg-white/95 backdrop-blur-sm text-brand p-3.5 sm:p-4 rounded-2xl rounded-tr-none shadow-soft border border-white/20">
+                    <div className="flex items-center gap-2 mb-1">
+                      <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[8px] font-bold text-blue-600">তুমি</div>
+                      <div className="text-[9px] font-bold uppercase opacity-40">User</div>
+                    </div>
+                    <div className="text-xs sm:text-base font-medium leading-relaxed">Ohm's Law এর সংজ্ঞা আর একটা উদাহরণ দাও তো?</div>
                   </div>
-                  <div className="text-[10px] text-white/30 mt-1.5 mr-1">10:42 AM</div>
+                  <div className="text-[9px] text-white/30 mt-1 mr-1">10:30 AM</div>
                 </div>
 
                 {/* AI Response */}
@@ -780,14 +783,22 @@ function AISection() {
                     </div>
                     
                     <div className="relative space-y-4">
-                      <p className="text-sm sm:text-base text-blue-50/90 leading-relaxed font-medium">
-                        "নির্দিষ্ট তাপমাত্রায় কোনো পরিবাহীর দুই প্রান্তের বিভব পার্থক্য (V) এর মধ্য দিয়ে প্রবাহিত তড়িৎ প্রবাহের (I) সমানুপাতিক।"
+                      <p className="text-xs sm:text-base text-blue-50/90 leading-relaxed font-medium">
+                        নিদিষ্ট তাপমাত্রায় কোনো পরিবাহীর দুই প্রান্তের বিভব পার্থক্য (V) এর মধ্য দিয়ে প্রবাহিত তড়িৎ প্রবাহের (I) সমানুপাতিক।
+                        <br /><span className="text-[10px] sm:text-xs text-cyan-400/80 mt-1 block">গাণিতিকভবে, V = IR</span>
                       </p>
                       
-                      <div className="bg-white/5 rounded-2xl p-4 border border-white/10 backdrop-blur-sm">
-                        <div className="text-xs text-blue-200/50 mb-2 uppercase font-bold tracking-tight">গাণিতিক রূপ:</div>
-                        <div className="text-2xl sm:text-3xl font-mono font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400">
-                          V = IR
+                      <div className="bg-white/5 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-white/10 backdrop-blur-sm">
+                        <div className="grid grid-cols-2 gap-2 text-[9px] sm:text-[11px] text-blue-100/70 font-medium">
+                          <div className="flex items-center gap-1.5">
+                            <div className="w-1 h-1 rounded-full bg-cyan-400" /> V = বিভব পার্থক্য (ভোল্ট)
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <div className="w-1 h-1 rounded-full bg-cyan-400" /> I = তড়িৎ প্রবাহ (অ্যাম্পিয়ার)
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <div className="w-1 h-1 rounded-full bg-cyan-400" /> R = প্রতিরোধ (ওহম)
+                          </div>
                         </div>
                       </div>
                       
@@ -801,19 +812,19 @@ function AISection() {
                       </div>
                     </div>
                   </div>
-                  <div className="text-[10px] text-white/30 mt-1.5 ml-1">MIU AI • Just now</div>
+                  <div className="text-[9px] text-white/30 mt-1 ml-1">10:31 AM</div>
                 </div>
               </div>
             </div>
 
             {/* AI Mascot Floating foreground */}
-            <div className="absolute -right-6 -bottom-6 w-32 h-32 sm:w-48 sm:h-48 z-20 animate-bounce" style={{ animationDuration: '4s' }}>
+            <div className="absolute -right-4 -bottom-4 w-28 h-28 sm:w-48 sm:h-48 z-20 animate-bounce" style={{ animationDuration: '4s' }}>
               <div className="w-full h-full relative">
                 {/* 3D-ish Glow effect */}
-                <div className="absolute inset-0 bg-cyan-400/30 blur-3xl rounded-full scale-75" />
+                <div className="absolute inset-0 bg-cyan-400/20 blur-2xl rounded-full scale-75" />
                 
                 {/* Stylized AI Mascot SVG */}
-                <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-2xl">
+                <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-2xl filter brightness-110">
                   <defs>
                     <linearGradient id="mascot-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#22d3ee" />

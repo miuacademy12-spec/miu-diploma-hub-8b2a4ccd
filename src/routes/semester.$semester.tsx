@@ -96,9 +96,9 @@ export const Route = createFileRoute("/semester/$semester")({
   },
   head: ({ loaderData }) => ({
     meta: loaderData ? [
-      { title: `${loaderData.label} — MIU Academy` },
+      { title: `${loaderData.label} — MIU` },
       { name: "description", content: loaderData.tagline },
-    ] : [{ title: "Semester — MIU Academy" }, { name: "robots", content: "noindex" }],
+    ] : [{ title: "Semester — MIU" }, { name: "robots", content: "noindex" }],
   }),
   component: SemesterPage,
   notFoundComponent: () => (
@@ -130,7 +130,7 @@ function SemesterPage() {
           <Link to="/" className="flex items-center gap-2 font-extrabold text-brand">
             <ArrowLeft className="w-4 h-4" /> হোমে ফিরে যাও
           </Link>
-          <div className="text-sm font-semibold text-muted-foreground hidden sm:block">MIU Academy</div>
+          <div className="text-sm font-semibold text-muted-foreground hidden sm:block">MIU</div>
         </div>
       </header>
 

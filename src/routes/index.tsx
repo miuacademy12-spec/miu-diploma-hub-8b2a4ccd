@@ -213,7 +213,7 @@ function Header() {
               <Phone className="w-4 h-4" /> কল করো
             </a>
           )}
-          <Link to="/auth" search={{ mode: "signup" }} className="inline-flex items-center rounded-full bg-gradient-brand text-brand-foreground px-4 sm:px-5 py-2 text-sm font-semibold shadow-soft hover:opacity-95 transition">
+          <Link to="/auth" search={{ mode: "signup", redirect: undefined } as any} className="inline-flex items-center rounded-full bg-gradient-brand text-brand-foreground px-4 sm:px-5 py-2 text-sm font-semibold shadow-soft hover:opacity-95 transition">
             {(mounted && site.cta_label) || "রেজিস্ট্রেশন করুন"}
           </Link>
           <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="menu">

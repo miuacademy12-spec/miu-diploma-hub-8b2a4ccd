@@ -380,7 +380,7 @@ function IntroSection() {
       
       <div className="relative max-w-7xl mx-auto px-4 text-center">
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-brand leading-[1.15]">
-          MIU Bangladesh, ডিপ্লোমা শিক্ষার্থীদের <br className="hidden sm:block" />
+          MIU, ডিপ্লোমা শিক্ষার্থীদের <br className="hidden sm:block" />
           পড়াশোনার সবচেয়ে <span className="text-brand-accent relative inline-block">জনপ্রিয় প্ল্যাটফর্ম</span>
         </h1>
         <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto font-medium">

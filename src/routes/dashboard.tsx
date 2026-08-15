@@ -200,7 +200,7 @@ function StudentPanel({ userId }: { userId: string }) {
           </div>
         </header>
 
-        <main className="p-4 md:p-6 lg:p-8">
+        <main className="p-4 md:p-6 lg:p-8 pb-24 md:pb-8">
           {thanks && (
             <div className="mb-6 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl shadow-lg p-4 flex items-start gap-3">
               <Sparkles className="w-6 h-6 shrink-0" />
@@ -220,6 +220,45 @@ function StudentPanel({ userId }: { userId: string }) {
           {tab === "profile" && <ProfileTab profile={profile} onSaved={(p: any) => setProfile(p)} userId={userId} />}
         </main>
       </div>
+
+      {/* Bottom Nav for Mobile */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 px-4 pb-6 pt-2 bg-white/80 backdrop-blur-xl border-t border-slate-200/50 shadow-[0_-8px_30px_rgb(0,0,0,0.04)]">
+        <div className="flex justify-between items-center bg-slate-900 rounded-[2rem] px-2 py-1.5 shadow-xl shadow-indigo-500/10">
+          {NAV.slice(0, 5).map((item) => {
+            const Icon = item.icon;
+            const active = tab === item.key;
+            return (
+              <button
+                key={item.key}
+                onClick={() => setTab(item.key)}
+                className={cn(
+                  "flex flex-col items-center justify-center w-12 h-12 rounded-full transition-all duration-300 relative",
+                  active ? "bg-white text-slate-900 scale-110 shadow-lg" : "text-white/60 hover:text-white"
+                )}
+              >
+                <Icon className={cn("w-5 h-5", active ? "stroke-[3px]" : "stroke-[2px]")} />
+                {active && (
+                  <span className="absolute -bottom-1 w-1 h-1 bg-slate-900 rounded-full"></span>
+                )}
+              </button>
+            );
+          })}
+          <button
+            onClick={() => setTab("profile")}
+            className={cn(
+              "flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 overflow-hidden border-2",
+              tab === "profile" ? "border-white scale-110 shadow-lg" : "border-white/10"
+            )}
+          >
+            {profile?.avatar_url ? (
+              <img src={profile.avatar_url} className="w-full h-full object-cover" />
+            ) : (
+              <div className="w-full h-full bg-indigo-500 text-white grid place-items-center font-bold text-xs">{initial}</div>
+            )}
+          </button>
+        </div>
+      </nav>
+
       <AIAssistant />
       <Outlet />
     </div>

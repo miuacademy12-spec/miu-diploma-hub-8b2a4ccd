@@ -7,7 +7,7 @@ import { AIAssistant } from "@/components/dashboard/AIAssistant";
 import {
   LayoutDashboard, BookOpen, Video, FolderOpen, Megaphone, User, LogOut, Menu,
   GraduationCap, Loader2, Bell, ChevronDown, FileText, Download, Calendar, Sparkles,
-  ArrowRight, ShieldCheck, Clock, Settings, Search, Filter, Mail, Phone,
+  ArrowRight, ShieldCheck, Clock, Settings, Search, Filter, Mail, Phone, Home,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -222,9 +222,19 @@ function StudentPanel({ userId }: { userId: string }) {
       </div>
 
       {/* Bottom Nav for Mobile */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 px-4 pb-6 pt-2 bg-white/80 backdrop-blur-xl border-t border-slate-200/50 shadow-[0_-8px_30px_rgb(0,0,0,0.04)]">
-        <div className="flex justify-between items-center bg-slate-900 rounded-[2rem] px-2 py-1.5 shadow-xl shadow-indigo-500/10">
-          {NAV.slice(0, 5).map((item) => {
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 px-6 pb-8 pt-2 bg-white/40 backdrop-blur-xl border-t border-white/20">
+        <div className="flex justify-between items-center bg-slate-900/90 backdrop-blur-2xl rounded-[2.5rem] px-2 py-2 shadow-2xl shadow-indigo-500/20 border border-white/10">
+          <button
+            onClick={() => setTab("home")}
+            className={cn(
+              "flex flex-col items-center justify-center w-12 h-12 rounded-full transition-all duration-300 relative",
+              tab === "home" ? "bg-white text-slate-900 scale-110 shadow-lg shadow-white/20" : "text-white/60 hover:text-white"
+            )}
+          >
+            <Home className={cn("w-5 h-5", tab === "home" ? "stroke-[3px]" : "stroke-[2px]")} />
+          </button>
+
+          {NAV.slice(1, 5).map((item) => {
             const Icon = item.icon;
             const active = tab === item.key;
             return (
@@ -233,21 +243,19 @@ function StudentPanel({ userId }: { userId: string }) {
                 onClick={() => setTab(item.key)}
                 className={cn(
                   "flex flex-col items-center justify-center w-12 h-12 rounded-full transition-all duration-300 relative",
-                  active ? "bg-white text-slate-900 scale-110 shadow-lg" : "text-white/60 hover:text-white"
+                  active ? "bg-white text-slate-900 scale-110 shadow-lg shadow-white/20" : "text-white/60 hover:text-white"
                 )}
               >
                 <Icon className={cn("w-5 h-5", active ? "stroke-[3px]" : "stroke-[2px]")} />
-                {active && (
-                  <span className="absolute -bottom-1 w-1 h-1 bg-slate-900 rounded-full"></span>
-                )}
               </button>
             );
           })}
+
           <button
             onClick={() => setTab("profile")}
             className={cn(
               "flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 overflow-hidden border-2",
-              tab === "profile" ? "border-white scale-110 shadow-lg" : "border-white/10"
+              tab === "profile" ? "border-white scale-110 shadow-lg shadow-white/20" : "border-white/10"
             )}
           >
             {profile?.avatar_url ? (

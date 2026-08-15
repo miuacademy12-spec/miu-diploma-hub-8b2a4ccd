@@ -522,7 +522,7 @@ function ProgramSection() {
                 {/* Semester Badge matching image reference */}
                 <div className="relative mb-6">
                   <div 
-                    className={`w-16 h-16 flex items-center justify-center font-display font-bold text-xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110 ${i === 0 ? 'rounded-full' : 'rounded-2xl'}`}
+                    className="w-16 h-16 flex items-center justify-center font-display font-bold text-xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110 rounded-2xl"
                     style={{ 
                       backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})`,
                       boxShadow: `0 8px 20px -5px ${s.from}88`

@@ -311,7 +311,18 @@ function HeroSlider() {
         <div className="flex h-full transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
           {slides.map((s, idx) => {
             const src = !isDesktop && s.mobile_image_url ? s.mobile_image_url : s.image_url;
-            const img = <img src={src} alt={s.title ?? `banner ${idx + 1}`} loading={idx === 0 ? "eager" : "lazy"} decoding="async" fetchPriority={idx === 0 ? "high" : "auto"} className="w-full h-full flex-shrink-0 object-cover block" />;
+            const img = (
+              <img 
+                src={src} 
+                alt={s.title ?? `banner ${idx + 1}`} 
+                loading={idx === 0 ? "eager" : "lazy"} 
+                decoding="async" 
+                fetchPriority={idx === 0 ? "high" : "auto"} 
+                className="w-full h-full flex-shrink-0 object-cover block" 
+                width={isDesktop ? 1920 : 1080}
+                height={isDesktop ? 822 : 607}
+              />
+            );
             return s.link_url
               ? <a key={idx} href={s.link_url} className="w-full h-full flex-shrink-0 block">{img}</a>
               : <div key={idx} className="w-full h-full flex-shrink-0">{img}</div>;

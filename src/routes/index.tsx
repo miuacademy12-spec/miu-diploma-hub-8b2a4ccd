@@ -1267,7 +1267,7 @@ function Footer() {
 
 function Home() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background scroll-smooth overflow-x-hidden">
       <Header />
       <main>
         <HeroSlider />

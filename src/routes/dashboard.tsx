@@ -399,8 +399,8 @@ function HomeTab({ profile, setTab }: any) {
             </div>
           </div>
 
-          <div className="bg-white rounded-[2rem] border border-slate-200/60 p-6 md:p-8 shadow-sm">
-            <h3 className="text-xl font-black text-slate-800 mb-6">কুইক ন্যাভিগেশন</h3>
+          <div className="bg-white rounded-2xl sm:rounded-[2rem] border border-slate-200/60 p-5 sm:p-8 shadow-sm">
+            <h3 className="text-lg sm:text-xl font-black text-slate-800 mb-4 sm:mb-6">কুইক ন্যাভিগেশন</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
               {[
                 { l: "বই সমূহ", i: BookOpen, c: "indigo", key: "suggestions" },
@@ -411,7 +411,7 @@ function HomeTab({ profile, setTab }: any) {
                 <button 
                   key={idx} 
                   onClick={() => setTab(item.key as any)}
-                  className="flex flex-col items-center justify-center p-4 md:p-6 rounded-[2rem] bg-slate-50 border border-slate-100 hover:border-indigo-100 hover:bg-white hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 group touch-manipulation"
+                  className="flex flex-col items-center justify-center p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] bg-slate-50 border border-slate-100 hover:border-indigo-100 hover:bg-white hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 group touch-manipulation active:scale-95"
                 >
                   <div className={cn("w-12 h-12 md:w-14 md:h-14 rounded-2xl mb-3 grid place-items-center transition-transform group-hover:scale-110 shadow-sm", 
                     item.c === "indigo" ? "bg-indigo-100 text-indigo-600" :
@@ -428,7 +428,7 @@ function HomeTab({ profile, setTab }: any) {
 
         {/* Sidebar Section */}
         <div className="space-y-6">
-          <div className="bg-white rounded-[2rem] border border-slate-200/60 p-6 shadow-sm overflow-hidden relative">
+          <div className="bg-white rounded-2xl sm:rounded-[2rem] border border-slate-200/60 p-5 sm:p-6 shadow-sm overflow-hidden relative">
              <div className="relative z-10">
                <h3 className="text-lg font-black text-slate-800 mb-4">প্রোফাইল কার্ড</h3>
                <div className="flex items-center gap-4 p-4 rounded-2xl bg-indigo-50 border border-indigo-100 mb-4">

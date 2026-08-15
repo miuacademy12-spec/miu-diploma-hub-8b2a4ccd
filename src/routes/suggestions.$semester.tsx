@@ -14,10 +14,10 @@ export const Route = createFileRoute("/suggestions/$semester")({
   }),
   head: ({ params }) => ({
     meta: [
-      { title: `${params.semester} পর্ব সাজেশন — MIU Academy` },
-      { name: "description", content: `Diploma ${params.semester}st semester subject-wise short suggestions PDF ডাউনলোড করো MIU Academy থেকে।` },
-      { property: "og:title", content: `${params.semester} পর্ব সাজেশন — MIU Academy` },
-      { property: "og:description", content: `Diploma ${params.semester}st semester subject-wise suggestions.` },
+      { title: `${params.semester}ম পর্ব সাজেশন — MIU` },
+      { name: "description", content: `Diploma ${params.semester}ম পর্বের সাবজেক্ট-ভিত্তিক শর্ট সাজেশন PDF ডাউনলোড করো MIU থেকে।` },
+      { property: "og:title", content: `${params.semester}ম পর্ব সাজেশন — MIU` },
+      { property: "og:description", content: `Diploma ${params.semester}ম পর্বের সাবজেক্ট-ভিত্তিক সাজেশন।` },
     ],
   }),
 });
@@ -149,7 +149,7 @@ function SuggestionsPage() {
             <Lock className="w-8 h-8 text-purple-600 mx-auto mb-2" />
             <h2 className="font-bold text-lg">রেজিস্ট্রেশন প্রয়োজন</h2>
             <p className="text-sm text-slate-600 mt-1">সাজেশন ডাউনলোড করার জন্য প্রথমে registration/login করো।</p>
-            <button onClick={() => navigate({ to: "/auth", search: { redirect: `/suggestions/${semester}` } as any })}
+            <button onClick={() => navigate({ to: "/auth", search: { mode: "signup", redirect: `/suggestions/${semester}` } as any })}
               className="mt-4 h-11 px-6 rounded-xl text-white font-semibold" style={{ background: "linear-gradient(135deg, oklch(0.6 0.22 258), oklch(0.36 0.18 268))" }}>
               রেজিস্ট্রেশন করুন
             </button>

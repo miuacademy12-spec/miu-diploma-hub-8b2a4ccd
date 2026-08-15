@@ -373,7 +373,7 @@ function IntroSection() {
   ];
 
   return (
-    <section className="relative bg-[#FAFAFA] py-20 overflow-hidden">
+    <section className="relative bg-[#FAFAFA] py-20 overflow-hidden custom-scrollbar">
       {/* Background blobs */}
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-brand-accent/5 rounded-full blur-[100px] -mr-40 -mt-40 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-soft/30 rounded-full blur-[100px] -ml-40 -mb-40 pointer-events-none" />

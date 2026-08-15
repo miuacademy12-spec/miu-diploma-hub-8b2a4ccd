@@ -497,48 +497,44 @@ function ProgramSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-4 px-2">
           {semesters.map((s, i) => (
             <Link
               key={s.n}
               to="/semester/$semester"
               params={{ semester: s.slug }}
-              className="group relative flex flex-col items-center justify-between p-6 rounded-[2rem] transition-all duration-500 ease-out hover:-translate-y-2.5 active:scale-95"
+              className="group relative flex flex-col items-center p-5 pt-8 rounded-[1.5rem] transition-all duration-500 ease-out hover:-translate-y-2 active:scale-95"
             >
               {/* Premium Liquid Glass Base */}
-              <div className="absolute inset-0 bg-white/40 backdrop-blur-2xl rounded-[2rem] border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.04)] group-hover:shadow-[0_20px_48px_rgba(0,0,0,0.08)] transition-all duration-500" />
+              <div className="absolute inset-0 bg-white/80 backdrop-blur-xl rounded-[1.5rem] border border-white shadow-[0_10px_25px_-5px_rgba(0,0,0,0.05)] group-hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-500" />
               
-              {/* Ambient Bottom Glow */}
+              {/* Colored bottom border/glow matching image */}
               <div 
-                className="absolute inset-x-6 bottom-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-[4px]"
-                style={{ backgroundColor: s.from, boxShadow: `0 0 15px 2px ${s.from}` }}
+                className="absolute inset-x-8 bottom-0 h-1 rounded-t-full transition-all duration-500 opacity-60 group-hover:opacity-100 group-hover:blur-[2px]"
+                style={{ backgroundColor: s.from, boxShadow: `0 0 10px ${s.from}` }}
               />
-              
-              {/* Inner Highlight */}
-              <div className="absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/20 pointer-events-none" />
 
               <div className="relative z-10 flex flex-col items-center w-full">
-                {/* Luminous Circular Semester Badge */}
+                {/* Semester Badge matching image reference */}
                 <div className="relative mb-6">
                   <div 
-                    className="w-16 h-16 rounded-full flex items-center justify-center font-display font-extrabold text-2xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110"
+                    className={`w-16 h-16 flex items-center justify-center font-display font-bold text-xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110 ${i === 0 ? 'rounded-full' : 'rounded-2xl'}`}
                     style={{ 
                       backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})`,
-                      boxShadow: `0 8px 16px -4px ${s.from}66`
+                      boxShadow: `0 8px 20px -5px ${s.from}88`
                     }}
                   >
-                    {s.n.replace(/[a-z]/g, '')}
-                    <div className="absolute -inset-1 rounded-full border border-white/30 opacity-50 group-hover:opacity-100 transition-opacity" />
-                    {/* Orbit Detail */}
-                    <div className="absolute -inset-2 rounded-full border border-t-white/40 border-r-transparent border-b-transparent border-l-transparent rotate-45 group-hover:rotate-[225deg] transition-transform duration-1000" />
+                    {s.n}
+                    {/* Inner glossy highlight */}
+                    <div className="absolute top-1 left-2 right-2 h-1/3 bg-white/20 rounded-t-full blur-[1px]" />
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5 group-hover:text-brand transition-colors">
-                    {s.n.includes('st') ? '1st' : s.n.includes('nd') ? '2nd' : s.n.includes('rd') ? '3rd' : s.n} Semester
+                <div className="flex flex-col items-center text-center">
+                  <span className="text-[11px] font-bold text-[#4b5563] mb-1">
+                    Semester
                   </span>
-                  <span className="text-base font-bold text-brand leading-tight">
+                  <span className="text-[15px] font-extrabold text-[#1f2937]">
                     {s.label}
                   </span>
                 </div>

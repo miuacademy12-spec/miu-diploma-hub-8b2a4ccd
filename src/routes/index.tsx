@@ -598,7 +598,7 @@ function ProgramSection() {
               key={s.n}
               to="/semester/$semester"
               params={{ semester: s.slug }}
-              className="group relative flex flex-col items-center p-5 pt-8 rounded-[1.5rem] transition-all duration-500 ease-out hover:-translate-y-2 active:scale-95"
+              className="group relative flex flex-col items-center p-4 sm:p-5 pt-6 sm:pt-8 rounded-[1.25rem] sm:rounded-[1.5rem] transition-all duration-500 ease-out hover:-translate-y-2 active:scale-95 border border-white/50"
             >
               {/* Animated Background Glow on Hover */}
               <div 
@@ -614,7 +614,7 @@ function ProgramSection() {
                 {/* Semester Badge matching image reference */}
                 <div className="relative mb-6">
                   <div 
-                    className="w-16 h-16 flex items-center justify-center font-display font-bold text-xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110 rounded-2xl"
+                    className="w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center font-display font-bold text-lg sm:text-xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110 rounded-xl sm:rounded-2xl"
                     style={{ 
                       backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})`,
                       boxShadow: `0 8px 20px -5px ${s.from}88`
@@ -627,10 +627,10 @@ function ProgramSection() {
                 </div>
 
                 <div className="flex flex-col items-center text-center">
-                  <span className="text-[11px] font-bold text-[#4b5563] mb-1">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-[#4b5563] mb-0.5 sm:mb-1">
                     Semester
                   </span>
-                  <span className="text-[15px] font-extrabold text-[#1f2937]">
+                  <span className="text-[13px] sm:text-[15px] font-extrabold text-[#1f2937]">
                     {s.label}
                   </span>
                 </div>

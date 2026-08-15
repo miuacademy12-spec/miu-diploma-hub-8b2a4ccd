@@ -393,21 +393,25 @@ function HomeTab({ profile, setTab }: any) {
 
           <div className="bg-white rounded-[2rem] border border-slate-200/60 p-6 md:p-8 shadow-sm">
             <h3 className="text-xl font-black text-slate-800 mb-6">কুইক ন্যাভিগেশন</h3>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
               {[
-                { l: "বই সমূহ", i: BookOpen, c: "indigo" },
-                { l: "রুটিন", i: Calendar, c: "amber" },
-                { l: "সেটিংস", i: Settings, c: "slate" },
-                { l: "হেল্প", i: Mail, c: "rose" }
+                { l: "বই সমূহ", i: BookOpen, c: "indigo", key: "suggestions" },
+                { l: "রুটিন", i: Calendar, c: "amber", key: "home" },
+                { l: "সেটিংস", i: Settings, c: "slate", key: "profile" },
+                { l: "হেল্প", i: Mail, c: "rose", key: "home" }
               ].map((item, idx) => (
-                <button key={idx} className="flex flex-col items-center justify-center p-4 rounded-3xl bg-slate-50 border border-transparent hover:border-indigo-100 hover:bg-white hover:shadow-xl hover:shadow-indigo-500/5 transition-all group">
-                  <div className={cn("w-12 h-12 rounded-2xl mb-3 grid place-items-center transition-transform group-hover:scale-110", 
+                <button 
+                  key={idx} 
+                  onClick={() => setTab(item.key as any)}
+                  className="flex flex-col items-center justify-center p-4 md:p-6 rounded-[2rem] bg-slate-50 border border-slate-100 hover:border-indigo-100 hover:bg-white hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 group touch-manipulation"
+                >
+                  <div className={cn("w-12 h-12 md:w-14 md:h-14 rounded-2xl mb-3 grid place-items-center transition-transform group-hover:scale-110 shadow-sm", 
                     item.c === "indigo" ? "bg-indigo-100 text-indigo-600" :
                     item.c === "amber" ? "bg-amber-100 text-amber-600" :
                     item.c === "slate" ? "bg-slate-200 text-slate-600" : "bg-rose-100 text-rose-600")}>
-                    <item.i className="w-6 h-6" />
+                    <item.i className="w-6 h-6 md:w-7 md:h-7" />
                   </div>
-                  <span className="text-xs font-bold text-slate-600 group-hover:text-slate-900 transition-colors">{item.l}</span>
+                  <span className="text-[11px] md:text-xs font-bold text-slate-600 group-hover:text-slate-900 transition-colors uppercase tracking-wider">{item.l}</span>
                 </button>
               ))}
             </div>

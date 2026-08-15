@@ -199,10 +199,10 @@ function Header() {
     <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <a href="/" className="flex items-center gap-2">
-          {mounted && site.logo_url
-            ? <img src={site.logo_url} alt={`${site.brand_name} logo`} className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />
-            : <img src={LOGO_SRC} alt={`${site.brand_name} logo`} className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />}
-          <span className="font-display font-extrabold text-brand text-xl tracking-tight">{site.brand_name}</span>
+          {mounted
+            ? <img src={site.logo_url || LOGO_SRC} alt={`${site.brand_name} logo`} className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />
+            : <img src={LOGO_SRC} alt="MIU logo" className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/10" />}
+          <span className="font-display font-extrabold text-brand text-xl tracking-tight">{mounted ? site.brand_name : "MIU"}</span>
         </a>
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-foreground/80">
           {nav.map(n => <a key={n.href} href={n.href} className="hover:text-brand-accent transition-colors">{n.label}</a>)}
@@ -213,9 +213,9 @@ function Header() {
               <Phone className="w-4 h-4" /> কল করো
             </a>
           )}
-          <a href={mounted ? (site.cta_url || "/auth") : "/auth"} className="inline-flex items-center rounded-full bg-gradient-brand text-brand-foreground px-4 sm:px-5 py-2 text-sm font-semibold shadow-soft hover:opacity-95 transition">
+          <Link to="/auth" search={{ mode: "signup" }} className="inline-flex items-center rounded-full bg-gradient-brand text-brand-foreground px-4 sm:px-5 py-2 text-sm font-semibold shadow-soft hover:opacity-95 transition">
             {(mounted && site.cta_label) || "রেজিস্ট্রেশন করুন"}
-          </a>
+          </Link>
           <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="menu">
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>

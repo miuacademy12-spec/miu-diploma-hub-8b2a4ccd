@@ -1032,7 +1032,7 @@ function TestimonialsSection() {
   const duration = testimonials.length * 4; // seconds
 
   return (
-    <section className="py-20 bg-background">
+    <section className="py-12 sm:py-20 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-brand">শিক্ষার্থীরা <span className="text-brand-accent">যা বলছে</span></h2>
@@ -1050,7 +1050,7 @@ function TestimonialsSection() {
                 className="shrink-0 px-2 sm:px-3"
                 style={{ width: `${itemBasisPct}vw`, maxWidth: `${itemBasisPct}%` }}
               >
-                <div className="bg-white rounded-2xl p-4 sm:p-6 border border-border shadow-soft h-full">
+                <div className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-border shadow-soft h-full">
                   <div className="flex text-yellow-500">
                     {[...Array(5)].map((_, k) => <Star key={k} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-yellow-500" />)}
                   </div>

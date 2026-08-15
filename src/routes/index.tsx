@@ -478,18 +478,22 @@ function ProgramSection() {
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-purple-200/50 shadow-[0_0_15px_rgba(168,85,247,0.1)] mb-6 animate-pop-in">
-            <span className="text-[10px] font-bold tracking-widest text-brand uppercase">Academic Program 2026</span>
+        <div className="text-center max-w-4xl mx-auto mb-16 sm:mb-20">
+          <div className="inline-flex items-center px-4 py-1 rounded-full bg-white/80 backdrop-blur-md border border-purple-200/50 shadow-sm mb-8">
+            <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.2em] text-[#6366f1] uppercase whitespace-nowrap">
+              • ACADEMIC PROGRAM 2026 •
+            </span>
           </div>
           
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-[#1a1a2e] leading-tight mb-4">
-            ডিপ্লোমা ১ম-৮ম পর্বের <span className="bg-clip-text text-transparent bg-gradient-to-r from-brand to-brand-accent">পূর্ণাঙ্গ একাডেমিক প্রোগ্রাম</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#1a1a2e] leading-tight mb-6">
+            ডিপ্লোমা ১ম-৮ম পর্বের <span className="text-[#6366f1]">পূর্ণাঙ্গ একাডেমিক প্রোগ্রাম</span>
           </h2>
           
           <div className="relative inline-block">
-            <p className="text-gray-500 font-medium text-lg">ভর্তি হতে তোমার পর্বটি সিলেক্ট করো</p>
-            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-0.5 bg-brand-accent/30 blur-[2px]" />
+            <p className="text-[#6b7280] font-medium text-lg">ভর্তি হতে তোমার পরচি সিলেক্ট করো</p>
+            <div className="mt-2 flex justify-center">
+              <div className="w-10 h-1 bg-[#6366f1]/60 rounded-full" />
+            </div>
           </div>
         </div>
 

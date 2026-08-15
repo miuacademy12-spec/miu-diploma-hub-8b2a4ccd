@@ -7,7 +7,7 @@ import { AIAssistant } from "@/components/dashboard/AIAssistant";
 import {
   LayoutDashboard, BookOpen, Video, FolderOpen, Megaphone, User, LogOut, Menu,
   GraduationCap, Loader2, Bell, ChevronDown, FileText, Download, Calendar, Sparkles,
-  ArrowRight, ShieldCheck, Clock, Settings, Search, Filter, Mail, Phone,
+  ArrowRight, ShieldCheck, Clock, Settings, Search, Filter, Mail, Phone, Home,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -153,46 +153,46 @@ function StudentPanel({ userId }: { userId: string }) {
         "flex-1 flex flex-col min-h-screen transition-all duration-300",
         collapsed ? "md:pl-[74px]" : "md:pl-[260px]"
       )}>
-        <header className="sticky top-0 z-20 h-20 bg-white/70 backdrop-blur-xl border-b border-slate-200/50 flex items-center justify-between px-4 md:px-8">
+        <header className="sticky top-0 z-20 h-16 md:h-20 bg-white/70 backdrop-blur-xl border-b border-slate-200/50 flex items-center justify-between px-4 md:px-8">
           <div className="flex items-center gap-4">
             <button className="md:hidden p-2 rounded-xl bg-slate-100" onClick={() => setMobileOpen(true)}>
               <Menu className="w-5 h-5 text-slate-700" />
             </button>
-            <div className="hidden sm:block">
-              <h2 className="text-lg font-black text-slate-800 leading-tight">
+            <div className="">
+              <h2 className="text-sm md:text-lg font-black text-slate-800 leading-tight">
                 {NAV.find(n => n.key === tab)?.label || "Dashboard"}
               </h2>
-              <p className="text-[11px] text-slate-500 font-medium uppercase tracking-wider">
+              <p className="text-[9px] md:text-[11px] text-slate-500 font-medium uppercase tracking-wider">
                 MIU Academy • Student Portal
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 md:gap-3">
             <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-slate-100 rounded-xl border border-slate-200/50">
               <Search className="w-4 h-4 text-slate-400" />
               <input type="text" placeholder="Search anything..." className="bg-transparent border-none text-xs focus:ring-0 w-32" />
             </div>
             
-            <button className="relative w-10 h-10 grid place-items-center rounded-xl bg-slate-100 hover:bg-slate-200 transition-colors">
-              <Bell className="w-5 h-5 text-slate-700" />
-              <span className="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"></span>
+            <button className="relative w-9 h-9 md:w-10 md:h-10 grid place-items-center rounded-xl bg-slate-100 hover:bg-slate-200 transition-colors">
+              <Bell className="w-4 md:w-5 h-4 md:h-5 text-slate-700" />
+              <span className="absolute top-2 right-2 w-1.5 md:w-2 h-1.5 md:h-2 bg-rose-500 rounded-full border-2 border-white"></span>
             </button>
 
-            <div className="h-8 w-px bg-slate-200 mx-1"></div>
+            <div className="h-6 md:h-8 w-px bg-slate-200 mx-0.5 md:mx-1"></div>
 
-            <div className="flex items-center gap-3 pl-1 pr-1 py-1 rounded-2xl hover:bg-slate-50 transition cursor-pointer group">
+            <div className="flex items-center gap-2 md:gap-3 pl-1 pr-1 py-1 rounded-2xl hover:bg-slate-50 transition cursor-pointer group">
               <div className="text-right hidden sm:block">
-                <div className="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                <div className="text-[12px] md:text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
                   {profile?.full_name?.split(" ")[0] || "Student"}
                 </div>
-                <div className="text-[10px] font-bold text-indigo-500/80 uppercase tracking-tighter">
+                <div className="text-[9px] md:text-[10px] font-bold text-indigo-500/80 uppercase tracking-tighter">
                   {profile?.current_semester || "Active"}
                 </div>
               </div>
-              <Avatar className="w-10 h-10 border-2 border-white shadow-sm ring-1 ring-slate-200">
+              <Avatar className="w-8 h-8 md:w-10 md:h-10 border-2 border-white shadow-sm ring-1 ring-slate-200">
                 <AvatarImage src={profile?.avatar_url} />
-                <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-black">
+                <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-black text-xs md:text-sm">
                   {initial}
                 </AvatarFallback>
               </Avatar>
@@ -200,7 +200,7 @@ function StudentPanel({ userId }: { userId: string }) {
           </div>
         </header>
 
-        <main className="p-4 md:p-6 lg:p-8">
+        <main className="p-4 md:p-6 lg:p-8 pb-24 md:pb-8">
           {thanks && (
             <div className="mb-6 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl shadow-lg p-4 flex items-start gap-3">
               <Sparkles className="w-6 h-6 shrink-0" />
@@ -220,6 +220,53 @@ function StudentPanel({ userId }: { userId: string }) {
           {tab === "profile" && <ProfileTab profile={profile} onSaved={(p: any) => setProfile(p)} userId={userId} />}
         </main>
       </div>
+
+      {/* Bottom Nav for Mobile */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 px-6 pb-8 pt-2 bg-white/40 backdrop-blur-xl border-t border-white/20">
+        <div className="flex justify-between items-center bg-slate-900/90 backdrop-blur-2xl rounded-[2.5rem] px-2 py-2 shadow-2xl shadow-indigo-500/20 border border-white/10">
+          <button
+            onClick={() => setTab("home")}
+            className={cn(
+              "flex flex-col items-center justify-center w-12 h-12 rounded-full transition-all duration-300 relative",
+              tab === "home" ? "bg-white text-slate-900 scale-110 shadow-lg shadow-white/20" : "text-white/60 hover:text-white"
+            )}
+          >
+            <Home className={cn("w-5 h-5", tab === "home" ? "stroke-[3px]" : "stroke-[2px]")} />
+          </button>
+
+          {NAV.slice(1, 5).map((item) => {
+            const Icon = item.icon;
+            const active = tab === item.key;
+            return (
+              <button
+                key={item.key}
+                onClick={() => setTab(item.key)}
+                className={cn(
+                  "flex flex-col items-center justify-center w-12 h-12 rounded-full transition-all duration-300 relative",
+                  active ? "bg-white text-slate-900 scale-110 shadow-lg shadow-white/20" : "text-white/60 hover:text-white"
+                )}
+              >
+                <Icon className={cn("w-5 h-5", active ? "stroke-[3px]" : "stroke-[2px]")} />
+              </button>
+            );
+          })}
+
+          <button
+            onClick={() => setTab("profile")}
+            className={cn(
+              "flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 overflow-hidden border-2",
+              tab === "profile" ? "border-white scale-110 shadow-lg shadow-white/20" : "border-white/10"
+            )}
+          >
+            {profile?.avatar_url ? (
+              <img src={profile.avatar_url} className="w-full h-full object-cover" />
+            ) : (
+              <div className="w-full h-full bg-indigo-500 text-white grid place-items-center font-bold text-xs">{initial}</div>
+            )}
+          </button>
+        </div>
+      </nav>
+
       <AIAssistant />
       <Outlet />
     </div>
@@ -258,31 +305,31 @@ function HomeTab({ profile, setTab }: any) {
     })();
   }, []);
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="space-y-6 md:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Hero Welcome Section */}
-      <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-950 p-8 md:p-12 text-white shadow-2xl">
+      <div className="relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem] bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-950 p-6 md:p-12 text-white shadow-2xl">
         <div className="relative z-10 max-w-2xl">
-          <Badge className="mb-4 bg-white/10 hover:bg-white/20 text-indigo-200 border-none backdrop-blur-md px-4 py-1.5 text-xs font-bold uppercase tracking-widest">
-            <Sparkles className="w-3.5 h-3.5 mr-2 inline-block text-amber-400" />
+          <Badge className="mb-3 md:mb-4 bg-white/10 hover:bg-white/20 text-indigo-200 border-none backdrop-blur-md px-3 md:px-4 py-1 md:py-1.5 text-[9px] md:text-xs font-bold uppercase tracking-widest">
+            <Sparkles className="w-3 md:w-3.5 h-3 md:h-3.5 mr-1.5 md:mr-2 inline-block text-amber-400" />
             Active Session: Summer 2026
           </Badge>
-          <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-4 leading-[1.1]">
+          <h1 className="text-3xl md:text-5xl font-black tracking-tight mb-3 md:mb-4 leading-[1.2] md:leading-[1.1]">
             স্বাগতম, <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-violet-200">{profile?.full_name?.split(" ")[0]}!</span>
           </h1>
-          <p className="text-indigo-100/70 text-lg font-medium max-w-lg leading-relaxed">
+          <p className="text-indigo-100/70 text-sm md:text-lg font-medium max-w-lg leading-relaxed">
             আপনার ডিপ্লোমা যাত্রা MIU-এর সাথে আরও সহজ হোক। আজকের সব আপডেট এবং লেকচার এখানে চেক করুন।
           </p>
-          <div className="flex flex-wrap gap-4 mt-8">
-            <Button onClick={() => setTab("suggestions")} className="bg-white text-indigo-900 hover:bg-indigo-50 font-bold rounded-2xl px-6 h-12 shadow-xl shadow-white/5 transition-transform hover:scale-105 active:scale-95">
-              সাজেশন দেখুন <ArrowRight className="ml-2 w-4 h-4" />
+          <div className="flex flex-wrap gap-3 md:gap-4 mt-6 md:mt-8">
+            <Button onClick={() => setTab("suggestions")} className="bg-white text-indigo-900 hover:bg-indigo-50 font-bold rounded-xl md:rounded-2xl px-5 md:px-6 h-10 md:h-12 shadow-xl shadow-white/5 transition-transform hover:scale-105 active:scale-95 text-xs md:text-base">
+              সাজেশন দেখুন <ArrowRight className="ml-1.5 md:ml-2 w-3.5 md:w-4 h-3.5 md:h-4" />
             </Button>
-            <div className="flex -space-x-3 items-center">
+            <div className="flex -space-x-2 md:-space-x-3 items-center">
               {[1, 2, 3].map(i => (
-                <div key={i} className="w-10 h-10 rounded-full border-2 border-indigo-900 bg-indigo-800 grid place-items-center text-[10px] font-bold">
+                <div key={i} className="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-indigo-900 bg-indigo-800 grid place-items-center text-[8px] md:text-[10px] font-bold">
                   {i === 1 ? '🎓' : i === 2 ? '📚' : '💻'}
                 </div>
               ))}
-              <div className="pl-5 text-sm font-bold text-indigo-200">
+              <div className="pl-4 md:pl-5 text-[10px] md:text-sm font-bold text-indigo-200">
                 +১২ জন শিক্ষক অনলাইনে
               </div>
             </div>
@@ -292,13 +339,13 @@ function HomeTab({ profile, setTab }: any) {
         {/* Decorative elements */}
         <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-indigo-500/10 to-transparent pointer-events-none"></div>
         <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none"></div>
-        <div className="absolute top-10 right-10 opacity-10 pointer-events-none">
+        <div className="absolute top-10 right-10 opacity-5 md:opacity-10 pointer-events-none scale-75 md:scale-100">
           <GraduationCap size={200} className="fill-current" />
         </div>
       </div>
 
       {/* Premium Stat Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
         <StatCard label="Materials" value={counts.materials} sub="পড়ালেখার সরঞ্জাম" icon={FolderOpen} grad="from-amber-400 to-orange-500" glow="245,158,11" />
         <StatCard label="Live Classes" value={counts.classes} sub="ভিডিও লেকচারসমূহ" icon={Video} grad="from-rose-400 to-pink-600" glow="236,72,153" />
         <StatCard label="সাজেশন" value={counts.suggestions} sub="পরীক্ষার প্রস্তুতি" icon={BookOpen} grad="from-emerald-400 to-teal-600" glow="16,185,129" />
@@ -354,21 +401,25 @@ function HomeTab({ profile, setTab }: any) {
 
           <div className="bg-white rounded-[2rem] border border-slate-200/60 p-6 md:p-8 shadow-sm">
             <h3 className="text-xl font-black text-slate-800 mb-6">কুইক ন্যাভিগেশন</h3>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
               {[
-                { l: "বই সমূহ", i: BookOpen, c: "indigo" },
-                { l: "রুটিন", i: Calendar, c: "amber" },
-                { l: "সেটিংস", i: Settings, c: "slate" },
-                { l: "হেল্প", i: Mail, c: "rose" }
+                { l: "বই সমূহ", i: BookOpen, c: "indigo", key: "suggestions" },
+                { l: "রুটিন", i: Calendar, c: "amber", key: "home" },
+                { l: "সেটিংস", i: Settings, c: "slate", key: "profile" },
+                { l: "হেল্প", i: Mail, c: "rose", key: "home" }
               ].map((item, idx) => (
-                <button key={idx} className="flex flex-col items-center justify-center p-4 rounded-3xl bg-slate-50 border border-transparent hover:border-indigo-100 hover:bg-white hover:shadow-xl hover:shadow-indigo-500/5 transition-all group">
-                  <div className={cn("w-12 h-12 rounded-2xl mb-3 grid place-items-center transition-transform group-hover:scale-110", 
+                <button 
+                  key={idx} 
+                  onClick={() => setTab(item.key as any)}
+                  className="flex flex-col items-center justify-center p-4 md:p-6 rounded-[2rem] bg-slate-50 border border-slate-100 hover:border-indigo-100 hover:bg-white hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 group touch-manipulation"
+                >
+                  <div className={cn("w-12 h-12 md:w-14 md:h-14 rounded-2xl mb-3 grid place-items-center transition-transform group-hover:scale-110 shadow-sm", 
                     item.c === "indigo" ? "bg-indigo-100 text-indigo-600" :
                     item.c === "amber" ? "bg-amber-100 text-amber-600" :
                     item.c === "slate" ? "bg-slate-200 text-slate-600" : "bg-rose-100 text-rose-600")}>
-                    <item.i className="w-6 h-6" />
+                    <item.i className="w-6 h-6 md:w-7 md:h-7" />
                   </div>
-                  <span className="text-xs font-bold text-slate-600 group-hover:text-slate-900 transition-colors">{item.l}</span>
+                  <span className="text-[11px] md:text-xs font-bold text-slate-600 group-hover:text-slate-900 transition-colors uppercase tracking-wider">{item.l}</span>
                 </button>
               ))}
             </div>
@@ -454,13 +505,13 @@ function SuggestionsTab() {
   return (
     <div>
       <h2 className="text-xl font-black mb-4" style={{ color: "oklch(0.36 0.18 268)" }}>সাজেশন</h2>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         {[1,2,3,4,5,6,7,8].map((n) => (
           <Link key={n} to="/suggestions/$semester" params={{ semester: String(n) }} search={{ download: undefined, thanks: undefined } as any}
-            className="p-4 rounded-2xl bg-white border shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition text-center">
-            <div className="w-12 h-12 mx-auto rounded-xl grid place-items-center text-white font-black bg-gradient-to-br from-indigo-500 to-purple-600 mb-2">{n}</div>
-            <div className="font-bold text-sm">{["১ম","২য়","৩য়","৪র্থ","৫ম","৬ষ্ঠ","৭ম","৮ম"][n-1]} পর্ব</div>
-            <div className="text-xs text-slate-500">সাজেশন দেখুন</div>
+            className="p-3 md:p-5 rounded-[1.5rem] md:rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+            <div className="w-10 h-10 md:w-12 md:h-12 mx-auto rounded-xl grid place-items-center text-white font-black bg-gradient-to-br from-indigo-500 to-purple-600 mb-2 md:mb-3 group-hover:scale-110 transition-transform shadow-lg shadow-indigo-500/20">{n}</div>
+            <div className="font-bold text-xs md:text-sm text-slate-800">{["১ম","২য়","৩য়","৪র্থ","৫ম","৬ষ্ঠ","৭ম","৮ম"][n-1]} পর্ব</div>
+            <div className="text-[10px] md:text-xs text-slate-500 mt-1">সাজেশন দেখুন</div>
           </Link>
         ))}
       </div>

@@ -683,7 +683,7 @@ function TeachersSection() {
   const loop = teachers.length > 0 ? [...teachers, ...teachers] : [];
 
   return (
-    <section id="teachers" className="py-20 bg-background overflow-hidden">
+    <section id="teachers" className="py-12 sm:py-20 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-end justify-between flex-wrap gap-4">
           <div>
@@ -701,7 +701,7 @@ function TeachersSection() {
             {loop.map((t, i) => {
               const [from, to] = palette[i % palette.length];
               return (
-                <div key={`${t.id}-${i}`} className="w-40 sm:w-64 shrink-0 bg-white rounded-2xl border border-border overflow-hidden text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
+                <div key={`${t.id}-${i}`} className="w-36 sm:w-64 shrink-0 bg-white rounded-xl sm:rounded-2xl border border-border overflow-hidden text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
                   {t.photo_url ? (
                     <img src={t.photo_url} alt={t.name} className="w-full aspect-square object-cover" />
                   ) : (

@@ -547,11 +547,12 @@ function ProgramSection() {
           <Link 
             to="/auth" 
             search={{ mode: "signup", redirect: undefined } as any}
-            className="group relative inline-flex items-center gap-3 rounded-full bg-brand px-10 py-4 font-bold text-white shadow-[0_10px_30px_-10px_rgba(40,36,96,0.5)] hover:shadow-[0_20px_40px_-10px_rgba(40,36,96,0.6)] transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+            className="group relative inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#2e1065] to-[#7c3aed] px-8 py-3.5 font-bold text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 overflow-hidden"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-brand via-brand-accent to-brand opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <span className="relative z-10 text-lg">এখনই ভর্তি হও</span>
-            <ArrowRight className="relative z-10 w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
+            <div className="relative z-10 bg-white/20 rounded-full p-1 group-hover:bg-white/30 transition-colors">
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+            </div>
           </Link>
         </div>
       </div>

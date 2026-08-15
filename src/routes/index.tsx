@@ -21,14 +21,14 @@ export const Route = createFileRoute("/")({ component: Home });
 const banners = [banner1, banner2, banner3, banner1, banner2];
 
 const semesters = [
-  { n: "1st", label: "১ম পর্ব", slug: "1", from: "oklch(0.62 0.22 25)", to: "oklch(0.45 0.22 15)" },
-  { n: "2nd", label: "২য় পর্ব", slug: "2", from: "oklch(0.68 0.18 60)", to: "oklch(0.5 0.2 40)" },
-  { n: "3rd", label: "৩য় পর্ব", slug: "3", from: "oklch(0.72 0.18 100)", to: "oklch(0.5 0.18 120)" },
-  { n: "4th", label: "৪র্থ পর্ব", slug: "4", from: "oklch(0.65 0.2 150)", to: "oklch(0.42 0.16 165)" },
-  { n: "5th", label: "৫ম পর্ব", slug: "5", from: "oklch(0.65 0.2 195)", to: "oklch(0.42 0.18 220)" },
-  { n: "6th", label: "৬ষ্ঠ পর্ব", slug: "6", from: "oklch(0.6 0.22 258)", to: "oklch(0.36 0.18 268)" },
-  { n: "7th", label: "৭ম পর্ব", slug: "7", from: "oklch(0.6 0.22 300)", to: "oklch(0.38 0.2 290)" },
-  { n: "8th", label: "৮ম পর্ব", slug: "8", from: "oklch(0.62 0.22 340)", to: "oklch(0.42 0.22 355)" },
+  { n: "1st", label: "১ম পর্ব", slug: "1", from: "oklch(0.65 0.25 350)", to: "oklch(0.5 0.25 340)" },
+  { n: "2nd", label: "২য় পর্ব", slug: "2", from: "oklch(0.7 0.2 45)", to: "oklch(0.55 0.25 35)" },
+  { n: "3rd", label: "৩য় পর্ব", slug: "3", from: "oklch(0.85 0.2 90)", to: "oklch(0.7 0.25 75)" },
+  { n: "4th", label: "৪র্থ পর্ব", slug: "4", from: "oklch(0.7 0.25 145)", to: "oklch(0.55 0.25 155)" },
+  { n: "5th", label: "৫ম পর্ব", slug: "5", from: "oklch(0.75 0.2 185)", to: "oklch(0.6 0.25 195)" },
+  { n: "6th", label: "৬ষ্ঠ পর্ব", slug: "6", from: "oklch(0.65 0.2 245)", to: "oklch(0.5 0.25 255)" },
+  { n: "7th", label: "৭ম পর্ব", slug: "7", from: "oklch(0.6 0.2 275)", to: "oklch(0.45 0.25 285)" },
+  { n: "8th", label: "৮ম পর্ব", slug: "8", from: "oklch(0.65 0.25 320)", to: "oklch(0.5 0.25 330)" },
 ];
 
 const suggestions = [
@@ -478,63 +478,63 @@ function ProgramSection() {
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-purple-200/50 shadow-[0_0_15px_rgba(168,85,247,0.1)] mb-6 animate-pop-in">
-            <span className="text-[10px] font-bold tracking-widest text-brand uppercase">Academic Program 2026</span>
+        <div className="text-center max-w-4xl mx-auto mb-16 sm:mb-20">
+          <div className="inline-flex items-center px-4 py-1 rounded-full bg-white/80 backdrop-blur-md border border-purple-200/50 shadow-sm mb-8">
+            <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.2em] text-[#6366f1] uppercase whitespace-nowrap">
+              • ACADEMIC PROGRAM 2026 •
+            </span>
           </div>
           
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-[#1a1a2e] leading-tight mb-4">
-            ডিপ্লোমা ১ম-৮ম পর্বের <span className="bg-clip-text text-transparent bg-gradient-to-r from-brand to-brand-accent">পূর্ণাঙ্গ একাডেমিক প্রোগ্রাম</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#1a1a2e] leading-tight mb-6">
+            ডিপ্লোমা ১ম-৮ম পর্বের <span className="text-[#6366f1]">পূর্ণাঙ্গ একাডেমিক প্রোগ্রাম</span>
           </h2>
           
           <div className="relative inline-block">
-            <p className="text-gray-500 font-medium text-lg">ভর্তি হতে তোমার পর্বটি সিলেক্ট করো</p>
-            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-0.5 bg-brand-accent/30 blur-[2px]" />
+            <p className="text-[#6b7280] font-medium text-lg">ভর্তি হতে তোমার পরচি সিলেক্ট করো</p>
+            <div className="mt-2 flex justify-center">
+              <div className="w-10 h-1 bg-[#6366f1]/60 rounded-full" />
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-4 px-2">
           {semesters.map((s, i) => (
             <Link
               key={s.n}
               to="/semester/$semester"
               params={{ semester: s.slug }}
-              className="group relative flex flex-col items-center justify-between p-6 rounded-[2rem] transition-all duration-500 ease-out hover:-translate-y-2.5 active:scale-95"
+              className="group relative flex flex-col items-center p-5 pt-8 rounded-[1.5rem] transition-all duration-500 ease-out hover:-translate-y-2 active:scale-95"
             >
               {/* Premium Liquid Glass Base */}
-              <div className="absolute inset-0 bg-white/40 backdrop-blur-2xl rounded-[2rem] border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.04)] group-hover:shadow-[0_20px_48px_rgba(0,0,0,0.08)] transition-all duration-500" />
+              <div className="absolute inset-0 bg-white/80 backdrop-blur-xl rounded-[1.5rem] border border-white shadow-[0_10px_25px_-5px_rgba(0,0,0,0.05)] group-hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-500" />
               
-              {/* Ambient Bottom Glow */}
+              {/* Colored bottom border/glow matching image */}
               <div 
-                className="absolute inset-x-6 bottom-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-[4px]"
-                style={{ backgroundColor: s.from, boxShadow: `0 0 15px 2px ${s.from}` }}
+                className="absolute inset-x-8 bottom-0 h-1 rounded-t-full transition-all duration-500 opacity-60 group-hover:opacity-100 group-hover:blur-[2px]"
+                style={{ backgroundColor: s.from, boxShadow: `0 0 10px ${s.from}` }}
               />
-              
-              {/* Inner Highlight */}
-              <div className="absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/20 pointer-events-none" />
 
               <div className="relative z-10 flex flex-col items-center w-full">
-                {/* Luminous Circular Semester Badge */}
+                {/* Semester Badge matching image reference */}
                 <div className="relative mb-6">
                   <div 
-                    className="w-16 h-16 rounded-full flex items-center justify-center font-display font-extrabold text-2xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110"
+                    className={`w-16 h-16 flex items-center justify-center font-display font-bold text-xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110 ${i === 0 ? 'rounded-full' : 'rounded-2xl'}`}
                     style={{ 
                       backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})`,
-                      boxShadow: `0 8px 16px -4px ${s.from}66`
+                      boxShadow: `0 8px 20px -5px ${s.from}88`
                     }}
                   >
-                    {s.n.replace(/[a-z]/g, '')}
-                    <div className="absolute -inset-1 rounded-full border border-white/30 opacity-50 group-hover:opacity-100 transition-opacity" />
-                    {/* Orbit Detail */}
-                    <div className="absolute -inset-2 rounded-full border border-t-white/40 border-r-transparent border-b-transparent border-l-transparent rotate-45 group-hover:rotate-[225deg] transition-transform duration-1000" />
+                    {s.n}
+                    {/* Inner glossy highlight */}
+                    <div className="absolute top-1 left-2 right-2 h-1/3 bg-white/20 rounded-t-full blur-[1px]" />
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5 group-hover:text-brand transition-colors">
-                    {s.n.includes('st') ? '1st' : s.n.includes('nd') ? '2nd' : s.n.includes('rd') ? '3rd' : s.n} Semester
+                <div className="flex flex-col items-center text-center">
+                  <span className="text-[11px] font-bold text-[#4b5563] mb-1">
+                    Semester
                   </span>
-                  <span className="text-base font-bold text-brand leading-tight">
+                  <span className="text-[15px] font-extrabold text-[#1f2937]">
                     {s.label}
                   </span>
                 </div>
@@ -547,11 +547,12 @@ function ProgramSection() {
           <Link 
             to="/auth" 
             search={{ mode: "signup", redirect: undefined } as any}
-            className="group relative inline-flex items-center gap-3 rounded-full bg-brand px-10 py-4 font-bold text-white shadow-[0_10px_30px_-10px_rgba(40,36,96,0.5)] hover:shadow-[0_20px_40px_-10px_rgba(40,36,96,0.6)] transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+            className="group relative inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#2e1065] to-[#7c3aed] px-8 py-3.5 font-bold text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 overflow-hidden"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-brand via-brand-accent to-brand opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <span className="relative z-10 text-lg">এখনই ভর্তি হও</span>
-            <ArrowRight className="relative z-10 w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
+            <div className="relative z-10 bg-white/20 rounded-full p-1 group-hover:bg-white/30 transition-colors">
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+            </div>
           </Link>
         </div>
       </div>

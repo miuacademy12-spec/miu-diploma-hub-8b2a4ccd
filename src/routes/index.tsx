@@ -306,12 +306,23 @@ function HeroSlider() {
   const go = (n: number) => setI((n + slides.length) % slides.length);
 
   return (
-    <section className="relative w-full bg-brand block leading-none">
+    <section className="relative w-full bg-brand block leading-none overflow-hidden touch-manipulation custom-scrollbar">
       <div className={`relative w-full overflow-hidden ${ratioClass}`}>
         <div className="flex h-full transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
           {slides.map((s, idx) => {
             const src = !isDesktop && s.mobile_image_url ? s.mobile_image_url : s.image_url;
-            const img = <img src={src} alt={s.title ?? `banner ${idx + 1}`} loading={idx === 0 ? "eager" : "lazy"} decoding="async" fetchPriority={idx === 0 ? "high" : "auto"} className="w-full h-full flex-shrink-0 object-cover block" />;
+            const img = (
+              <img 
+                src={src} 
+                alt={s.title ?? `banner ${idx + 1}`} 
+                loading={idx === 0 ? "eager" : "lazy"} 
+                decoding="async" 
+                fetchPriority={idx === 0 ? "high" : "auto"} 
+                className="w-full h-full flex-shrink-0 object-cover block" 
+                width={isDesktop ? 1920 : 1080}
+                height={isDesktop ? 822 : 607}
+              />
+            );
             return s.link_url
               ? <a key={idx} href={s.link_url} className="w-full h-full flex-shrink-0 block">{img}</a>
               : <div key={idx} className="w-full h-full flex-shrink-0">{img}</div>;
@@ -373,25 +384,25 @@ function IntroSection() {
   ];
 
   return (
-    <section className="relative bg-[#FAFAFA] py-20 overflow-hidden">
+    <section id="intro" className="relative bg-[#FAFAFA] py-12 sm:py-20 overflow-hidden custom-scrollbar">
       {/* Background blobs */}
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-brand-accent/5 rounded-full blur-[100px] -mr-40 -mt-40 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-soft/30 rounded-full blur-[100px] -ml-40 -mb-40 pointer-events-none" />
       
       <div className="relative max-w-7xl mx-auto px-4 text-center">
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-brand leading-[1.15]">
-          MIU Bangladesh, ডিপ্লোমা শিক্ষার্থীদের <br className="hidden sm:block" />
+        <h1 className="text-2xl sm:text-5xl md:text-6xl font-extrabold text-brand leading-[1.2] sm:leading-[1.15]">
+          MIU, ডিপ্লোমা শিক্ষার্থীদের <br className="hidden sm:block" />
           পড়াশোনার সবচেয়ে <span className="text-brand-accent relative inline-block">জনপ্রিয় প্ল্যাটফর্ম</span>
         </h1>
         <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto font-medium">
           শুরু করো তোমার ডিপ্লোমা ইঞ্জিনিয়ারিং একাডেমিক পড়াশোনা এবং প্র্যাকটিক্যাল স্কিল ডেভেলপমেন্ট — MIU-এর সাথে!
         </p>
         
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
+        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 px-4">
           <Link 
             to="/auth" 
             search={{ mode: "signup" } as any} 
-            className="group relative inline-flex items-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-8 py-3.5 font-bold shadow-elegant hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
+            className="group relative inline-flex items-center justify-center gap-2 rounded-full bg-gradient-brand text-brand-foreground px-8 py-4 sm:py-3.5 font-bold shadow-elegant hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto min-h-[54px]"
           >
             রেজিস্ট্রেশন করুন 
             <div className="bg-white/20 rounded-full p-1 group-hover:bg-white/30 transition-colors">
@@ -400,20 +411,20 @@ function IntroSection() {
           </Link>
           <a 
             href="#free" 
-            className="inline-flex items-center gap-2 rounded-full border-2 border-brand/10 bg-white text-brand px-8 py-3.5 font-bold hover:border-brand-accent hover:text-brand-accent hover:-translate-y-1 transition-all duration-300"
+            className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand/10 bg-white text-brand px-8 py-4 sm:py-3.5 font-bold hover:border-brand-accent hover:text-brand-accent hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto min-h-[54px]"
           >
             ফ্রি ক্লাস দেখো
           </a>
         </div>
 
         {/* Feature Grid - The requested "Four Buttons" update */}
-        <div className="mt-20 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto px-2">
+        <div className="mt-16 sm:mt-20 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 max-w-5xl mx-auto px-4 sm:px-2">
           {feats.map(f => (
             <Link 
               key={f.label} 
               to="/auth"
               search={{ mode: "signup" } as any}
-              className="group relative flex flex-col items-center p-6 sm:p-8 rounded-[2rem] transition-all duration-500 hover:-translate-y-2 active:scale-95 overflow-hidden border border-white"
+              className="group relative flex flex-col items-center p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] transition-all duration-500 hover:-translate-y-2 active:scale-95 overflow-hidden border border-white min-h-[160px] sm:min-h-0"
             >
 
 
@@ -439,7 +450,7 @@ function IntroSection() {
               <div className="relative z-10 flex flex-col items-center w-full">
                 {/* Icon Container with Gradient Squircle */}
                 <div 
-                  className="w-16 h-16 rounded-[1.25rem] grid place-items-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 relative"
+                  className="w-12 h-12 sm:w-16 sm:h-16 rounded-[1rem] sm:rounded-[1.25rem] grid place-items-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 relative"
                   style={{ backgroundImage: `linear-gradient(135deg, ${f.from}, ${f.to})` }}
                 >
                   <f.icon className="w-8 h-8 text-white" strokeWidth={2.5} />
@@ -581,13 +592,13 @@ function ProgramSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-4 px-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-row sm:justify-center gap-3 sm:gap-4 px-4 sm:px-2">
           {semesters.map((s, i) => (
             <Link
               key={s.n}
               to="/semester/$semester"
               params={{ semester: s.slug }}
-              className="group relative flex flex-col items-center p-5 pt-8 rounded-[1.5rem] transition-all duration-500 ease-out hover:-translate-y-2 active:scale-95"
+              className="group relative flex flex-col items-center p-4 sm:p-5 pt-6 sm:pt-8 rounded-[1.25rem] sm:rounded-[1.5rem] transition-all duration-500 ease-out hover:-translate-y-2 active:scale-95 border border-white/50"
             >
               {/* Animated Background Glow on Hover */}
               <div 
@@ -603,7 +614,7 @@ function ProgramSection() {
                 {/* Semester Badge matching image reference */}
                 <div className="relative mb-6">
                   <div 
-                    className="w-16 h-16 flex items-center justify-center font-display font-bold text-xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110 rounded-2xl"
+                    className="w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center font-display font-bold text-lg sm:text-xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110 rounded-xl sm:rounded-2xl"
                     style={{ 
                       backgroundImage: `linear-gradient(135deg, ${s.from}, ${s.to})`,
                       boxShadow: `0 8px 20px -5px ${s.from}88`
@@ -616,10 +627,10 @@ function ProgramSection() {
                 </div>
 
                 <div className="flex flex-col items-center text-center">
-                  <span className="text-[11px] font-bold text-[#4b5563] mb-1">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-[#4b5563] mb-0.5 sm:mb-1">
                     Semester
                   </span>
-                  <span className="text-[15px] font-extrabold text-[#1f2937]">
+                  <span className="text-[13px] sm:text-[15px] font-extrabold text-[#1f2937]">
                     {s.label}
                   </span>
                 </div>
@@ -672,7 +683,7 @@ function TeachersSection() {
   const loop = teachers.length > 0 ? [...teachers, ...teachers] : [];
 
   return (
-    <section id="teachers" className="py-20 bg-background overflow-hidden">
+    <section id="teachers" className="py-12 sm:py-20 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-end justify-between flex-wrap gap-4">
           <div>
@@ -690,7 +701,7 @@ function TeachersSection() {
             {loop.map((t, i) => {
               const [from, to] = palette[i % palette.length];
               return (
-                <div key={`${t.id}-${i}`} className="w-40 sm:w-64 shrink-0 bg-white rounded-2xl border border-border overflow-hidden text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
+                <div key={`${t.id}-${i}`} className="w-36 sm:w-64 shrink-0 bg-white rounded-xl sm:rounded-2xl border border-border overflow-hidden text-center shadow-soft hover:shadow-elegant hover:-translate-y-1 transition">
                   {t.photo_url ? (
                     <img src={t.photo_url} alt={t.name} className="w-full aspect-square object-cover" />
                   ) : (
@@ -899,7 +910,7 @@ function AISection() {
             </div>
 
             {/* AI Mascot Floating foreground */}
-            <div className="absolute -right-4 -bottom-4 w-28 h-28 sm:w-48 sm:h-48 z-20 animate-bounce" style={{ animationDuration: '4s' }}>
+            <div className="absolute -right-4 -bottom-4 w-28 h-28 sm:w-48 sm:h-48 z-20 animate-bounce pointer-events-none" style={{ animationDuration: '4s' }}>
               <div className="w-full h-full relative">
                 {/* 3D-ish Glow effect */}
                 <div className="absolute inset-0 bg-cyan-400/20 blur-2xl rounded-full scale-75" />
@@ -1021,7 +1032,7 @@ function TestimonialsSection() {
   const duration = testimonials.length * 4; // seconds
 
   return (
-    <section className="py-20 bg-background">
+    <section className="py-12 sm:py-20 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-brand">শিক্ষার্থীরা <span className="text-brand-accent">যা বলছে</span></h2>
@@ -1039,7 +1050,7 @@ function TestimonialsSection() {
                 className="shrink-0 px-2 sm:px-3"
                 style={{ width: `${itemBasisPct}vw`, maxWidth: `${itemBasisPct}%` }}
               >
-                <div className="bg-white rounded-2xl p-4 sm:p-6 border border-border shadow-soft h-full">
+                <div className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-border shadow-soft h-full">
                   <div className="flex text-yellow-500">
                     {[...Array(5)].map((_, k) => <Star key={k} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-yellow-500" />)}
                   </div>
@@ -1144,26 +1155,26 @@ function JoinUsSection() {
           <p className="text-sm sm:text-base text-muted-foreground">আমাদের লাইভ ক্লাসগুলোতে অংশ নিতে এবং সবসময় আপডেটেড থাকতে,</p>
           <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-foreground">যুক্ত হও <span className="text-brand-accent">আমাদের সাথে</span></h2>
         </div>
-        <div className="mt-10 grid sm:grid-cols-2 gap-4 sm:gap-5">
+        <div className="mt-10 grid grid-cols-2 sm:grid-cols-2 gap-3 sm:gap-5">
           {items.map((it, i) => (
             <a
               key={i}
               href={it.href}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center justify-between gap-3 rounded-2xl bg-white border border-border p-4 shadow-soft hover:shadow-elegant hover:-translate-y-0.5 transition-all"
+              className="group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 rounded-xl sm:rounded-2xl bg-white border border-border p-3 sm:p-4 shadow-soft hover:shadow-elegant hover:-translate-y-0.5 transition-all text-center sm:text-left"
             >
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 min-w-0">
                 <img
                   src={it.icon}
                   alt={it.label}
                   loading="lazy"
-                  className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0 transition-transform group-hover:scale-105"
+                  className="w-10 h-10 sm:w-14 sm:h-14 object-contain shrink-0 transition-transform group-hover:scale-105"
                 />
-                <div className="font-bold text-base sm:text-lg text-foreground truncate">{it.label}</div>
+                <div className="font-bold text-xs sm:text-lg text-foreground truncate">{it.label}</div>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs sm:text-sm text-foreground/80 whitespace-nowrap group-hover:border-brand-accent group-hover:text-brand-accent transition-colors">
-                {it.cta} <ArrowRight className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-border px-2 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-sm text-foreground/80 whitespace-nowrap group-hover:border-brand-accent group-hover:text-brand-accent transition-colors">
+                {it.cta} <ArrowRight className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
               </span>
             </a>
           ))}
@@ -1256,7 +1267,7 @@ function Footer() {
 
 function Home() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background scroll-smooth overflow-x-hidden">
       <Header />
       <main>
         <HeroSlider />

@@ -77,7 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" },
       { title: "MIU — Learn Grow Succeed | ডিপ্লোমা শিক্ষার্থীদের সেরা প্ল্যাটফর্ম" },
       { name: "description", content: "MIU — বাংলাদেশের ডিপ্লোমা শিক্ষার্থীদের জন্য অনলাইন একাডেমিক প্ল্যাটফর্ম। লাইভ ক্লাস, পরীক্ষা, ম্যাটেরিয়ালস ও বই এক জায়গায়।" },
       { name: "author", content: "MIU" },

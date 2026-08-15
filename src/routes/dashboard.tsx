@@ -72,7 +72,7 @@ function StudentPanel({ userId }: { userId: string }) {
   const initial = (profile?.full_name || "S").slice(0, 1).toUpperCase();
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans">
+    <div className="min-h-screen bg-slate-50 font-sans scroll-smooth overflow-x-hidden">
       <aside
         className={`hidden md:flex fixed inset-y-0 left-0 z-30 flex-col text-white transition-all duration-300 ${collapsed ? "w-[74px]" : "w-[260px]"}`}
         style={{ background: "linear-gradient(180deg, oklch(0.6 0.22 258) 0%, oklch(0.48 0.2 263) 50%, oklch(0.36 0.18 268) 100%)" }}
@@ -163,7 +163,7 @@ function StudentPanel({ userId }: { userId: string }) {
                 {NAV.find(n => n.key === tab)?.label || "Dashboard"}
               </h2>
               <p className="text-[9px] md:text-[11px] text-slate-500 font-medium uppercase tracking-wider">
-                MIU Academy • Student Portal
+                MIU • Student Portal
               </p>
             </div>
           </div>
@@ -205,7 +205,7 @@ function StudentPanel({ userId }: { userId: string }) {
             <div className="mb-6 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl shadow-lg p-4 flex items-start gap-3">
               <Sparkles className="w-6 h-6 shrink-0" />
               <div className="flex-1">
-                <div className="font-bold">ধন্যবাদ! MIU Academy তে স্বাগতম 🎉</div>
+                <div className="font-bold">ধন্যবাদ! MIU তে স্বাগতম 🎉</div>
                 <div className="text-sm text-white/90">আপনার একাউন্ট সফলভাবে তৈরি হয়েছে। এখান থেকে সব কিছু access করতে পারবেন।</div>
               </div>
               <button onClick={() => setThanks(false)} className="text-white/80 hover:text-white text-xl leading-none">×</button>
@@ -222,16 +222,16 @@ function StudentPanel({ userId }: { userId: string }) {
       </div>
 
       {/* Bottom Nav for Mobile */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 px-6 pb-8 pt-2 bg-white/40 backdrop-blur-xl border-t border-white/20">
-        <div className="flex justify-between items-center bg-slate-900/90 backdrop-blur-2xl rounded-[2.5rem] px-2 py-2 shadow-2xl shadow-indigo-500/20 border border-white/10">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 px-4 pb-6 pt-2 bg-white/40 backdrop-blur-xl border-t border-white/20 pointer-events-none">
+        <div className="flex justify-between items-center bg-slate-900/95 backdrop-blur-2xl rounded-[2rem] px-1.5 py-1.5 shadow-2xl shadow-indigo-500/30 border border-white/10 pointer-events-auto">
           <button
             onClick={() => setTab("home")}
             className={cn(
-              "flex flex-col items-center justify-center w-12 h-12 rounded-full transition-all duration-300 relative",
-              tab === "home" ? "bg-white text-slate-900 scale-110 shadow-lg shadow-white/20" : "text-white/60 hover:text-white"
+              "flex flex-col items-center justify-center w-11 h-11 rounded-full transition-all duration-300 relative active:scale-90 touch-manipulation",
+              tab === "home" ? "bg-white text-slate-900 shadow-lg shadow-white/20" : "text-white/60 hover:text-white"
             )}
           >
-            <Home className={cn("w-5 h-5", tab === "home" ? "stroke-[3px]" : "stroke-[2px]")} />
+            <Home className={cn("w-5 h-5", tab === "home" ? "stroke-[3px]" : "stroke-[2.5px]")} />
           </button>
 
           {NAV.slice(1, 5).map((item) => {
@@ -242,11 +242,11 @@ function StudentPanel({ userId }: { userId: string }) {
                 key={item.key}
                 onClick={() => setTab(item.key)}
                 className={cn(
-                  "flex flex-col items-center justify-center w-12 h-12 rounded-full transition-all duration-300 relative",
-                  active ? "bg-white text-slate-900 scale-110 shadow-lg shadow-white/20" : "text-white/60 hover:text-white"
+                  "flex flex-col items-center justify-center w-11 h-11 rounded-full transition-all duration-300 relative active:scale-90 touch-manipulation",
+                  active ? "bg-white text-slate-900 shadow-lg shadow-white/20" : "text-white/60 hover:text-white"
                 )}
               >
-                <Icon className={cn("w-5 h-5", active ? "stroke-[3px]" : "stroke-[2px]")} />
+                <Icon className={cn("w-5 h-5", active ? "stroke-[3px]" : "stroke-[2.5px]")} />
               </button>
             );
           })}
@@ -254,8 +254,8 @@ function StudentPanel({ userId }: { userId: string }) {
           <button
             onClick={() => setTab("profile")}
             className={cn(
-              "flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 overflow-hidden border-2",
-              tab === "profile" ? "border-white scale-110 shadow-lg shadow-white/20" : "border-white/10"
+              "flex items-center justify-center w-11 h-11 rounded-full transition-all duration-300 overflow-hidden border-2 active:scale-90 touch-manipulation",
+              tab === "profile" ? "border-white shadow-lg shadow-white/20" : "border-white/10"
             )}
           >
             {profile?.avatar_url ? (
@@ -355,14 +355,14 @@ function HomeTab({ profile, setTab }: any) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
         {/* Main Section */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white rounded-[2rem] border border-slate-200/60 p-6 md:p-8 shadow-sm">
-            <div className="flex items-center justify-between mb-8">
+          <div className="bg-white rounded-2xl sm:rounded-[2rem] border border-slate-200/60 p-5 sm:p-8 shadow-sm">
+            <div className="flex items-center justify-between mb-6 sm:mb-8">
               <div>
-                <h3 className="text-xl font-black text-slate-800">আপনার একাডেমি প্রগ্রেস</h3>
-                <p className="text-xs text-slate-500 font-bold uppercase tracking-widest mt-1">Academy Overview</p>
+                <h3 className="text-lg sm:text-xl font-black text-slate-800">আপনার একাডেমি প্রগ্রেস</h3>
+                <p className="text-[10px] sm:text-xs text-slate-500 font-bold uppercase tracking-widest mt-1">Academy Overview</p>
               </div>
-              <Button variant="ghost" className="text-indigo-600 font-bold hover:bg-indigo-50 rounded-xl">
-                View All <ArrowRight className="ml-2 w-4 h-4" />
+              <Button variant="ghost" className="text-indigo-600 font-bold hover:bg-indigo-50 rounded-xl h-9 sm:h-10 text-xs sm:text-sm px-3 sm:px-4">
+                View All <ArrowRight className="ml-1.5 sm:ml-2 w-3.5 sm:w-4 h-3.5 sm:h-4" />
               </Button>
             </div>
             
@@ -399,8 +399,8 @@ function HomeTab({ profile, setTab }: any) {
             </div>
           </div>
 
-          <div className="bg-white rounded-[2rem] border border-slate-200/60 p-6 md:p-8 shadow-sm">
-            <h3 className="text-xl font-black text-slate-800 mb-6">কুইক ন্যাভিগেশন</h3>
+          <div className="bg-white rounded-2xl sm:rounded-[2rem] border border-slate-200/60 p-5 sm:p-8 shadow-sm">
+            <h3 className="text-lg sm:text-xl font-black text-slate-800 mb-4 sm:mb-6">কুইক ন্যাভিগেশন</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
               {[
                 { l: "বই সমূহ", i: BookOpen, c: "indigo", key: "suggestions" },
@@ -411,7 +411,7 @@ function HomeTab({ profile, setTab }: any) {
                 <button 
                   key={idx} 
                   onClick={() => setTab(item.key as any)}
-                  className="flex flex-col items-center justify-center p-4 md:p-6 rounded-[2rem] bg-slate-50 border border-slate-100 hover:border-indigo-100 hover:bg-white hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 group touch-manipulation"
+                  className="flex flex-col items-center justify-center p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] bg-slate-50 border border-slate-100 hover:border-indigo-100 hover:bg-white hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 group touch-manipulation active:scale-95"
                 >
                   <div className={cn("w-12 h-12 md:w-14 md:h-14 rounded-2xl mb-3 grid place-items-center transition-transform group-hover:scale-110 shadow-sm", 
                     item.c === "indigo" ? "bg-indigo-100 text-indigo-600" :
@@ -428,7 +428,7 @@ function HomeTab({ profile, setTab }: any) {
 
         {/* Sidebar Section */}
         <div className="space-y-6">
-          <div className="bg-white rounded-[2rem] border border-slate-200/60 p-6 shadow-sm overflow-hidden relative">
+          <div className="bg-white rounded-2xl sm:rounded-[2rem] border border-slate-200/60 p-5 sm:p-6 shadow-sm overflow-hidden relative">
              <div className="relative z-10">
                <h3 className="text-lg font-black text-slate-800 mb-4">প্রোফাইল কার্ড</h3>
                <div className="flex items-center gap-4 p-4 rounded-2xl bg-indigo-50 border border-indigo-100 mb-4">
@@ -457,7 +457,7 @@ function HomeTab({ profile, setTab }: any) {
              <div className="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl"></div>
           </div>
 
-          <div className="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-[2rem] p-6 text-white shadow-xl relative overflow-hidden group">
+          <div className="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-2xl sm:rounded-[2rem] p-5 sm:p-6 text-white shadow-xl relative overflow-hidden group">
             <div className="relative z-10">
               <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md grid place-items-center mb-4 group-hover:rotate-12 transition-transform">
                 <Megaphone className="w-5 h-5 text-indigo-300" />
@@ -504,11 +504,11 @@ function Row({ label, value }: { label: string; value?: string | null }) {
 function SuggestionsTab() {
   return (
     <div>
-      <h2 className="text-xl font-black mb-4" style={{ color: "oklch(0.36 0.18 268)" }}>সাজেশন</h2>
+      <h2 className="text-lg sm:text-xl font-black mb-4 sm:mb-6" style={{ color: "oklch(0.36 0.18 268)" }}>সাজেশন</h2>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         {[1,2,3,4,5,6,7,8].map((n) => (
           <Link key={n} to="/suggestions/$semester" params={{ semester: String(n) }} search={{ download: undefined, thanks: undefined } as any}
-            className="p-3 md:p-5 rounded-[1.5rem] md:rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+            className="p-3 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group active:scale-95 touch-manipulation">
             <div className="w-10 h-10 md:w-12 md:h-12 mx-auto rounded-xl grid place-items-center text-white font-black bg-gradient-to-br from-indigo-500 to-purple-600 mb-2 md:mb-3 group-hover:scale-110 transition-transform shadow-lg shadow-indigo-500/20">{n}</div>
             <div className="font-bold text-xs md:text-sm text-slate-800">{["১ম","২য়","৩য়","৪র্থ","৫ম","৬ষ্ঠ","৭ম","৮ম"][n-1]} পর্ব</div>
             <div className="text-[10px] md:text-xs text-slate-500 mt-1">সাজেশন দেখুন</div>
@@ -531,7 +531,7 @@ function MaterialsTab() {
   if (rows.length === 0) return <Empty icon={FolderOpen} text="এখনো কোনো materials নেই।" />;
   return (
     <div>
-      <h2 className="text-xl font-black mb-4" style={{ color: "oklch(0.36 0.18 268)" }}>Materials</h2>
+      <h2 className="text-lg sm:text-xl font-black mb-4 sm:mb-6" style={{ color: "oklch(0.36 0.18 268)" }}>Materials</h2>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {rows.map((r) => (
           <div key={r.id} className="bg-white rounded-2xl border shadow-sm hover:shadow-lg transition overflow-hidden">
@@ -561,7 +561,7 @@ function ClassesTab() {
   if (rows.length === 0) return <Empty icon={Video} text="এখনো কোনো live class scheduled নেই।" />;
   return (
     <div>
-      <h2 className="text-xl font-black mb-4" style={{ color: "oklch(0.36 0.18 268)" }}>Live Classes</h2>
+      <h2 className="text-lg sm:text-xl font-black mb-4 sm:mb-6" style={{ color: "oklch(0.36 0.18 268)" }}>Live Classes</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {rows.map((r) => (
           <div key={r.id} className="bg-white rounded-2xl border shadow-sm hover:shadow-lg transition overflow-hidden">
@@ -594,7 +594,7 @@ function NoticesTab() {
   if (rows.length === 0) return <Empty icon={Megaphone} text="এখনো কোনো নোটিশ নেই।" />;
   return (
     <div>
-      <h2 className="text-xl font-black mb-4" style={{ color: "oklch(0.36 0.18 268)" }}>Notices</h2>
+      <h2 className="text-lg sm:text-xl font-black mb-4 sm:mb-6" style={{ color: "oklch(0.36 0.18 268)" }}>Notices</h2>
       <div className="space-y-3">
         {rows.map((r) => (
           <div key={r.id} className="bg-white rounded-2xl border p-4 shadow-sm hover:shadow-md transition">

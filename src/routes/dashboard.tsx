@@ -457,7 +457,7 @@ function HomeTab({ profile, setTab }: any) {
              <div className="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl"></div>
           </div>
 
-          <div className="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-[2rem] p-6 text-white shadow-xl relative overflow-hidden group">
+          <div className="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-2xl sm:rounded-[2rem] p-5 sm:p-6 text-white shadow-xl relative overflow-hidden group">
             <div className="relative z-10">
               <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md grid place-items-center mb-4 group-hover:rotate-12 transition-transform">
                 <Megaphone className="w-5 h-5 text-indigo-300" />

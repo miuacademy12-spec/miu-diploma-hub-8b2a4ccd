@@ -355,14 +355,14 @@ function HomeTab({ profile, setTab }: any) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
         {/* Main Section */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white rounded-[2rem] border border-slate-200/60 p-6 md:p-8 shadow-sm">
-            <div className="flex items-center justify-between mb-8">
+          <div className="bg-white rounded-2xl sm:rounded-[2rem] border border-slate-200/60 p-5 sm:p-8 shadow-sm">
+            <div className="flex items-center justify-between mb-6 sm:mb-8">
               <div>
-                <h3 className="text-xl font-black text-slate-800">আপনার একাডেমি প্রগ্রেস</h3>
-                <p className="text-xs text-slate-500 font-bold uppercase tracking-widest mt-1">Academy Overview</p>
+                <h3 className="text-lg sm:text-xl font-black text-slate-800">আপনার একাডেমি প্রগ্রেস</h3>
+                <p className="text-[10px] sm:text-xs text-slate-500 font-bold uppercase tracking-widest mt-1">Academy Overview</p>
               </div>
-              <Button variant="ghost" className="text-indigo-600 font-bold hover:bg-indigo-50 rounded-xl">
-                View All <ArrowRight className="ml-2 w-4 h-4" />
+              <Button variant="ghost" className="text-indigo-600 font-bold hover:bg-indigo-50 rounded-xl h-9 sm:h-10 text-xs sm:text-sm px-3 sm:px-4">
+                View All <ArrowRight className="ml-1.5 sm:ml-2 w-3.5 sm:w-4 h-3.5 sm:h-4" />
               </Button>
             </div>
             

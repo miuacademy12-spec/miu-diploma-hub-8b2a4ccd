@@ -561,7 +561,7 @@ function ClassesTab() {
   if (rows.length === 0) return <Empty icon={Video} text="এখনো কোনো live class scheduled নেই।" />;
   return (
     <div>
-      <h2 className="text-xl font-black mb-4" style={{ color: "oklch(0.36 0.18 268)" }}>Live Classes</h2>
+      <h2 className="text-lg sm:text-xl font-black mb-4 sm:mb-6" style={{ color: "oklch(0.36 0.18 268)" }}>Live Classes</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {rows.map((r) => (
           <div key={r.id} className="bg-white rounded-2xl border shadow-sm hover:shadow-lg transition overflow-hidden">
@@ -594,7 +594,7 @@ function NoticesTab() {
   if (rows.length === 0) return <Empty icon={Megaphone} text="এখনো কোনো নোটিশ নেই।" />;
   return (
     <div>
-      <h2 className="text-xl font-black mb-4" style={{ color: "oklch(0.36 0.18 268)" }}>Notices</h2>
+      <h2 className="text-lg sm:text-xl font-black mb-4 sm:mb-6" style={{ color: "oklch(0.36 0.18 268)" }}>Notices</h2>
       <div className="space-y-3">
         {rows.map((r) => (
           <div key={r.id} className="bg-white rounded-2xl border p-4 shadow-sm hover:shadow-md transition">

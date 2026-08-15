@@ -380,7 +380,7 @@ function IntroSection() {
       <div className="relative max-w-7xl mx-auto px-4 text-center">
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-brand leading-[1.15]">
           MIU Bangladesh, ডিপ্লোমা শিক্ষার্থীদের <br className="hidden sm:block" />
-          পড়াশোনার সবচেয়ে <span className="text-brand-accent relative inline-block">জনপ্রিয় প্ল্যাটফর্ম<span className="absolute -bottom-2 left-0 w-full h-1 bg-brand-accent/30 rounded-full"></span></span>
+          পড়াশোনার সবচেয়ে <span className="text-brand-accent relative inline-block">জনপ্রিয় প্ল্যাটফর্ম</span>
         </h1>
         <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto font-medium">
           শুরু করো তোমার ডিপ্লোমা ইঞ্জিনিয়ারিং একাডেমিক পড়াশোনা এবং প্র্যাকটিক্যাল স্কিল ডেভেলপমেন্ট — MIU-এর সাথে!

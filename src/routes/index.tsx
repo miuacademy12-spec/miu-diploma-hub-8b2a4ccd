@@ -1155,16 +1155,16 @@ function JoinUsSection() {
           <p className="text-sm sm:text-base text-muted-foreground">আমাদের লাইভ ক্লাসগুলোতে অংশ নিতে এবং সবসময় আপডেটেড থাকতে,</p>
           <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-foreground">যুক্ত হও <span className="text-brand-accent">আমাদের সাথে</span></h2>
         </div>
-        <div className="mt-10 grid sm:grid-cols-2 gap-4 sm:gap-5">
+        <div className="mt-10 grid grid-cols-2 sm:grid-cols-2 gap-3 sm:gap-5">
           {items.map((it, i) => (
             <a
               key={i}
               href={it.href}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center justify-between gap-3 rounded-2xl bg-white border border-border p-4 shadow-soft hover:shadow-elegant hover:-translate-y-0.5 transition-all"
+              className="group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 rounded-xl sm:rounded-2xl bg-white border border-border p-3 sm:p-4 shadow-soft hover:shadow-elegant hover:-translate-y-0.5 transition-all text-center sm:text-left"
             >
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 min-w-0">
                 <img
                   src={it.icon}
                   alt={it.label}

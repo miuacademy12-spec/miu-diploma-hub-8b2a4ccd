@@ -283,7 +283,8 @@ function HeroSlider() {
             })).filter(s => s.image_url || s.mobile_image_url);
             setSlides(mapped);
             writeBannerCache(mapped);
-          } else if (!readBannerCache()) {
+          } else {
+            // If no active banners in DB, use default ones
             setSlides([{ image_url: banner1 }, { image_url: banner2 }, { image_url: banner3 }]);
           }
         });

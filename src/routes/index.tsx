@@ -415,6 +415,7 @@ function IntroSection() {
               className="group relative flex flex-col items-center p-6 sm:p-8 rounded-[2rem] transition-all duration-500 hover:-translate-y-2 active:scale-95 overflow-hidden border border-white"
             >
 
+
               {/* Animated Glow on Hover */}
               <div 
                 className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-all duration-700 blur-[30px] z-0"

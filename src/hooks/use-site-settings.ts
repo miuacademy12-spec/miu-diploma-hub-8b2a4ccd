@@ -59,7 +59,11 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   font_family: "Hind Siliguri",
   radius: "0.75rem",
   seo: SEO_PAGES.reduce((acc, p) => {
-    acc[p] = { title: `${p} — MIU Diploma`, description: `${p} page for MIU — diploma engineering online academy.`, keywords: "diploma, engineering, bd" };
+    acc[p] = { 
+      title: `${p === 'home' ? 'MIU — Learn Grow Succeed | ডিপ্লোমা শিক্ষার্থীদের সেরা প্ল্যাটফর্ম' : p.charAt(0).toUpperCase() + p.slice(1) + ' — MIU Diploma'}`, 
+      description: "MIU — বাংলাদেশের ডিপ্লোমা শিক্ষার্থীদের জন্য অনলাইন একাডেমিক প্ল্যাটফর্ম। লাইভ ক্লাস, পরীক্ষা, ম্যাটেরিয়ালস ও বই এক জায়গায়।", 
+      keywords: "diploma, engineering, bd, miu academy, polytechnic" 
+    };
     return acc;
   }, {} as SeoMap),
 };
